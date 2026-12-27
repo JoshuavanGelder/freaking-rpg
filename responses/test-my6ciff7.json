@@ -1,0 +1,107 @@
+{
+ "id": "test-my6ciff7",
+ "finishedAt": "2026-12-27T21:14:28.033Z",
+ "durationMs": 14066,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "slecht",
+   "risk": "kansloos",
+   "attribute": "Wilskracht",
+   "outcome": "mislukt",
+   "cost": "vertrouwen"
+  },
+  "narration": "Berthe hurkt in het donker achter de paal, een mesje al tegen het touw. Je woorden laten haar hand stilvallen.\n\n‘Je goud,’ sis je. ‘Alles. En ga zelf vechten, lafaard.’\n\nZe kijkt je lang aan. ‘Ik heb drie leerlingen begraven die zo praatten.’ Het mesje verdwijnt in haar mouw. ‘Een vierde snijd ik niet los.’\n\n‘Lafaard!’ roep je haar na, te hard.\n\nHaar kromme rug lost op in de nacht. De soldaten draaien zich om. De langste komt aanslenteren, ploft naast je neer en plant de fakkel tussen de keien. ‘Tegen wie had jij het, galgenaas?’ Zijn mes tikt tegen je knie.",
+  "choices": [
+   "Bespot de soldaat tot hij dichterbij komt",
+   "Stap door de schaduw, weg van de paal",
+   "Roep Berthe en smeek om vergeving"
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 1,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Haal Fenne uit de ijzeren kar",
+     "step": "dreiging"
+    }
+   ],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Schaduwstap",
+   "Fluisterwind",
+   "Windstoot"
+  ],
+  "summary": "Soldaten van de Askoning eisen in Dornhal één kind per haard. Joran viel de kapitein aan en is aan de paal van de windklok gebonden; hij hangt bij zonsopgang. De kar met zijn zusje Fenne is de noordpoort uit. Berthe wilde hem lossnijden, maar Joran eiste haar goud en noemde haar lafaard; ze vertrok. Een soldaat zit nu met een fakkel naast hem. Doel: ontsnappen en Fenne bevrijden voordat de kar de Askoning bereikt.",
+  "gameOver": false,
+  "image": {
+   "show": false,
+   "kind": "scene",
+   "prompt": "Night in a small fantasy town square, a young man around nineteen with messy dark brown hair, grey eyes and worn grey-blue travel coat, tied to a wooden post, a soldier in black chainmail sitting beside him with a torch planted between cobblestones, long shadows.",
+   "fallback": "Night in a small fantasy town square, a tall wooden wind bell tower, a torch burning between wet cobblestones, long shadows, dark houses around."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Berthe",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Wilde Joran lossnijden; vertrok nadat hij haar lafaard noemde",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Diep gekwetst: je noemde haar lafaard terwijl ze je kwam redden",
+    "bond": "slechter",
+    "remember": "Stak haar mesje weg toen Joran haar goud eiste"
+   }
+  ],
+  "canon": {
+   "places": [],
+   "facts": [
+    "Berthe weigerde Joran los te snijden nadat hij haar lafaard noemde."
+   ],
+   "forgetFacts": [],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": []
+  }
+ },
+ "model": "sonnet",
+ "effort": "low",
+ "usage": {
+  "input": 2,
+  "output": 2150,
+  "cacheRead": 19019,
+  "cacheWrite": 3793,
+  "costUsd": 0.0386,
+  "apiMs": 13288,
+  "numTurns": 2
+ }
+}
