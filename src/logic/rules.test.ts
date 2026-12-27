@@ -41,7 +41,7 @@ test('sterven kan alleen na een waarschuwing', () => {
     assert.ok(!Object.values(lethalNow({ ...s, peril: 'gevaar' }, d)).some(Boolean));
     assert.ok(lethalNow({ ...s, peril: 'levensgevaar' }, d).wanhopig);
   }
-  const fate = buildFate({ ...s, peril: 'levensgevaar' }, 2, 'normaal');
+  const fate = buildFate({ ...s, peril: 'levensgevaar' }, 1, 'normaal');
   assert.equal(fate.rows[0].wanhopig, 'dood');
   assert.equal(fate.rows[0].veilig, 'mislukt');
   const dead = answer(judge('dood', 'wanhopig')).judgement;
