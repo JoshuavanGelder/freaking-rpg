@@ -229,7 +229,7 @@ test('zelfherstel: alleen als het verhaal het geeft, en alleen op rustige beurte
 test('zelfherstel haalt je niet terug uit de dood', () => {
   const base = newAdventure(world, hero, 1, 'adv-regen-2');
   const adv = { ...base, state: { ...base.state, hp: 3, regen: 'snel' as const } };
-  const next = applyAnswer(adv, makePending('turn', 'x', 2), withChanges({ hp: -8 }), 3);
+  const next = applyAnswer(adv, makePending('turn', 'x', 2), { ...withChanges({ hp: -8 }), judgement: { plan: 'slecht', risk: 'wanhopig', attribute: '', outcome: 'dood', cost: 'verwonding' } }, 3);
   assert.equal(next.state.hp, 0);
   assert.equal(next.ended, true);
 });
@@ -351,12 +351,11 @@ test('afgesloten verhaal voortzetten met een wens en een aantal beurten', () => 
   assert.equal(turnsLeft(later), 5); // na de hervatbeurt nog 5 beurten
 });
 
-test('afgesloten verhaal toch voortzetten: gevallen held komt terug met de helft', () => {
+test('afgesloten verhaal toch voortzetten: gevallen held uit de oude versie komt terug met de helft', () => {
+  // Vóór de moeilijkheid was een held op 0 leven zonder `died`; die avonturen mogen nog gewoon verder.
   let adv = newAdventure(world, hero, 1, 'adv-resume-2');
-  adv = { ...adv, state: { ...adv.state, hp: 3 } };
-  adv = applyAnswer(adv, makePending('turn', 'Ik spring', 2), withChanges({ hp: -8 }), 3);
-  assert.equal(adv.ended, true);
-  assert.equal(adv.state.hp, 0);
+  adv = applyAnswer(adv, makePending('turn', 'Ik spring', 2), withChanges({}), 3);
+  adv = { ...adv, ended: true, state: { ...adv.state, hp: 0 } };
   const back = resumeStory(adv);
   assert.equal(back.state.hp, 10); // helft van 20
   assert.equal(back.ended, false);
@@ -390,13 +389,13 @@ test('bedragen met punten als duizendtalscheiding', () => {
   assert.equal(formatGold(Number.NaN), '0');
 });
 
-test('op 0 leven is het verhaal klaar', () => {
+test('zonder waarschuwing sterft de held niet: hij blijft op het randje en dat is de waarschuwing', () => {
   let adv = newAdventure(world, hero, 1, 'adv-6');
   adv = { ...adv, state: { ...adv.state, hp: 3 } };
-  const next = applyAnswer(adv, makePending('turn', 'Ik spring', 2), parseAnswer(raw({ changes: { hp: -8, gold: 0, xp: 0, addItems: [], removeItems: [], addQuests: [], completeQuests: [], location: '' } }))!, 3);
-  assert.equal(next.state.hp, 0);
-  assert.equal(next.ended, true);
-  assert.deepEqual(next.turns[0].choices, []);
+  const next = applyAnswer(adv, makePending('turn', 'Ik spring', 2), withChanges({ hp: -8 }), 3);
+  assert.equal(next.state.hp, 1);
+  assert.equal(next.ended, false);
+  assert.equal(next.state.peril, 'levensgevaar');
 });
 
 test('alinea\'s', () => {

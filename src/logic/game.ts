@@ -2,7 +2,11 @@
 // veilig toepassen. De app is baas over de staat; Claude stelt alleen wijzigingen voor.
 import { DEFAULT_LANG, langOf, t, textLengthKey, arcKey, type Key, type Lang } from '../i18n.ts';
 import { parseSound, planSound, wordCount, currentAmbience, currentMood } from './sound.ts';
-import type { Adventure, Answer, Arc, Attribute, CanonUpdate, Canon, CastMember, CastUpdate, EndPlan, GameState, Heal, PersonStatus, Place, Regen, TextLength, Trait, Hero, Pending, Picture, PictureKind, Turn, TurnRequest, World } from './types.ts';
+import {
+  DEFAULT_DIFFICULTY, LASTING, RISKS, RULES, addCheckpoint, avoidCost, buildFate, checkpointDue, difficultyOf, moveQuests, openQuest, perilOf, questSlots, scaleDamage, settleQuests, threadsOf,
+} from './rules.ts';
+import { COSTS } from './types.ts';
+import type { Adventure, Aftermath, Answer, Arc, Attribute, CanonUpdate, Canon, BondChange, CastMember, CastUpdate, Cost, Difficulty, EndPlan, GameState, Heal, Heart, Judgement, PersonStatus, QuestResult, Place, Regen, TextLength, Trait, Hero, Pending, Picture, PictureKind, Turn, TurnRequest, World } from './types.ts';
 
 export type Setting = { id: string; label: string; hint: string; classes: string[] };
 
@@ -65,6 +69,8 @@ export const ARCS: { id: Arc; turns: number | null }[] = [
 export const DEFAULT_ARC: Arc = 'middel';
 export const arcLabel = (id: Arc, lang: Lang = DEFAULT_LANG) => t(lang, arcKey(id, 'label'));
 export const arcHint = (id: Arc, lang: Lang = DEFAULT_LANG) => t(lang, arcKey(id, 'hint'));
+export const difficultyLabel = (id: Difficulty, lang: Lang = DEFAULT_LANG) => t(lang, `difficulty.${id}.label` as Key);
+export const difficultyHint = (id: Difficulty, lang: Lang = DEFAULT_LANG) => t(lang, `difficulty.${id}.hint` as Key);
 
 /** Aantal beurten tot het einde, of null als het avontuur onbeperkt is (ook bij oude avonturen zonder keuze). */
 export function arcTurns(arc: Arc | undefined): number | null {
@@ -104,7 +110,7 @@ export const cleanResumeNote = (note: string | undefined): string => (note ?? ''
  * `note` zegt hoe het verder moet. Een gevallen held komt terug met de helft van zijn leven; de verteller bedenkt hoe dat in het verhaal kan.
  */
 export function resumeStory(adv: Adventure, opts: ResumeOptions = {}, now = Date.now()): Adventure {
-  if (!adv.ended) return adv;
+  if (!adv.ended || adv.died) return adv; // een gestorven held komt alleen terug via een checkpoint
   const died = adv.state.hp <= 0;
   const at = turnCount(adv);
   const hp = died ? Math.max(1, Math.ceil(adv.state.maxHp / 2)) : adv.state.hp;
@@ -130,7 +136,7 @@ export const MAX_GOLD_CHANGE = 1_000_000_000;
 export const MAX_GOLD = 9_999_999_999;
 const MAX_INVENTORY = 30;
 const MAX_QUESTS = 30;
-const MAX_TRAITS = 20;
+const MAX_TRAITS = 30;
 const MAX_ATTRIBUTES = 8;
 const RECENT_TURNS = 6;
 const MAX_CAST = 40;
@@ -210,7 +216,7 @@ export function rollD20(rand: () => number = Math.random): number {
 }
 
 export function initialState(): GameState {
-  return { hp: START_HP, maxHp: START_HP, gold: START_GOLD, xp: 0, level: 1, location: '', attributes: [], inventory: [], quests: [], traits: [] };
+  return { hp: START_HP, maxHp: START_HP, gold: START_GOLD, xp: 0, level: 1, location: '', attributes: [], inventory: [], quests: [], traits: [], peril: 'rustig' };
 }
 
 export function newAdventure(world: World, hero: Hero, now = Date.now(), id = newId(now)): Adventure {
@@ -227,9 +233,10 @@ export function newAdventure(world: World, hero: Hero, now = Date.now(), id = ne
       wishes: world.wishes.trim(),
       textLength: world.textLength ?? DEFAULT_TEXT_LENGTH,
       arc: world.arc ?? DEFAULT_ARC,
+      difficulty: world.difficulty ?? DEFAULT_DIFFICULTY,
       ...(world.lang ? { lang: world.lang } : {}),
     },
-    hero: { name: hero.name.trim(), className: hero.className.trim(), powers: hero.powers.trim(), looks: hero.looks.trim() },
+    hero: { name: hero.name.trim(), className: hero.className.trim(), powers: hero.powers.trim(), looks: hero.looks.trim(), ...(hero.drive?.trim() ? { drive: hero.drive.trim() } : {}) },
     state: initialState(),
     summary: '',
     turns: [],
@@ -240,8 +247,8 @@ export function newAdventure(world: World, hero: Hero, now = Date.now(), id = ne
 }
 
 /** Een nieuwe beurt klaarzetten (nog niet verstuurd). */
-export function makePending(kind: 'start' | 'turn', action: string | null, now = Date.now(), rand: () => number = Math.random): Pending {
-  return { requestId: newId(now, rand), kind, action, roll: rollD20(rand), startedAt: now, posted: false, dispatched: false };
+export function makePending(kind: 'start' | 'turn', action: string | null, now = Date.now(), rand: () => number = Math.random, powers: string[] = []): Pending {
+  return { requestId: newId(now, rand), kind, action, roll: rollD20(rand), startedAt: now, posted: false, dispatched: false, ...(powers.length ? { powers } : {}) };
 }
 
 /** Het verzoek voor de workflow: alles wat de verteller nodig heeft, want die onthoudt zelf niets. */
@@ -255,8 +262,24 @@ export function buildRequest(adv: Adventure, pending: Pending, model: string, la
     setting: settingOf(w.setting, lang).label,
     tones: w.tones.filter((x) => x !== OWN_TONE).map((x) => toneLabel(x, lang)),
   };
+  const turn = pending.kind === 'start' ? 0 : turnCount(adv) + 1;
+  const total = endTotal(adv);
+  const difficulty = difficultyOf(adv);
+  const quests = settleQuests(adv.state.quests, turn, total);
+  const picked = (pending.powers ?? []).map((n) => (adv.state.traits ?? []).find((x) => same(x.name, n))).filter((x): x is Trait => !!x);
+  const avoid = avoidCost(adv.costs);
   return {
     id: pending.requestId,
+    rules: 2,
+    difficulty,
+    ...(pending.kind === 'turn' ? { fate: buildFate(adv.state, pending.roll, difficulty) } : {}),
+    threads: threadsOf(quests, turn, total, difficulty),
+    slots: questSlots(quests, total),
+    ...(adv.aftermath && adv.aftermath.at === turnCount(adv) ? { aftermath: adv.aftermath } : {}),
+    ...(avoid ? { avoidCost: avoid } : {}),
+    ...(picked.length ? { powers: picked } : {}),
+    ...(adv.state.powersListed ? {} : { listPowers: true }),
+    ...(adv.rewound && adv.rewound.at === turnCount(adv) ? { rewound: { how: adv.rewound.how } } : {}),
     createdAt: new Date(pending.startedAt).toISOString(),
     kind: pending.kind,
     model,
@@ -266,20 +289,39 @@ export function buildRequest(adv: Adventure, pending: Pending, model: string, la
     hero: adv.hero.heroLook ? { ...adv.hero, heroLook: defuse(adv.hero.heroLook) } : adv.hero,
     state: adv.state,
     summary: adv.summary,
-    cast: (adv.cast ?? []).map((c) => ({ ...c, look: defuse(c.look) })),
+    cast: castForRequest(adv.cast ?? []),
     ...(adv.canon ? { canon: adv.canon } : {}),
     recent: adv.turns.slice(-RECENT_TURNS).map((t) => {
       const picture = drawnPrompt(t);
-      return picture ? { action: t.action, narration: t.narration, picture } : { action: t.action, narration: t.narration };
+      return { action: t.action, narration: t.narration, ...(picture ? { picture } : {}), ...(t.powers?.length ? { powers: t.powers } : {}) };
     }),
     ...(adv.cast === undefined && pending.kind === 'turn' ? { earlierPictures: earlierPictures(adv) } : {}),
     action: pending.action,
     roll: pending.roll,
     // Beurt die nu geschreven wordt (de opening is 0) en de gekozen lengte, zodat de verteller naar een einde kan toewerken.
-    pacing: { turn: pending.kind === 'start' ? 0 : turnCount(adv) + 1, total: endTotal(adv), from: adv.endPlan?.from ?? 0 },
+    pacing: { turn, total, from: adv.endPlan?.from ?? 0 },
     ...(pending.kind === 'turn' && adv.resumed && adv.resumed.at === turnCount(adv) ? { resumed: { died: adv.resumed.died, ...(adv.resumed.note ? { note: adv.resumed.note } : {}) } } : {}),
     ...(sound ? { sound: { ambience: currentAmbience(adv.turns), mood: currentMood(adv.turns) } } : {}),
   };
+}
+
+/** Zoveel personages krijgen hun binnenkant mee (wat ze willen, vrezen, onthouden): de metgezellen en wie het laatst iets deed. */
+const INNER_CAST = 6;
+
+/** De cast voor de verteller. Iedereen houdt zijn mening over de held; de rest van de binnenkant alleen voor wie er nu toe doet. */
+function castForRequest(cast: CastMember[]): CastMember[] {
+  const alive = cast.map((c, i) => ({ c, i })).filter((x) => x.c.status !== 'dood');
+  const near = new Set([...alive.filter((x) => x.c.companion), ...alive.filter((x) => !x.c.companion).reverse()].slice(0, INNER_CAST).map((x) => x.i));
+  return cast.map((c, i) => {
+    const out: CastMember = { ...c, look: defuse(c.look) };
+    if (!near.has(i)) {
+      delete out.wants;
+      delete out.fears;
+      delete out.secret;
+      delete out.memories;
+    }
+    return out;
+  });
 }
 
 /** De prompt van het beeld dat bij een beurt echt gemaakt is (of wordt). */
@@ -324,6 +366,12 @@ export function mergeCast(cast: CastMember[], updates: CastUpdate[], heroName = 
     const mee = yesNo(u.companion);
     if (mee === 'ja') next.companion = true;
     else if (mee === 'nee') delete next.companion;
+    if (u.wants?.trim()) next.wants = u.wants.trim();
+    if (u.fears?.trim()) next.fears = u.fears.trim();
+    if (u.secret?.trim()) next.secret = u.secret.trim();
+    if (u.opinion?.trim()) next.opinion = u.opinion.trim();
+    if (u.bond) next.bond = u.bond === 'gebroken' ? -3 : Math.min(3, Math.max(-3, (next.bond ?? 0) + (u.bond === 'beter' ? 1 : -1)));
+    if (u.remember?.trim()) next.memories = [...(next.memories ?? []), u.remember.trim()].slice(-3);
     if (next.status === 'dood') delete next.companion; // een dode reist niet mee
     if (i >= 0) list.splice(i, 1);
     list.push(next);
@@ -358,6 +406,20 @@ const int = (v: unknown, lo: number, hi: number): number => {
   const n = typeof v === 'number' && Number.isFinite(v) ? Math.round(v) : 0;
   return Math.min(hi, Math.max(lo, n));
 };
+const oneOf = <X extends string>(v: unknown, list: readonly X[], or: X): X => (list.includes(v as X) ? (v as X) : or);
+
+/** Het oordeel van de verteller over de actie. Een risico zonder uitkomst (of andersom) telt als een gewone actie. */
+function parseJudgement(v: any): Judgement {
+  const j = v && typeof v === 'object' ? v : {};
+  return {
+    risk: oneOf(j.risk, ['geen', ...RISKS] as const, 'geen'),
+    plan: oneOf(j.plan, ['slim', 'gewoon', 'slecht', 'onmogelijk'] as const, 'gewoon'),
+    attribute: str(j.attribute, 40),
+    outcome: oneOf(j.outcome, ['geen', 'gelukt', 'prijs', 'mislukt', 'dood'] as const, 'geen'),
+    cost: oneOf(j.cost, COSTS, 'geen'),
+  };
+}
+const RESULTS = ['gelukt', 'half', 'mislukt', 'verlopen'] as const;
 const strList = (v: unknown, max: number, len: number): string[] =>
   Array.isArray(v) ? v.map((x) => str(x, len)).filter(Boolean).slice(0, max) : [];
 
@@ -368,14 +430,17 @@ export function parseAnswer(raw: unknown): Answer | null {
   const narration = typeof a.narration === 'string' ? a.narration.replace(/\r/g, '').trim().slice(0, 4000) : '';
   if (!narration) return null;
   const ch = a.changes && typeof a.changes === 'object' ? a.changes : {};
-  const check = a.check && typeof a.check === 'object' ? a.check : {};
+  const heart = a.heart && typeof a.heart === 'object' ? a.heart : {};
   const img = a.image && typeof a.image === 'object' ? a.image : {};
   const cn = a.canon && typeof a.canon === 'object' ? a.canon : {};
   return {
     title: str(a.title, 60),
     narration,
     choices: strList(a.choices, 3, 80),
-    check: { used: !!check.used, attribute: str(check.attribute, 40), dc: int(check.dc, 0, 30), success: check.success !== false },
+    judgement: parseJudgement(a.judgement),
+    peril: perilOf(a.peril),
+    heart: { want: str(heart.want, 120), dear: str(heart.dear, 120), fear: str(heart.fear, 120) },
+    powerHints: strList(a.powerHints, 4, 40),
     attributes: Array.isArray(a.attributes)
       ? a.attributes
           .map((x: any): Attribute => ({ name: str(x?.name, 30), value: int(x?.value, 0, 5) }))
@@ -391,7 +456,13 @@ export function parseAnswer(raw: unknown): Answer | null {
       addItems: strList(ch.addItems, 6, 40),
       removeItems: strList(ch.removeItems, 6, 40),
       addQuests: Array.isArray(ch.addQuests)
-        ? ch.addQuests.map((q: any) => ({ title: str(q?.title, 60), detail: str(q?.detail, 120) })).filter((q: { title: string }) => q.title).slice(0, 3)
+        ? ch.addQuests.map((q: any) => ({ title: str(q?.title, 60), detail: str(q?.detail, 120), main: !!q?.main, threat: str(q?.threat, 160) })).filter((q: { title: string }) => q.title).slice(0, 3)
+        : [],
+      questSteps: Array.isArray(ch.questSteps)
+        ? ch.questSteps.map((q: any) => ({ title: str(q?.title, 60), step: oneOf(q?.step, ['vooruit', 'dreiging'] as const, 'vooruit') })).filter((q: { title: string }) => q.title).slice(0, 6)
+        : [],
+      endQuests: Array.isArray(ch.endQuests)
+        ? ch.endQuests.map((q: any) => ({ title: str(q?.title, 60), result: oneOf(q?.result, RESULTS, 'gelukt') })).filter((q: { title: string }) => q.title).slice(0, 5)
         : [],
       completeQuests: strList(ch.completeQuests, 5, 60),
       location: str(ch.location, 60),
@@ -403,7 +474,7 @@ export function parseAnswer(raw: unknown): Answer | null {
               detail: str(t?.detail, 140),
             }))
             .filter((t: Trait) => t.name)
-            .slice(0, 4)
+            .slice(0, 8)
         : [],
       removeTraits: strList(ch.removeTraits, 4, 40),
     },
@@ -427,8 +498,14 @@ export function parseAnswer(raw: unknown): Answer | null {
             role: str(x?.role, 60),
             note: str(x?.note, 120),
             companion: yesNo(x?.companion),
+            wants: str(x?.wants, 120),
+            fears: str(x?.fears, 120),
+            secret: str(x?.secret, 120),
+            opinion: str(x?.opinion, 120),
+            bond: oneOf<BondChange>(x?.bond, ['', 'beter', 'slechter', 'gebroken'], ''),
+            remember: str(x?.remember, 120),
           }))
-          .filter((x: CastUpdate) => x.name && (x.look || x.status || x.home || x.role || x.note || x.companion))
+          .filter((x: CastUpdate) => x.name && (x.look || x.status || x.home || x.role || x.note || x.companion || x.wants || x.fears || x.secret || x.opinion || x.bond || x.remember))
           .slice(0, 20)
       : [],
     canon: {
@@ -530,6 +607,12 @@ export function applyAnswer(adv: Adventure, pending: Pending, answer: Answer, no
   const s = adv.state;
   const c = answer.changes;
   const notes: string[] = [];
+  const j = answer.judgement;
+  const difficulty = difficultyOf(adv);
+  const turnNo = pending.kind === 'start' ? 0 : turnCount(adv) + 1;
+  const total = endTotal(adv);
+  const died = j.outcome === 'dood';
+  const failed = died || j.outcome === 'mislukt' || j.plan === 'onmogelijk';
 
   // Leven, goud, ervaring en level.
   const xp = s.xp + c.xp;
@@ -539,12 +622,17 @@ export function applyAnswer(adv: Adventure, pending: Pending, answer: Answer, no
   // Schade en heling: een heling is een maat (klein/groot/volledig) die de app zelf uitrekent, zodat herstel niet
   // afhangt van het getal dat de verteller kiest. Een heling vervangt een positieve hp-wijziging; schade telt gewoon mee.
   const regen: Regen | undefined = c.regen === 'geen' ? undefined : c.regen === 'traag' || c.regen === 'snel' ? c.regen : s.regen;
-  const damage = c.heal ? Math.min(c.hp, 0) : c.hp;
+  const damage = scaleDamage(c.heal ? Math.min(c.hp, 0) : c.hp, difficulty);
   let hp = Math.min(maxHp, Math.max(0, s.hp + damage) + levelsUp * 2 + healAmount(c.heal, maxHp));
   // Zelfherstel van de held: alleen op een beurt zonder schade of heling, niet bij de start en niet als het verhaal klaar is.
   if (regen && pending.kind === 'turn' && !c.heal && c.hp >= 0 && hp > 0 && !answer.gameOver) {
     hp = Math.min(maxHp, hp + regenAmount(regen, maxHp));
   }
+  // Sterven kan alleen als de uitkomst dat zei (en de held gewaarschuwd was). Anders blijft hij op het randje staan,
+  // en is dat zelf de waarschuwing.
+  const edge = !died && s.hp + damage <= 0;
+  if (died) hp = 0;
+  else hp = Math.max(1, hp);
   if (levelsUp) notes.push(t(lang, 'note.level', { n: level }));
   const gold = Math.min(MAX_GOLD, Math.max(0, s.gold + c.gold));
 
@@ -565,23 +653,29 @@ export function applyAnswer(adv: Adventure, pending: Pending, answer: Answer, no
     notes.push(`+ ${item}`);
   }
 
-  // Quests.
+  // Quests: vooruitgang, dreiging en altijd een einde (gelukt, half, mislukt of verlopen).
+  const settled = settleQuests(s.quests, turnNo, total);
+  const openAt = settled.map((q, i) => (q.done ? -1 : i)).filter((i) => i >= 0);
+  const find = (title: string) => openAt[matchIndex(openAt.map((i) => settled[i].title), title)] ?? -1;
+  const ends = [...c.endQuests, ...c.completeQuests.map((title) => ({ title, result: 'gelukt' as QuestResult }))].map((e) => ({ index: find(e.title), result: e.result }));
+  const moved = moveQuests(
+    settled,
+    { steps: c.questSteps.map((x) => ({ index: find(x.title), step: x.step })), ends, failed: failed && !LASTING.includes(j.cost) },
+    turnNo,
+    total,
+    difficulty,
+  );
+  let quests = moved.quests;
   let questsDone = 0;
-  let quests = s.quests.map((q) => ({ ...q }));
-  for (const title of c.completeQuests) {
-    const openIdx = quests.map((x, i) => (x.done ? -1 : i)).filter((i) => i >= 0);
-    const k = matchIndex(openIdx.map((i) => quests[i].title), title);
-    if (k >= 0) {
-      const q = quests[openIdx[k]];
-      q.done = true;
-      questsDone++;
-      notes.push(t(lang, 'note.questDone', { title: q.title }));
-    }
+  for (const q of moved.ended) {
+    if (q.result === 'gelukt' || q.result === 'half') questsDone++;
+    notes.push(t(lang, q.result === 'half' ? 'note.questHalf' : q.result === 'mislukt' ? 'note.questFailed' : q.result === 'verlopen' ? 'note.questExpired' : 'note.questDone', { title: q.title }));
   }
   for (const q of c.addQuests) {
     if (quests.some((x) => same(x.title, q.title))) continue;
-    quests.push({ title: q.title, detail: q.detail, done: false });
-    notes.push(t(lang, 'note.questNew', { title: q.title }));
+    const before = quests.length;
+    quests = openQuest(quests, q, turnNo, total);
+    if (quests.length > before) notes.push(t(lang, 'note.questNew', { title: q.title }));
   }
   if (quests.length > MAX_QUESTS) {
     // Oude afgeronde quests eerst laten vallen.
@@ -589,6 +683,8 @@ export function applyAnswer(adv: Adventure, pending: Pending, answer: Answer, no
     const done = quests.filter((q) => q.done);
     quests = [...done.slice(Math.max(0, done.length - (MAX_QUESTS - open.length))), ...open];
   }
+  const big = moved.ended.find((q) => q.main) ?? moved.ended[0];
+  const aftermath: Aftermath | undefined = big ? { title: big.title, result: big.result ?? 'gelukt', threat: big.threat ?? '', at: turnNo } : undefined;
 
   const location = c.location || s.location;
   if (c.location && !same(c.location, s.location)) notes.push(t(lang, 'note.location', { name: c.location }));
@@ -620,8 +716,7 @@ export function applyAnswer(adv: Adventure, pending: Pending, answer: Answer, no
   }
   traits = traits.slice(-MAX_TRAITS);
 
-  const ended = answer.gameOver || hp <= 0;
-  if (ended) hp = Math.max(0, hp);
+  const ended = answer.gameOver || died;
 
   // Geluid: de keuze van de verteller plus wat de app uit de staat haalt (schade, genezing, dood, level, spullen).
   const sound = planSound(
@@ -652,20 +747,31 @@ export function applyAnswer(adv: Adventure, pending: Pending, answer: Answer, no
     notes,
     at: now,
     sound,
+    ...(pending.powers?.length ? { powers: pending.powers } : {}),
+    ...(pending.kind === 'turn' ? { judgement: j } : {}),
     ...(scene ? { scene } : {}),
     ...(scene && images && (im.show || pending.kind === 'start') ? { image: newPicture(`${pending.requestId}-beeld`, scene, now) } : {}),
   };
 
-  const hero: Hero = answer.heroLook ? { ...adv.hero, heroLook: answer.heroLook } : adv.hero;
+  const old = adv.hero.heart;
+  const heart: Heart = { want: answer.heart.want || old?.want || '', dear: answer.heart.dear || old?.dear || '', fear: answer.heart.fear || old?.fear || '' };
+  const hero: Hero = {
+    ...adv.hero,
+    ...(answer.heroLook ? { heroLook: answer.heroLook } : {}),
+    ...(heart.want || heart.dear || heart.fear ? { heart } : {}),
+  };
   const portraitPrompt = pending.kind === 'start' && answer.portrait ? answer.portrait : '';
   const portrait =
     portraitPrompt && images
       ? newPicture(`${adv.id}-portret`, { kind: 'portrait', prompt: portraitPrompt, fallback: `head and shoulders portrait of ${hero.heroLook || 'a person in a casual jacket'}, calm expression, plain softly lit background` }, now)
       : adv.portrait;
 
-  const state: GameState = { hp, maxHp, gold, xp, level, location, attributes, inventory, quests, traits, ...(regen ? { regen } : {}) };
-  return {
-    ...adv,
+  const peril = edge ? 'levensgevaar' : answer.peril || s.peril || 'rustig';
+  const state: GameState = { hp, maxHp, gold, xp, level, location, attributes, inventory, quests, traits, ...(regen ? { regen } : {}), peril, powersListed: true };
+  const costs: Cost[] = failed ? [...(adv.costs ?? []), j.cost].slice(-3) : (adv.costs ?? []);
+  const { aftermath: _old, ...rest } = adv;
+  const next: Adventure = {
+    ...rest,
     hero,
     ...(portrait ? { portrait } : {}),
     title: pending.kind === 'start' && answer.title ? answer.title : adv.title,
@@ -677,8 +783,14 @@ export function applyAnswer(adv: Adventure, pending: Pending, answer: Answer, no
     pending: null,
     error: null,
     ended,
+    ...(died ? { died: true } : {}),
+    ...(aftermath && !ended ? { aftermath } : {}),
+    costs,
+    powerHints: answer.powerHints,
     updatedAt: now,
   };
+  const save = checkpointDue(next, difficulty, turnNo, { start: pending.kind === 'start', questEnded: moved.ended.length > 0, rested: c.heal === 'volledig' });
+  return save ? addCheckpoint(next, difficulty, turnNo, location || next.title) : next;
 }
 
 /** Zichtbare tekst van de laatste beurt in de lijst ("Beurt 12"). */

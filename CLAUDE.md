@@ -122,6 +122,26 @@ de techniek (GitHub-branch + workflow + warme runner + APK via Releases) komt da
 
 - **Afronden en kwijtraken** (`matchIndex` in game.ts): `completeQuests` en `removeTraits` matchen niet meer alleen letterlijk maar ook op bijna-gelijke tekst (leestekens/accenten negeren, de ene tekst in de andere, genoeg gedeelde woorden; bij twijfel tussen twee geen match). De verteller moet elke beurt open quests en krachten naast het verhaal leggen (prompt: Bookkeeping check). Op het heldenscherm kan Joshua met de hand een quest afvinken (`finishQuestByHand`) en een kracht/zwakte weghalen (`dropTraitByHand`), met bevestiging. Aanleiding: quest niet afgevinkt en 'Zwarte vlam' bleef staan in het askroon-verhaal.
 
+## Regels die het verhaal gewicht geven (`src/logic/rules.ts`, getest in `rules.test.ts`)
+Aanleiding (dec 2026): Joshua miste "hart", vond de verteller te meegaand en de eeuwig doorlopende quests het doodst. Gemeten over 279 beurten:
+de held ging nooit dood, mislukken kostte meestal alleen wat leven, en een actie zonder worp mislukte nooit.
+- **Moeilijkheid** (`world.difficulty`: makkelijk / normaal / meedogenloos; oude avonturen = normaal). Gekozen op het startscherm, tijdens het spelen
+  te wijzigen in het paneel achter het scroll-icoon. Alle getallen staan in `RULES` (bonus op de worp, schade, dreiging, checkpoints, wanneer dodelijk).
+- **Uitkomst vooraf** (`buildFate`): de app maakt per eigenschap en risico een tabel (gelukt / prijs / mislukt / dood); de verteller beoordeelt alleen het plan
+  en het risico (`judgement`, staat in het schema vóór `narration`) en vertelt die uitkomst. Een slecht plan schuift het risico een stap op.
+- **De dood** kan alleen als `state.peril` aan het eind van de vórige beurt `levensgevaar` was (rode regel boven de invoer). Laat de verteller de held zonder
+  waarschuwing sterven, dan weigert de app het antwoord (`unfairDeath`). 0 leven zonder uitkomst `dood` wordt 1 leven + levensgevaar.
+- **Checkpoints** (`adv.checkpoints`, idee van Joshua): makkelijk = 2 bewaard, elke 5 beurten, na een quest of volledige rust, onbeperkt bruikbaar, vol leven;
+  normaal = 1, bij de start en als een quest eindigt, werkt één keer; meedogenloos = geen. Nooit bij weinig leven of levensgevaar. `restoreCheckpoint` kapt de
+  latere beurten af. Een dode held (`adv.died`) kan niet via "Toch doorgaan" verder.
+- **Quests eindigen altijd** (`moveQuests`): 1 hoofdquest + max. 2 zijquests, hoofdquest max. 15 beurten (bij een vast einde tot het einde), zijquest 7. Vooruitgang en
+  dreiging zijn verborgen; dreiging tikt bij mislukken en na 3 beurten stilstand. Moet hij eindigen, dan zegt het verzoek END IT NOW; doet de verteller het
+  niet, dan sluit de app hem als `verlopen`. Daarna één beurt nasleep (`adv.aftermath`). Onbeperkt = een reeks hoofdstukken.
+- **Hart**: `hero.drive` (eigen woorden) → `hero.heart {want, dear, fear}`; cast heeft `wants, fears, secret, opinion, bond (-3..3), memories (3)`. Zichtbaar op het
+  heldenscherm: hart en meningen; nooit `secret`, `wants`, `bond`.
+- **Krachten aantikken**: knoppen boven de invoer (max. 2, `powerList`, `powerHints` voorop), typen mag erbij. Beginkrachten komen als losse krachten in `traits`.
+- **Oude app-versies**: verzoeken zonder `rules: 2` gebruiken `rpg/v1/` (prompt + schema). Weghalen mag zodra niemand een oude APK gebruikt.
+
 ## Beelden (`src/pictures.tsx`, `src/services/images.ts`, `src/services/files.ts`)
 - De app roept Joshua's eigen Cloudflare Worker `claudia-image-mcp` (= zijn Images-koppeling) direct aan via JSON-RPC
   `tools/call generate_image` met `model: klein`, 512×512. URL (`…workers.dev/mcp/<SECRET>`) in SecureStore; testen

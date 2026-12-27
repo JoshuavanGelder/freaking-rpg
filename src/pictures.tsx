@@ -7,7 +7,7 @@ import * as img from './services/images';
 import { tt } from './i18n';
 import { deletePictures, savePicture } from './services/files';
 import { canMakeImage, promptAttempts, findPicture, imagesUsed, picturesOf, requestPicture, requestPortrait, styledPrompt, updatePicture } from './logic/game';
-import type { Adventure, Picture } from './logic/types';
+import type { Adventure, Picture, Turn } from './logic/types';
 
 type PicCtx = {
   /** "Toon scène": beeld van een beurt maken (of opnieuw proberen). */
@@ -15,6 +15,8 @@ type PicCtx = {
   retryPortrait: (advId: string) => void;
   /** Avontuur weggooien inclusief de beeldbestanden. */
   removeWithPictures: (adv: Adventure) => void;
+  /** Beelden van beurten die verdwijnen (terug naar een checkpoint) van de telefoon halen. */
+  dropPictures: (turns: Turn[]) => void;
 };
 
 const Ctx = createContext<PicCtx | null>(null);
@@ -152,6 +154,7 @@ export function PictureProvider({ children }: { children: React.ReactNode }) {
     () => ({
       showScene: (advId, turnId) => patchAdventure(advId, (a) => requestPicture(a, turnId)),
       retryPortrait: (advId) => patchAdventure(advId, (a) => requestPortrait(a)),
+      dropPictures: (turns) => deletePictures(turns.map((t) => t.image?.uri)),
       removeWithPictures: (adv) => {
         deletePictures(picturesOf(adv).map((p) => p.uri));
         removeAdventure(adv.id);

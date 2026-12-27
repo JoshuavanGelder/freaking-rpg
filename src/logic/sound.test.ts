@@ -219,7 +219,7 @@ test('applyAnswer: item, level en kleine actie', () => {
 test('applyAnswer: dood geeft de doodsgeluiden, einde zonder dood het eindgeluid', () => {
   let adv = newAdventure(world, hero, 1, 'adv-u');
   adv = applyAnswer(adv, makePending('start', null, 2), parseAnswer(raw())!, 3);
-  const dead = raw({ changes: { ...raw().changes, hp: -10, location: '' }, gameOver: true, sound: { ambience: '', mood: 'sad', sfx: ['monster_growl'] } });
+  const dead = raw({ judgement: { plan: 'slecht', risk: 'wanhopig', attribute: '', outcome: 'dood', cost: 'verwonding' }, changes: { ...raw().changes, hp: -10, location: '' }, gameOver: true, sound: { ambience: '', mood: 'sad', sfx: ['monster_growl'] } });
   const died = applyAnswer({ ...adv, state: { ...adv.state, hp: 4 } }, makePending('turn', 'x', 4), parseAnswer(dead)!, 5);
   assert.deepEqual(died.turns[1].sound?.sfx, ['monster_growl', 'death_sting']);
   assert.equal(died.ended, true);

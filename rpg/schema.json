@@ -6,6 +6,70 @@
       "type": "string",
       "description": "Only on the start turn: Title of the adventure in the story language, max 5 words. Otherwise empty string."
     },
+    "judgement": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Fill this in first. The outcome is decided by the table in the request; the narration then tells exactly that outcome.",
+      "properties": {
+        "plan": {
+          "type": "string",
+          "enum": [
+            "slim",
+            "gewoon",
+            "slecht",
+            "onmogelijk"
+          ],
+          "description": "How good the player's idea is here and now, judged honestly. onmogelijk = cannot work at all."
+        },
+        "risk": {
+          "type": "string",
+          "enum": [
+            "geen",
+            "veilig",
+            "riskant",
+            "wanhopig",
+            "kansloos"
+          ],
+          "description": "How dangerous or uncertain the action is, with the plan already counted (slim = one step safer, slecht = one step worse). geen = truly nothing at stake."
+        },
+        "attribute": {
+          "type": "string",
+          "description": "Attribute from the outcome table, copied exactly, or empty string for the row 'nothing fits' or risk geen."
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "geen",
+            "gelukt",
+            "prijs",
+            "mislukt",
+            "dood"
+          ],
+          "description": "Copied from the outcome table at that row and column. geen when risk is geen (mislukt when plan is onmogelijk). On the start turn: geen."
+        },
+        "cost": {
+          "type": "string",
+          "enum": [
+            "geen",
+            "verwonding",
+            "kwijt",
+            "vertrouwen",
+            "dreiging",
+            "gescheiden",
+            "kans",
+            "positie"
+          ],
+          "description": "What a prijs or mislukt really cost. geen only for the other outcomes."
+        }
+      },
+      "required": [
+        "plan",
+        "risk",
+        "attribute",
+        "outcome",
+        "cost"
+      ]
+    },
     "narration": {
       "type": "string",
       "description": "Narration in the story language, at most the ceiling the request gives under 'narration length per turn' and usually much shorter: one to three short sentences for a small action (eating, resting, looking around), a short paragraph or two for a normal action, the full ceiling only for big moments. Short paragraphs separated by a blank line. No numbers or game terms."
@@ -17,32 +81,14 @@
         "type": "string"
       }
     },
-    "check": {
-      "type": "object",
-      "additionalProperties": false,
-      "description": "Hidden skill check for this turn.",
-      "properties": {
-        "used": {
-          "type": "boolean"
-        },
-        "attribute": {
-          "type": "string",
-          "description": "Name of the hidden attribute used, or empty string."
-        },
-        "dc": {
-          "type": "integer",
-          "description": "Difficulty 8-18, or 0 when not used."
-        },
-        "success": {
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "used",
-        "attribute",
-        "dc",
-        "success"
-      ]
+    "peril": {
+      "type": "string",
+      "enum": [
+        "rustig",
+        "gevaar",
+        "levensgevaar"
+      ],
+      "description": "How dangerous the hero's situation is at the end of this turn. levensgevaar = a mistake now could kill; the narration must show it."
     },
     "attributes": {
       "type": "array",
@@ -116,29 +162,92 @@
         },
         "addQuests": {
           "type": "array",
+          "description": "New quest, only when the request says a slot is free. Usually empty.",
           "items": {
             "type": "object",
             "additionalProperties": false,
+            "description": "One quest with one clear question.",
             "properties": {
               "title": {
-                "type": "string"
+                "type": "string",
+                "description": "Max 7 words, story language."
               },
               "detail": {
-                "type": "string"
+                "type": "string",
+                "description": "What has to happen and for whom, max 12 words, story language."
+              },
+              "main": {
+                "type": "boolean",
+                "description": "True for the red thread of this chapter."
+              },
+              "threat": {
+                "type": "string",
+                "description": "What happens if the hero is too late or fails, one short sentence, story language."
               }
             },
             "required": [
               "title",
-              "detail"
+              "detail",
+              "main",
+              "threat"
             ]
           }
         },
-        "completeQuests": {
+        "questSteps": {
           "type": "array",
+          "description": "Open quests that moved this turn. vooruit = really closer to the answer, dreiging = the threat came closer.",
           "items": {
-            "type": "string"
-          },
-          "description": "Titles of open quests that are done this turn, copied exactly as written in the state. Required whenever the story finishes one."
+            "type": "object",
+            "additionalProperties": false,
+            "description": "One step.",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "Copied exactly from the request."
+              },
+              "step": {
+                "type": "string",
+                "enum": [
+                  "vooruit",
+                  "dreiging"
+                ],
+                "description": "Direction."
+              }
+            },
+            "required": [
+              "title",
+              "step"
+            ]
+          }
+        },
+        "endQuests": {
+          "type": "array",
+          "description": "Quests that end this turn, with the honest result. Required for a quest marked END IT NOW and whenever the story answers its question.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "One ended quest.",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "Copied exactly from the request."
+              },
+              "result": {
+                "type": "string",
+                "enum": [
+                  "gelukt",
+                  "half",
+                  "mislukt",
+                  "verlopen"
+                ],
+                "description": "How it ended."
+              }
+            },
+            "required": [
+              "title",
+              "result"
+            ]
+          }
         },
         "location": {
           "type": "string",
@@ -146,7 +255,7 @@
         },
         "addTraits": {
           "type": "array",
-          "description": "Powers or weaknesses the hero gains in the story this turn (not the ones in the player's own words). Same name again = updated description. Usually empty.",
+          "description": "Powers and weaknesses: on the start turn (or when the request asks) the hero's own ones as 3-6 usable powers plus weaknesses, later only what the story gives. Same name again = updated description. Usually empty.",
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -191,11 +300,19 @@
         "addItems",
         "removeItems",
         "addQuests",
-        "completeQuests",
+        "questSteps",
+        "endQuests",
         "location",
         "addTraits",
         "removeTraits"
       ]
+    },
+    "powerHints": {
+      "type": "array",
+      "description": "Names of at most 4 powers from the state (or new ones from this turn) that could be interesting now, copied exactly.",
+      "items": {
+        "type": "string"
+      }
     },
     "summary": {
       "type": "string",
@@ -203,7 +320,7 @@
     },
     "gameOver": {
       "type": "boolean",
-      "description": "True only when the hero dies or the story truly ends."
+      "description": "True only when the outcome is dood or the story truly ends."
     },
     "image": {
       "type": "object",
@@ -247,9 +364,33 @@
       "type": "string",
       "description": "Only on the start turn: English portrait prompt of the hero (head and shoulders, 25-50 words). Otherwise empty string."
     },
+    "heart": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Start turn (or when the request says it is not known yet): the hero's heart. Otherwise empty strings unless the story really changed it.",
+      "properties": {
+        "want": {
+          "type": "string",
+          "description": "What the hero wants, max 12 words, story language."
+        },
+        "dear": {
+          "type": "string",
+          "description": "Who or what the hero cannot bear to lose, max 12 words, story language."
+        },
+        "fear": {
+          "type": "string",
+          "description": "What the hero fears, max 12 words, story language."
+        }
+      },
+      "required": [
+        "want",
+        "dear",
+        "fear"
+      ]
+    },
     "cast": {
       "type": "array",
-      "description": "Recurring characters (not the hero) that are new this turn, missing from the cast, or whose look, status, home, role or note really changed. Empty when nothing changed. Empty string in a field = unchanged. Always return a character whose status changes (e.g. dies) or who moves house, even if their look is not known.",
+      "description": "Recurring characters (not the hero) that are new this turn, missing from the cast, or whose look, status, home, role, note, wish, fear, opinion or trust really changed. Empty when nothing changed. Empty string in a field = unchanged. Always return a character whose status changes (e.g. dies) or who moves house, even if their look is not known.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -292,6 +433,36 @@
               "nee"
             ],
             "description": "ja = travels with the hero now, nee = no longer with the hero. Empty string = unchanged."
+          },
+          "wants": {
+            "type": "string",
+            "description": "What this person wants for themselves, max 12 words, story language. Empty string = unchanged."
+          },
+          "fears": {
+            "type": "string",
+            "description": "What they are afraid of or cannot lose, max 12 words, story language. Empty string = unchanged."
+          },
+          "secret": {
+            "type": "string",
+            "description": "Something they hide, max 15 words, story language. The player never sees this field. Empty string = none or unchanged."
+          },
+          "opinion": {
+            "type": "string",
+            "description": "What they think of the hero and why, max 15 words, story language; the player can read this on the hero sheet, so no secrets. Empty string = unchanged."
+          },
+          "bond": {
+            "type": "string",
+            "enum": [
+              "",
+              "beter",
+              "slechter",
+              "gebroken"
+            ],
+            "description": "Did this turn change how much they trust the hero? Empty string = no."
+          },
+          "remember": {
+            "type": "string",
+            "description": "A small, specific moment with the hero from this turn that they will remember, max 15 words, story language. Usually empty."
           }
         },
         "required": [
@@ -301,7 +472,13 @@
           "home",
           "role",
           "note",
-          "companion"
+          "companion",
+          "wants",
+          "fears",
+          "secret",
+          "opinion",
+          "bond",
+          "remember"
         ]
       }
     },
@@ -449,16 +626,19 @@
   },
   "required": [
     "title",
+    "judgement",
     "narration",
     "choices",
-    "check",
+    "peril",
     "attributes",
     "changes",
+    "powerHints",
     "summary",
     "gameOver",
     "image",
     "heroLook",
     "portrait",
+    "heart",
     "cast",
     "canon",
     "sound"

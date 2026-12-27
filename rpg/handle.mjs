@@ -38,7 +38,9 @@ export async function handleRequest(id, dataDir) {
   }
   const model = MODELS.includes(request.model) ? request.model : 'sonnet';
   const prompt = renderRequest(request);
-  const schema = readFileSync(join(here, 'schema.json'), 'utf8');
+  // Een oudere versie van de app kent de nieuwe regels niet: die houdt de oude instructies en het oude antwoord.
+  const rules = request.rules === 2 ? here : join(here, 'v1');
+  const schema = readFileSync(join(rules, 'schema.json'), 'utf8');
 
   // Lege werkmap: Claude hoeft niets uit de repo te lezen, en heeft geen tools nodig.
   const cwd = mkdtempSync(join(tmpdir(), 'rpg-'));
@@ -50,7 +52,7 @@ export async function handleRequest(id, dataDir) {
     '--output-format', 'json',
     '--json-schema', schema,
     '--model', model,
-    '--system-prompt-file', join(here, 'prompt.md'),
+    '--system-prompt-file', join(rules, 'prompt.md'),
     '--tools', '',
     '--permission-mode', 'dontAsk',
     '--max-turns', '3',

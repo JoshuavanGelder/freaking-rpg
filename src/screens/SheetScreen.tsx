@@ -33,6 +33,14 @@ export function SheetScreen({ id }: { id: string }) {
   // Krachten eerst, dan zwaktes; elk in de volgorde waarin ze kwamen.
   const traits = [...(s.traits ?? [])].sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'kracht' ? -1 : 1));
 
+  const heart = [
+    [t('sheet.want'), h.heart?.want],
+    [t('sheet.dear'), h.heart?.dear],
+    [t('sheet.fear'), h.heart?.fear],
+  ].filter((x) => x[1]) as [string, string][];
+  // Wie er het laatst toe deed eerst. Wat iemand geheim houdt staat hier nooit.
+  const people = [...(adv.cast ?? [])].reverse().filter((c) => c.opinion || c.role).slice(0, 8);
+
   return (
     <Screen gap={22}>
       <TopBar onBack={nav.back} title={t('sheet.title')} center />
@@ -102,6 +110,18 @@ export function SheetScreen({ id }: { id: string }) {
         />
       ) : null}
 
+      {heart.length ? (
+        <View style={{ gap: 10 }}>
+          <Label>{t('sheet.heart')}</Label>
+          {heart.map(([label, text]) => (
+            <T key={label} size={15} style={{ lineHeight: 22 }}>
+              <T size={15} color={C.muted}>{label}: </T>
+              {text}
+            </T>
+          ))}
+        </View>
+      ) : null}
+
       {h.powers || traits.length ? (
         <View style={{ gap: 10 }}>
           <Label>{t('sheet.powers')}</Label>
@@ -157,6 +177,32 @@ export function SheetScreen({ id }: { id: string }) {
         </View>
       ) : null}
 
+      {people.length ? (
+        <View style={{ gap: 10 }}>
+          <Label>{t('sheet.people')}</Label>
+          <View style={{ borderRadius: 14, backgroundColor: C.card }}>
+            {people.map((c, i) => (
+              <View key={c.name} style={{ paddingHorizontal: 16, paddingVertical: 12, gap: 4, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
+                <T size={15} weight="semibold" color={c.status === 'dood' ? C.muted : C.ink}>
+                  {c.name}
+                  {c.status === 'dood' ? ` · ${t('sheet.dead')}` : c.status === 'vermist' ? ` · ${t('sheet.missing')}` : ''}
+                </T>
+                {c.role ? (
+                  <T size={13} color={C.muted}>
+                    {c.role}
+                  </T>
+                ) : null}
+                {c.opinion && c.status !== 'dood' ? (
+                  <T size={14} style={{ lineHeight: 20 }}>
+                    {c.opinion}
+                  </T>
+                ) : null}
+              </View>
+            ))}
+          </View>
+        </View>
+      ) : null}
+
       <View style={{ gap: 10 }}>
         <Label right={<T size={13} color={C.muted}>{tn('sheet.items', s.inventory.length)}</T>}>{t('sheet.bag')}</Label>
         {s.inventory.length ? (
@@ -186,6 +232,11 @@ export function SheetScreen({ id }: { id: string }) {
             <Row key={q.title} style={{ gap: 12, alignItems: 'flex-start', padding: 14, borderRadius: 14, backgroundColor: C.card }}>
               <View style={{ width: 10, height: 10, borderRadius: 5, marginTop: 5, backgroundColor: C.gold }} />
               <View style={{ flex: 1, gap: 2 }}>
+                {q.main ? (
+                  <T size={12} weight="bold" color={C.gold}>
+                    {t('sheet.main')}
+                  </T>
+                ) : null}
                 <T size={15} weight="semibold">
                   {q.title}
                 </T>
@@ -218,7 +269,11 @@ export function SheetScreen({ id }: { id: string }) {
         )}
         {done.map((q) => (
           <Row key={q.title} style={{ gap: 12, paddingHorizontal: 14 }}>
-            <Icon name="check" size={16} color={C.good} strokeWidth={2.5} />
+            {q.result === 'mislukt' || q.result === 'verlopen' ? (
+              <Icon name="close" size={16} color={C.hp} strokeWidth={2.5} />
+            ) : (
+              <Icon name="check" size={16} color={C.good} strokeWidth={2.5} />
+            )}
             <T size={14} color={C.muted} style={{ flex: 1, textDecorationLine: 'line-through' }}>
               {q.title}
             </T>

@@ -17,6 +17,8 @@ import {
   TONES,
   arcHint,
   arcLabel,
+  difficultyHint,
+  difficultyLabel,
   settingsList,
   textLengthHint,
   textLengthLabel,
@@ -24,6 +26,7 @@ import {
   toneLabel,
   worldProblem,
 } from '../logic/game';
+import { DEFAULT_DIFFICULTY, DIFFICULTIES } from '../logic/rules';
 import type { World } from '../logic/types';
 
 /** Stap 1: wereld en toon kiezen. */
@@ -40,6 +43,7 @@ export function NewScreen() {
     wishes: '',
     textLength: DEFAULT_TEXT_LENGTH,
     arc: DEFAULT_ARC,
+    difficulty: DEFAULT_DIFFICULTY,
     lang: state.settings.lang,
   });
   const [tried, setTried] = useState(false);
@@ -48,6 +52,7 @@ export function NewScreen() {
   // Een bewaard concept van een oudere versie heeft deze keuzes nog niet.
   const textLength = world.textLength ?? DEFAULT_TEXT_LENGTH;
   const arc = world.arc ?? DEFAULT_ARC;
+  const difficulty = world.difficulty ?? DEFAULT_DIFFICULTY;
   // Een bewaard concept van een oudere versie heeft nog geen verhaaltaal: dan geldt de taal van de app.
   const storyLang = world.lang ?? state.settings.lang;
 
@@ -140,6 +145,18 @@ export function NewScreen() {
         </Row>
         <T size={13} color={C.muted}>
           {arc === 'onbeperkt' ? arcHint(arc, lang) : t('new.arc.withEnding', { hint: arcHint(arc, lang) })}
+        </T>
+      </View>
+
+      <View style={{ gap: 10 }}>
+        <Label>{t('new.difficulty')}</Label>
+        <Row style={{ flexWrap: 'wrap', gap: 8 }}>
+          {DIFFICULTIES.map((d) => (
+            <Chip key={d} label={difficultyLabel(d, lang)} selected={difficulty === d} onPress={() => set({ difficulty: d })} />
+          ))}
+        </Row>
+        <T size={13} color={C.muted} style={{ lineHeight: 19 }}>
+          {difficultyHint(difficulty, lang)}
         </T>
       </View>
 

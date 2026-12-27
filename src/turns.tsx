@@ -8,6 +8,7 @@ import { fetchClaudeStatus } from './services/status';
 import { responseHealth, type ClaudeHealth } from './logic/status';
 import { addUsage } from './logic/usage';
 import { applyAnswer, buildRequest, cleanResumeNote, makePending, newAdventure, parseAnswer, resumeAction, resumeStory, storyLang, type ResumeOptions } from './logic/game';
+import { difficultyOf, unfairDeath } from './logic/rules';
 import { tt } from './i18n';
 import type { Adventure, Hero, Pending, TurnError, TurnErrorKind, TurnResponse, World } from './logic/types';
 
@@ -18,7 +19,7 @@ type TurnCtx = {
   health: ClaudeHealth;
   phase: Record<string, Phase>;
   startAdventure: (world: World, hero: Hero) => string;
-  act: (id: string, action: string) => void;
+  act: (id: string, action: string, powers?: string[]) => void;
   resume: (id: string, opts?: ResumeOptions) => void;
   retry: (id: string) => void;
   dismiss: (id: string) => void;
@@ -178,6 +179,8 @@ export function TurnProvider({ children }: { children: React.ReactNode }) {
       }
       const answer = parseAnswer(response.answer);
       if (!answer) throw new TurnFail('fout', tt('turn.unreadable'), null, runUrl);
+      const before = getAdv(id);
+      if (before && unfairDeath(before.state, difficultyOf(before), answer.judgement)) throw new TurnFail('fout', tt('turn.unfairDeath'), null, runUrl);
       const st = current().settings;
       const images = st.images && st.imageUrlSet;
       patchAdventure(id, (a) => (a.pending?.requestId === p.requestId ? applyAnswer(a, p, answer, Date.now(), images) : a));
@@ -235,11 +238,11 @@ export function TurnProvider({ children }: { children: React.ReactNode }) {
         setTimeout(() => run(adv.id), 0);
         return adv.id;
       },
-      act: (id, action) => {
+      act: (id, action, powers) => {
         const a = getAdv(id);
         const text = action.trim();
         if (!a || a.pending || a.ended || !text) return;
-        patchAdventure(id, (x) => ({ ...x, pending: makePending('turn', text), error: null }));
+        patchAdventure(id, (x) => ({ ...x, pending: makePending('turn', text, undefined, undefined, powers), error: null }));
         setTimeout(() => run(id), 0);
         checkWarm(true);
       },
@@ -247,7 +250,7 @@ export function TurnProvider({ children }: { children: React.ReactNode }) {
         // Afgesloten verhaal toch voortzetten: meteen een beurt starten, zodat de keuzes er weer zijn.
         // Zei de speler hoe het verder moet, dan is dat zijn actie (te zien in het verhaal); anders de standaardzin.
         const a = getAdv(id);
-        if (!a || !a.ended || a.pending) return;
+        if (!a || !a.ended || a.died || a.pending) return;
         const action = cleanResumeNote(opts?.note) || resumeAction(storyLang(a));
         patchAdventure(id, (x) => ({ ...resumeStory(x, opts), pending: makePending('turn', action), error: null }));
         setTimeout(() => run(id), 0);
@@ -257,7 +260,7 @@ export function TurnProvider({ children }: { children: React.ReactNode }) {
         const a = getAdv(id);
         if (!a?.pending) return;
         const old = a.pending;
-        patchAdventure(id, (x) => ({ ...x, pending: makePending(old.kind, old.action), error: null }));
+        patchAdventure(id, (x) => ({ ...x, pending: makePending(old.kind, old.action, undefined, undefined, old.powers), error: null }));
         setTimeout(() => run(id), 0);
       },
       dismiss: (id) => {

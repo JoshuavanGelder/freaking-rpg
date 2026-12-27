@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAdventure, useApp } from '../store';
 import { useTurns, type Phase } from '../turns';
 import { useT } from '../lang';
+import { t as tIn } from '../i18n';
 import { usePictures } from '../pictures';
 import { PictureBox } from '../picture-view';
 import { clearDraft, useDraft } from '../drafts';
@@ -14,8 +15,9 @@ import { useNav } from '../nav';
 import { C, F } from '../theme';
 import { Icon } from '../icons';
 import { Bar, Button, Chip, Field, IconButton, Row, T, TopBar } from '../ui';
-import { MAX_TURNS_MORE, MIN_RESUME_TURNS, formatGold, paragraphs, setTurnsLeft, turnsLeft, worldLabel } from '../logic/game';
-import type { Adventure, Turn } from '../logic/types';
+import { MAX_TURNS_MORE, MIN_RESUME_TURNS, difficultyHint, difficultyLabel, formatGold, paragraphs, setTurnsLeft, storyLang, turnsLeft, worldLabel } from '../logic/game';
+import { DIFFICULTIES, RULES, difficultyOf, powerList, restoreCheckpoint, setDifficulty, togglePower, usableCheckpoints } from '../logic/rules';
+import type { Adventure, Difficulty, Turn } from '../logic/types';
 
 export function StoryScreen({ id }: { id: string }) {
   const adv = useAdventure(id);
@@ -109,10 +111,10 @@ export function StoryScreen({ id }: { id: string }) {
           {adv.turns.map((t) => (
             <TurnView key={t.id} turn={t} onRetryImage={() => showScene(adv.id, t.id)} />
           ))}
-          {adv.pending ? <PendingAction text={adv.pending.action} /> : null}
+          {adv.pending ? <PendingAction text={adv.pending.action} powers={adv.pending.powers} /> : null}
           {waiting ? <Waiting adv={adv} /> : null}
           {adv.error ? <ErrorCard adv={adv} /> : null}
-          {adv.ended ? <EndCard adv={adv} /> : null}
+          {adv.ended ? adv.died ? <DeathCard adv={adv} /> : <EndCard adv={adv} /> : null}
         </ScrollView>
       </RevealCtx.Provider>
 
@@ -124,7 +126,7 @@ export function StoryScreen({ id }: { id: string }) {
 function TurnView({ turn, onRetryImage }: { turn: Turn; onRetryImage: () => void }) {
   return (
     <View style={{ gap: 16 }}>
-      {turn.action ? <Bubble text={turn.action} /> : null}
+      {turn.action ? <Bubble text={turn.action} powers={turn.powers} /> : null}
       {paragraphs(turn.narration).map((p, i) => (
         <T key={i} weight="story" size={17} selectable style={{ lineHeight: 27 }}>
           {p}
@@ -147,7 +149,7 @@ function TurnView({ turn, onRetryImage }: { turn: Turn; onRetryImage: () => void
   );
 }
 
-function Bubble({ text }: { text: string }) {
+function Bubble({ text, powers }: { text: string; powers?: string[] }) {
   return (
     <View
       style={{
@@ -160,8 +162,14 @@ function Bubble({ text }: { text: string }) {
         backgroundColor: C.accentTint,
         borderWidth: 1,
         borderColor: C.accentLine,
+        gap: 4,
       }}
     >
+      {powers?.length ? (
+        <T size={12} weight="bold" color={C.accent}>
+          {powers.join(' + ')}
+        </T>
+      ) : null}
       <T size={15} style={{ lineHeight: 21 }}>
         {text}
       </T>
@@ -169,8 +177,8 @@ function Bubble({ text }: { text: string }) {
   );
 }
 
-function PendingAction({ text }: { text: string | null }) {
-  return text ? <Bubble text={text} /> : null;
+function PendingAction({ text, powers }: { text: string | null; powers?: string[] }) {
+  return text ? <Bubble text={text} powers={powers} /> : null;
 }
 
 function Step({ state, label }: { state: 'done' | 'active' | 'todo'; label: string }) {
@@ -319,6 +327,10 @@ function EndPlan({ adv, onClose }: { adv: Adventure; onClose: () => void }) {
   const tr = useT();
   const { t } = tr;
   const left = turnsLeft(adv);
+  const { lang } = tr;
+  const difficulty = difficultyOf(adv);
+  const [level, setLevel] = useState<Difficulty>(difficulty);
+  const drops = RULES[level].checkpoints === 0 && !!adv.checkpoints?.length;
   const [n, setN] = useState<number | null>(left === null ? 10 : Math.min(MAX_TURNS_MORE, Math.max(1, left)));
   const presets: Preset[] = [
     { key: 'wrapUp', label: t('end.preset.wrapUp'), value: 1 },
@@ -344,6 +356,67 @@ function EndPlan({ adv, onClose }: { adv: Adventure; onClose: () => void }) {
           onClose();
         }}
       />
+      <T size={15} weight="bold" style={{ marginTop: 6 }}>
+        {t('end.difficulty')}
+      </T>
+      <Row style={{ flexWrap: 'wrap', gap: 8 }}>
+        {DIFFICULTIES.map((d) => (
+          <Chip key={d} label={difficultyLabel(d, lang)} selected={level === d} onPress={() => setLevel(d)} />
+        ))}
+      </Row>
+      <T size={13} color={C.muted} style={{ lineHeight: 19 }}>
+        {difficultyHint(level, lang)}
+        {drops && level !== difficulty ? ` ${t('end.difficultyDrop')}` : ''}
+      </T>
+      {level !== difficulty ? (
+        <Button
+          label={difficultyLabel(level, lang)}
+          icon="check"
+          variant="outline"
+          onPress={() => {
+            patchAdventure(adv.id, (a) => setDifficulty(a, level));
+            onClose();
+          }}
+        />
+      ) : null}
+    </View>
+  );
+}
+
+/** De held is dood: terug naar een checkpoint als dat er is, anders is dit het einde. */
+function DeathCard({ adv }: { adv: Adventure }) {
+  const nav = useNav();
+  const { patchAdventure } = useApp();
+  const { t } = useT();
+  const { dropPictures } = usePictures();
+  const points = usableCheckpoints(adv);
+  const once = points.length > 0 && !RULES[difficultyOf(adv)].reuse;
+  return (
+    <View style={{ padding: 18, borderRadius: 16, borderWidth: 1.5, borderColor: C.hp, gap: 14 }}>
+      <View style={{ alignItems: 'center', gap: 12 }}>
+        <Icon name="heart" size={28} color={C.hp} strokeWidth={1.75} />
+        <T weight="display" size={22} style={{ textAlign: 'center' }}>
+          {t('dead.title')}
+        </T>
+        <T size={14} color={C.muted} style={{ textAlign: 'center', lineHeight: 20 }}>
+          {points.length ? t('dead.checkpoint') : t('dead.final', { name: adv.hero.name })}
+          {once ? ` ${t('dead.once')}` : ''}
+        </T>
+      </View>
+      {points.map((cp, i) => (
+        <Button
+          key={cp.id}
+          label={cp.at === 0 ? t('dead.buttonStart') : t('dead.button', { n: cp.at, place: cp.label })}
+          variant={i ? 'outline' : 'primary'}
+          icon="refresh"
+          onPress={() => {
+            dropPictures(adv.turns.slice(cp.turns));
+            patchAdventure(adv.id, (a) => restoreCheckpoint(a, cp.id));
+          }}
+          style={{ alignSelf: 'stretch' }}
+        />
+      ))}
+      <Button label={t('endCard.new')} variant={points.length ? 'ghost' : 'primary'} onPress={() => nav.replace({ name: 'new' })} style={{ alignSelf: 'stretch' }} />
     </View>
   );
 }
@@ -396,6 +469,9 @@ function EndCard({ adv }: { adv: Adventure }) {
   );
 }
 
+/** Zoveel krachten staan direct in beeld; de rest zit achter "Alle krachten". */
+const FEW_POWERS = 4;
+
 function ActionBar({ adv, disabled, bottom }: { adv: Adventure; disabled: boolean; bottom: number }) {
   const { act } = useTurns();
   const { t } = useT();
@@ -406,11 +482,24 @@ function ActionBar({ adv, disabled, bottom }: { adv: Adventure; disabled: boolea
   // Keuzes zijn eerst verstopt (eerst het verhaal lezen); bij elke nieuwe beurt weer dicht.
   const [openFor, setOpenFor] = useState<string | null>(null);
   const open = !!last && openFor === last.id;
-  const send = (t: string) => {
-    if (disabled || !t.trim()) return;
+  // Krachten aantikken in plaats van typen. Je keuze blijft staan als je even naar je held kijkt.
+  const [draft, setPicked] = useDraft<string[]>(`krachten-${adv.id}`, []);
+  const [allPowers, setAllPowers] = useState(false);
+  const powers = powerList(adv);
+  const picked = draft.filter((p) => powers.some((x) => x.name === p));
+  const few = powers.slice(0, FEW_POWERS);
+  const shown = allPowers ? powers : [...few, ...powers.slice(FEW_POWERS).filter((p) => picked.includes(p.name))];
+  const ready = !disabled && (!!text.trim() || picked.length > 0);
+  const send = (typed: string, withPowers = true) => {
+    const use = withPowers ? picked : [];
+    if (disabled || (!typed.trim() && !use.length)) return;
+    const story = storyLang(adv);
+    const action = typed.trim() || tIn(story, 'action.usePower', { names: use.join(` ${tIn(story, 'action.and')} `) });
     sound.tick();
-    act(adv.id, t);
+    act(adv.id, action, use);
     setText('');
+    setPicked([]);
+    setAllPowers(false);
     setOpenFor(null);
   };
   return (
@@ -443,7 +532,7 @@ function ActionBar({ adv, disabled, bottom }: { adv: Adventure; disabled: boolea
         <Pressable
           key={c}
           accessibilityRole="button"
-          onPress={() => send(c)}
+          onPress={() => send(c, false)}
           style={({ pressed }) => ({
             minHeight: 48,
             paddingHorizontal: 14,
@@ -460,13 +549,38 @@ function ActionBar({ adv, disabled, bottom }: { adv: Adventure; disabled: boolea
           </T>
         </Pressable>
       ))}
+      {!disabled && adv.state.peril === 'levensgevaar' ? (
+        <Row style={{ gap: 8, justifyContent: 'center' }}>
+          <Icon name="alert" size={16} color={C.hp} />
+          <T size={13} weight="semibold" color={C.hp} style={{ flexShrink: 1 }}>
+            {t('peril.warn')}
+          </T>
+        </Row>
+      ) : null}
+      {!disabled && powers.length ? (
+        <ScrollView
+          horizontal={!allPowers}
+          showsHorizontalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          accessibilityLabel={t('action.powersA11y')}
+          style={{ flexGrow: 0, maxHeight: allPowers ? 190 : 44 }}
+          contentContainerStyle={{ flexDirection: 'row', flexWrap: allPowers ? 'wrap' : 'nowrap', gap: 8 }}
+        >
+          {shown.map((p) => (
+            <Chip key={p.name} label={p.name} selected={picked.includes(p.name)} onPress={() => setPicked(togglePower(picked, p.name))} />
+          ))}
+          {powers.length > FEW_POWERS ? (
+            <Chip dashed label={allPowers ? t('action.lessPowers') : t('action.morePowers', { n: powers.length })} onPress={() => setAllPowers(!allPowers)} />
+          ) : null}
+        </ScrollView>
+      ) : null}
       <Row style={{ gap: 8, marginTop: open && choices.length ? 4 : 0 }}>
         <TextInput
           accessibilityLabel={t('action.label')}
           value={text}
           onChangeText={setText}
           editable={!disabled}
-          placeholder={disabled ? t('action.placeholderWaiting') : t('action.placeholder')}
+          placeholder={disabled ? t('action.placeholderWaiting') : picked.length ? t('action.withPower') : t('action.placeholder')}
           placeholderTextColor={C.dim}
           onSubmitEditing={() => send(text)}
           returnKeyType="send"
@@ -493,10 +607,10 @@ function ActionBar({ adv, disabled, bottom }: { adv: Adventure; disabled: boolea
             borderRadius: 12,
             alignItems: 'center',
             justifyContent: 'center',
-            backgroundColor: disabled || !text.trim() ? C.cardHi : pressed ? C.accentPressed : C.accent,
+            backgroundColor: !ready ? C.cardHi : pressed ? C.accentPressed : C.accent,
           })}
         >
-          <Icon name="arrow" size={20} color={disabled || !text.trim() ? C.dim : C.onAccent} strokeWidth={2.5} />
+          <Icon name="arrow" size={20} color={!ready ? C.dim : C.onAccent} strokeWidth={2.5} />
         </Pressable>
       </Row>
     </View>

@@ -81,6 +81,15 @@ export function HeroScreen({ world }: { world: World }) {
       </View>
 
       <Field
+        label={t('hero.drive.label')}
+        extra={t('new.wishes.extra')}
+        value={hero.drive ?? ''}
+        onChangeText={(x) => set({ drive: x })}
+        placeholder={t('hero.drive.placeholder')}
+        multiline
+      />
+
+      <Field
         label={t('hero.looks.label')}
         extra={t('hero.looks.extra')}
         value={hero.looks}

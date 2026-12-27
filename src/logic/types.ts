@@ -14,7 +14,11 @@ export type World = {
   arc?: Arc;
   /** Taal waarin dit avontuur verteld wordt. undefined = avontuur van vóór deze keuze (Nederlands). */
   lang?: Lang;
+  /** Moeilijkheid (zie src/logic/rules.ts). undefined = avontuur van vóór deze keuze (normaal). */
+  difficulty?: Difficulty;
 };
+
+export type Difficulty = 'makkelijk' | 'normaal' | 'meedogenloos';
 
 export type TextLength = 'kort' | 'normaal' | 'uitgebreid';
 export type Arc = 'kort' | 'middel' | 'lang' | 'onbeperkt';
@@ -31,7 +35,12 @@ export type Hero = {
   powers: string; // krachten en zwaktes in eigen woorden
   looks: string; // uiterlijk in eigen woorden
   heroLook?: string; // Engelse beschrijving voor beelden, door de verteller gemaakt bij de start
+  drive?: string; // wat de held wil of niet kwijt wil, in eigen woorden (optioneel)
+  heart?: Heart; // wat de verteller daarvan maakte (zichtbaar op het heldenscherm)
 };
+
+/** Het hart van de held: wat hij wil, wie of wat hij niet kwijt wil, en waar hij bang voor is. */
+export type Heart = { want: string; dear: string; fear: string };
 
 export type PictureKind = 'portrait' | 'scene' | 'action' | 'character';
 
@@ -67,6 +76,13 @@ export type CastMember = {
   role?: string; // Nederlands: wie het is, kort
   note?: string; // Nederlands: wat onthouden moet worden (hoe iemand stierf, een belofte)
   companion?: boolean; // reist nu met de held mee
+  // Binnenkant: hierdoor wil, vindt en onthoudt iemand iets. In de taal van het verhaal.
+  wants?: string;
+  fears?: string;
+  secret?: string; // nooit zichtbaar in de app
+  opinion?: string; // wat deze persoon van de held vindt en waarom (zichtbaar op het heldenscherm)
+  bond?: number; // verborgen: -3 (gebroken) tot 3 (door het vuur)
+  memories?: string[]; // laatste 3 kleine momenten met de held
 };
 
 /** Wijziging van een personage zoals de verteller die teruggeeft: lege tekst = ongewijzigd. */
@@ -78,7 +94,15 @@ export type CastUpdate = {
   role?: string;
   note?: string;
   companion?: '' | 'ja' | 'nee';
+  wants?: string;
+  fears?: string;
+  secret?: string;
+  opinion?: string;
+  bond?: BondChange;
+  remember?: string;
 };
+
+export type BondChange = '' | 'beter' | 'slechter' | 'gebroken';
 
 /** Vaste plek in de wereld (een huis, winkel, schuilplaats), zodat die elke keer hetzelfde is. */
 export type Place = { name: string; detail: string };
@@ -88,7 +112,41 @@ export type Canon = { places: Place[]; facts: string[]; time: string };
 
 /** Wijzigingen aan het canon-blad, zoals de verteller ze teruggeeft. */
 export type CanonUpdate = { places: Place[]; facts: string[]; forgetFacts: string[]; time: string };
-export type Quest = { title: string; detail: string; done: boolean };
+export type QuestResult = 'gelukt' | 'half' | 'mislukt' | 'verlopen';
+
+/** Een quest heeft altijd een einde: hij lukt, lukt half, mislukt of verloopt (src/logic/rules.ts). Cijfers blijven verborgen. */
+export type Quest = {
+  title: string;
+  detail: string;
+  done: boolean;
+  main?: boolean;
+  threat?: string; // wat er gebeurt als de held het laat liggen of te vaak faalt
+  born?: number; // beurt waarop hij begon (ontbreekt bij quests van vóór de levensloop)
+  deadline?: number; // uiterlijk op deze beurt komt er een einde aan
+  progress?: number;
+  size?: number;
+  danger?: number;
+  movedAt?: number; // laatste beurt met vooruitgang (of met een tik van de dreiging)
+  result?: QuestResult;
+};
+
+/** Hoe gevaarlijk de situatie is waarin de held nu staat. Zonder deze waarschuwing vooraf kan hij niet sterven. */
+export type Peril = 'rustig' | 'gevaar' | 'levensgevaar';
+
+/** Risico van een actie, het plan al meegewogen. kansloos = kan niet lukken. */
+export type Risk = 'veilig' | 'riskant' | 'wanhopig' | 'kansloos';
+export type Outcome = 'gelukt' | 'prijs' | 'mislukt' | 'dood';
+export type FateRow = { attribute: string } & Record<Risk, Outcome>;
+/** De uitkomst van deze beurt, door de app bepaald vóór de verteller schrijft. */
+export type Fate = { rows: FateRow[]; lethal: Record<Risk, boolean> };
+
+export const COSTS = ['geen', 'verwonding', 'kwijt', 'vertrouwen', 'dreiging', 'gescheiden', 'kans', 'positie'] as const;
+export type Cost = (typeof COSTS)[number];
+
+export type Judgement = { risk: 'geen' | Risk; plan: 'slim' | 'gewoon' | 'slecht' | 'onmogelijk'; attribute: string; outcome: 'geen' | Outcome; cost: Cost };
+
+/** Quest die net eindigde: de volgende beurt laat de nasleep zien. */
+export type Aftermath = { title: string; result: QuestResult; threat: string; at: number };
 
 /** Kracht of zwakte die de held in het verhaal kreeg (zichtbaar, zonder cijfers). */
 export type Trait = { name: string; kind: 'kracht' | 'zwakte'; detail: string };
@@ -108,6 +166,9 @@ export type GameState = {
   traits?: Trait[];
   /** Natuurlijk zelfherstel van deze held (alleen als het bij het verhaal past). undefined = geen. */
   regen?: Regen;
+  peril?: Peril;
+  /** Staan de beginkrachten al in traits? undefined = nog niet (de verteller vult ze eenmalig aan). */
+  powersListed?: boolean;
 };
 
 /** Hoeveel een held vanzelf herstelt op een beurt zonder schade. */
@@ -142,6 +203,9 @@ export type Turn = {
   image?: Picture;
   /** Geluid bij deze beurt. Ontbreekt bij beurten van vóór het geluid (die zijn stil). */
   sound?: TurnSound;
+  /** Krachten die de speler voor deze actie aantikte. */
+  powers?: string[];
+  judgement?: Judgement; // verborgen, om later te kunnen meten
 };
 
 export type Pending = {
@@ -152,6 +216,7 @@ export type Pending = {
   startedAt: number;
   posted: boolean; // staat het verzoek al in de rpg-data-branch?
   dispatched: boolean; // is er een losse run gestart?
+  powers?: string[];
 };
 
 export type TurnErrorKind = 'limiet' | 'token' | 'fout' | 'setup';
@@ -179,6 +244,29 @@ export type Adventure = {
   endPlan?: EndPlan;
   /** De speler ging door nadat het verhaal klaar was: na hoeveel beurten, en was de held toen gevallen? */
   resumed?: { at: number; died: boolean; note?: string };
+  /** De held is gestorven (onder de regels met moeilijkheid). Alleen terug via een checkpoint. */
+  died?: boolean;
+  checkpoints?: Checkpoint[]; // nieuwste achteraan
+  /** Teruggegaan naar een checkpoint: na hoeveel beurten, en hoe de held was gestorven. */
+  rewound?: { at: number; how: string };
+  aftermath?: Aftermath;
+  costs?: Cost[]; // soorten gevolgen van de laatste mislukkingen, zodat het niet steeds hetzelfde is
+  powerHints?: string[]; // krachten die nu het meest van pas komen
+};
+
+/** Alles wat nodig is om het verhaal terug te zetten. De beurten zelf staan al in het avontuur. */
+export type Checkpoint = {
+  id: string;
+  at: number; // aantal gespeelde beurten
+  turns: number; // aantal beurten in de lijst (met de opening)
+  label: string;
+  state: GameState;
+  summary: string;
+  cast?: CastMember[];
+  canon?: Canon;
+  hero: Hero;
+  aftermath?: Aftermath;
+  powerHints?: string[];
 };
 
 /** Het antwoord van de verteller (zie rpg/schema.json). */
@@ -186,7 +274,10 @@ export type Answer = {
   title: string;
   narration: string;
   choices: string[];
-  check: { used: boolean; attribute: string; dc: number; success: boolean };
+  judgement: Judgement;
+  peril: '' | Peril;
+  heart: Heart;
+  powerHints: string[];
   attributes: Attribute[];
   changes: {
     hp: number;
@@ -196,8 +287,10 @@ export type Answer = {
     xp: number;
     addItems: string[];
     removeItems: string[];
-    addQuests: { title: string; detail: string }[];
-    completeQuests: string[];
+    addQuests: { title: string; detail: string; main: boolean; threat: string }[];
+    questSteps: { title: string; step: 'vooruit' | 'dreiging' }[];
+    endQuests: { title: string; result: QuestResult }[];
+    completeQuests: string[]; // oude vorm (antwoorden van vóór de levensloop)
     location: string;
     addTraits: Trait[];
     removeTraits: string[];
@@ -245,7 +338,18 @@ export type TurnRequest = {
   cast: CastMember[];
   /** Ontbreekt bij oude avonturen: dan vraagt het verzoek de verteller het canon-blad eenmalig op te bouwen. */
   canon?: Canon;
-  recent: { action: string | null; narration: string; picture?: string }[];
+  recent: { action: string | null; narration: string; picture?: string; powers?: string[] }[];
+  /** 2 = regels met moeilijkheid, levensloop van quests en uitkomst vooraf. Ontbreekt bij oude versies van de app (rpg/v1). */
+  rules: 2;
+  difficulty: Difficulty;
+  fate?: Fate;
+  threads: Thread[];
+  slots: { main: boolean; side: number };
+  aftermath?: Aftermath;
+  avoidCost?: Cost;
+  powers?: Trait[]; // aangetikt voor deze actie
+  listPowers?: boolean;
+  rewound?: { how: string };
   /** Alleen bij oude avonturen zonder cast: eerdere beeldprompts, zodat de verteller de looks kan vastleggen. */
   earlierPictures?: string[];
   action: string | null;
@@ -256,4 +360,15 @@ export type TurnRequest = {
   resumed?: { died: boolean; note?: string };
   /** Aanwezig als de speler geluid aan heeft: de verteller kiest dan ook ambience, stemming en effecten. */
   sound?: { ambience: Ambience | null; mood: Mood | null };
+};
+
+/** Een open quest zoals de verteller hem ziet: in woorden, met hoeveel tijd er nog is. */
+export type Thread = {
+  title: string;
+  detail: string;
+  main: boolean;
+  threat: string;
+  phase: 'begin' | 'midden' | 'climax' | 'nu';
+  pressure: 'laag' | 'oplopend' | 'hoog' | 'nu';
+  turnsLeft: number;
 };

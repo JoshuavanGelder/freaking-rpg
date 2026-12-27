@@ -1,0 +1,466 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Only on the start turn: Title of the adventure in the story language, max 5 words. Otherwise empty string."
+    },
+    "narration": {
+      "type": "string",
+      "description": "Narration in the story language, at most the ceiling the request gives under 'narration length per turn' and usually much shorter: one to three short sentences for a small action (eating, resting, looking around), a short paragraph or two for a normal action, the full ceiling only for big moments. Short paragraphs separated by a blank line. No numbers or game terms."
+    },
+    "choices": {
+      "type": "array",
+      "description": "Exactly 3 short actions in the story language (max 8 words each).",
+      "items": {
+        "type": "string"
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Hidden skill check for this turn.",
+      "properties": {
+        "used": {
+          "type": "boolean"
+        },
+        "attribute": {
+          "type": "string",
+          "description": "Name of the hidden attribute used, or empty string."
+        },
+        "dc": {
+          "type": "integer",
+          "description": "Difficulty 8-18, or 0 when not used."
+        },
+        "success": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "used",
+        "attribute",
+        "dc",
+        "success"
+      ]
+    },
+    "attributes": {
+      "type": "array",
+      "description": "Start turn: 4-6 hidden attributes that fit this hero. Later turns: only a NEW attribute for a newly gained power that no existing attribute covers (rare). Otherwise empty.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Attribute name in the story language."
+          },
+          "value": {
+            "type": "integer",
+            "description": "0-5."
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ]
+      }
+    },
+    "changes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hp": {
+          "type": "integer",
+          "description": "Damage this turn as a negative number (0 when none). Never use this for healing: use heal."
+        },
+        "heal": {
+          "type": "string",
+          "enum": [
+            "",
+            "klein",
+            "groot",
+            "volledig"
+          ],
+          "description": "Healing this turn, as a size. The app turns it into hit points. Empty string when the hero is not healed."
+        },
+        "regen": {
+          "type": "string",
+          "enum": [
+            "",
+            "geen",
+            "traag",
+            "snel"
+          ],
+          "description": "The hero's natural self-healing. Empty string = unchanged (almost always). Only set it when the hero gains or loses a self-healing power."
+        },
+        "gold": {
+          "type": "integer",
+          "description": "Exact change in money this turn, in the world's currency (negative = paying). Any size up to a billion, never rounded down."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Experience gained this turn, 0-30."
+        },
+        "addItems": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "removeItems": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "addQuests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "detail"
+            ]
+          }
+        },
+        "completeQuests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Titles of open quests that are done this turn, copied exactly as written in the state. Required whenever the story finishes one."
+        },
+        "location": {
+          "type": "string",
+          "description": "Where the hero is now (short name in the story language), or empty string when unchanged."
+        },
+        "addTraits": {
+          "type": "array",
+          "description": "Powers or weaknesses the hero gains in the story this turn (not the ones in the player's own words). Same name again = updated description. Usually empty.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Short name in the story language, e.g. 'Windkracht', 'Schaduwstap', 'Bang voor vuur' (or 'Wind power', 'Shadow step', 'Fear of fire')."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "kracht",
+                  "zwakte"
+                ]
+              },
+              "detail": {
+                "type": "string",
+                "description": "One short sentence in the story language about what it does, max 15 words. No numbers."
+              }
+            },
+            "required": [
+              "name",
+              "kind",
+              "detail"
+            ]
+          }
+        },
+        "removeTraits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Names of gained powers or weaknesses the hero loses this turn, copied exactly as written in the state. Required whenever the story takes one away."
+        }
+      },
+      "required": [
+        "hp",
+        "heal",
+        "regen",
+        "gold",
+        "xp",
+        "addItems",
+        "removeItems",
+        "addQuests",
+        "completeQuests",
+        "location",
+        "addTraits",
+        "removeTraits"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "description": "The plot so far in at most 120 words in the story language: the main thread, open threads and turning points. People, places and lasting facts live in cast and canon, so do not repeat them here."
+    },
+    "gameOver": {
+      "type": "boolean",
+      "description": "True only when the hero dies or the story truly ends."
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Picture of this moment. Always fill prompt and fallback; show decides if the app makes the picture now.",
+      "properties": {
+        "show": {
+          "type": "boolean",
+          "description": "True on the start turn, at a new location, when an important new character or boss appears, or at a spectacular action moment. Otherwise false."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "scene",
+            "action",
+            "character"
+          ],
+          "description": "scene = place/situation, action = the hero doing something spectacular, character = an important new character."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "English image prompt for this exact moment, 25-80 words. Include heroLook and cast looks of everyone visible. Concrete subject, action, setting, lighting, composition. No text, no names of real people or existing franchise characters, nothing graphic."
+        },
+        "fallback": {
+          "type": "string",
+          "description": "English, only the place of this moment without any people or creatures (very safe), 20-40 words."
+        }
+      },
+      "required": [
+        "show",
+        "kind",
+        "prompt",
+        "fallback"
+      ]
+    },
+    "heroLook": {
+      "type": "string",
+      "description": "On the start turn: English description of the hero's visual appearance (20-40 words): everyday or stylish clothes, hair, face, build. Never a costume, suit with emblem, cape or mask. Otherwise empty string, unless the look changed or the given heroLook contains a costume."
+    },
+    "portrait": {
+      "type": "string",
+      "description": "Only on the start turn: English portrait prompt of the hero (head and shoulders, 25-50 words). Otherwise empty string."
+    },
+    "cast": {
+      "type": "array",
+      "description": "Recurring characters (not the hero) that are new this turn, missing from the cast, or whose look, status, home, role or note really changed. Empty when nothing changed. Empty string in a field = unchanged. Always return a character whose status changes (e.g. dies) or who moves house, even if their look is not known.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The character's name as used in the story (or a short label like 'de waard' / 'the innkeeper'). Use the name exactly as in the cast when they are already in it."
+          },
+          "look": {
+            "type": "string",
+            "description": "English, 15-35 words, always starting with age and gender (e.g. 'elderly woman in her seventies'), then build, face, hair, clothes. No costume, emblem, cape or mask. Empty string when unchanged or not known yet."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "",
+              "levend",
+              "dood",
+              "vermist"
+            ],
+            "description": "levend = alive, dood = dead, vermist = missing or fate unknown. 'dood' the same turn someone dies or is found dead. Empty string = unchanged."
+          },
+          "home": {
+            "type": "string",
+            "description": "Short, in the story language: where this person lives or stays (e.g. 'rood huis aan de rivier' / 'red house by the river'). Give it when it first becomes known and whenever it changes. Empty string = unchanged."
+          },
+          "role": {
+            "type": "string",
+            "description": "Short, in the story language: who this is to the hero or in the story (e.g. 'waard van De Gouden Os' / 'innkeeper of the Golden Ox', 'oude vijand' / 'old enemy'). Empty string = unchanged."
+          },
+          "note": {
+            "type": "string",
+            "description": "Short, in the story language (max 15 words): what must be remembered, e.g. how and where they died, a promise, a grudge. Empty string = unchanged."
+          },
+          "companion": {
+            "type": "string",
+            "enum": [
+              "",
+              "ja",
+              "nee"
+            ],
+            "description": "ja = travels with the hero now, nee = no longer with the hero. Empty string = unchanged."
+          }
+        },
+        "required": [
+          "name",
+          "look",
+          "status",
+          "home",
+          "role",
+          "note",
+          "companion"
+        ]
+      }
+    },
+    "canon": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Changes to the canon sheet: fixed facts the story must never drift from. Only what is new or changed this turn.",
+      "properties": {
+        "places": {
+          "type": "array",
+          "description": "Places that become established or change (a home, shop, base, hideout, district). Same name again = update. Empty when nothing changed.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Short name of the place in the story language."
+              },
+              "detail": {
+                "type": "string",
+                "description": "One short sentence in the story language: what it looks like, where it is, who lives or works there."
+              }
+            },
+            "required": [
+              "name",
+              "detail"
+            ]
+          }
+        },
+        "facts": {
+          "type": "array",
+          "description": "New lasting facts: promises, debts, secrets (and who knows them), enemies, deals, curses. One short sentence each in the story language, max 20 words. Empty when none.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "forgetFacts": {
+          "type": "array",
+          "description": "Lasting facts that are resolved or no longer true this turn, copied exactly as written in the request. Empty when none.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "time": {
+          "type": "string",
+          "description": "Short marker of the moment in the story language, e.g. 'avond, tweede dag' / 'evening, second day' or 'vroege ochtend' / 'early morning'. Update it whenever time passes (a night's rest, a journey). Empty string when unchanged."
+        }
+      },
+      "required": [
+        "places",
+        "facts",
+        "forgetFacts",
+        "time"
+      ]
+    },
+    "sound": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Sound for this turn; the app plays it. Leave everything empty when the request says sound is off.",
+      "properties": {
+        "ambience": {
+          "type": "string",
+          "enum": [
+            "",
+            "stop",
+            "forest_night",
+            "forest_day",
+            "cave",
+            "dungeon",
+            "city_rain",
+            "city_day",
+            "market",
+            "tavern",
+            "sea_waves",
+            "desert_wind",
+            "snow_wind",
+            "mountains",
+            "battlefield",
+            "horror_house",
+            "spaceship_hum"
+          ],
+          "description": "Background loop of the place the hero is in after this turn. Empty string = keep the current one (the usual case). Set it on the start turn and whenever the hero arrives somewhere new or the surroundings change. 'stop' = sudden silence."
+        },
+        "mood": {
+          "type": "string",
+          "enum": [
+            "",
+            "calm",
+            "tense",
+            "action",
+            "sad",
+            "triumph"
+          ],
+          "description": "Music mood: calm = safe or quiet, tense = danger building, action = fight or chase, sad = loss, triumph = victory or a happy ending. Empty string = keep the current one. Set it on the start turn and change it only when the feeling of the scene changes."
+        },
+        "sfx": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "sword_swing",
+              "sword_hit",
+              "hit",
+              "punch",
+              "shield_block",
+              "arrow",
+              "gunshot",
+              "laser",
+              "explosion",
+              "fireball",
+              "lightning",
+              "ice_magic",
+              "magic_ping",
+              "summon",
+              "footsteps",
+              "door_creak",
+              "door_slam",
+              "chest_open",
+              "lock_click",
+              "glass_break",
+              "water_splash",
+              "climb",
+              "fall",
+              "wolf_howl",
+              "dragon_roar",
+              "monster_growl",
+              "horror_whisper",
+              "crowd_cheer",
+              "laugh",
+              "danger_sting",
+              "discovery_sting",
+              "victory"
+            ]
+          },
+          "description": "0-2 sound effects for the most striking thing that happens in the narration (the cause: a fireball, a door slam, a wolf, a sword hit). Empty list for quiet moments and small actions. Not for damage, healing, death, level-ups, items, gold or quests: the app plays those itself."
+        }
+      },
+      "required": [
+        "ambience",
+        "mood",
+        "sfx"
+      ]
+    }
+  },
+  "required": [
+    "title",
+    "narration",
+    "choices",
+    "check",
+    "attributes",
+    "changes",
+    "summary",
+    "gameOver",
+    "image",
+    "heroLook",
+    "portrait",
+    "cast",
+    "canon",
+    "sound"
+  ]
+}
