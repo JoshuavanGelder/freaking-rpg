@@ -207,7 +207,7 @@ export function checkpointDue(adv: Adventure, difficulty: Difficulty, at: number
   const r = RULES[difficulty];
   const s = adv.state;
   if (!r.checkpoints || adv.ended || s.hp < s.maxHp / 2 || s.peril === 'levensgevaar') return false;
-  if (ev.start || ev.questEnded) return true;
+  if (ev.start || ev.questEnded || adv.checkpointOwed) return true;
   const last = adv.checkpoints?.[adv.checkpoints.length - 1];
   if (!last && !adv.checkpoints) return true; // avontuur van vóór de checkpoints: meteen het eerste
   if (!r.every) return false;
@@ -228,7 +228,8 @@ export function addCheckpoint(adv: Adventure, difficulty: Difficulty, at: number
     ...(adv.aftermath ? { aftermath: adv.aftermath } : {}),
     ...(adv.powerHints ? { powerHints: adv.powerHints } : {}),
   };
-  return { ...adv, checkpoints: [...(adv.checkpoints ?? []).filter((c) => c.at !== at), cp].slice(-RULES[difficulty].checkpoints) };
+  const { checkpointOwed: _o, ...rest } = adv;
+  return { ...rest, checkpoints: [...(adv.checkpoints ?? []).filter((c) => c.at !== at), cp].slice(-RULES[difficulty].checkpoints) };
 }
 
 /** Checkpoints waar de gestorven held nu heen kan, nieuwste eerst. */
@@ -243,7 +244,7 @@ export function restoreCheckpoint(adv: Adventure, id: string, now = Date.now()):
   if (!cp || !adv.died) return adv;
   const r = RULES[difficultyOf(adv)];
   const how = adv.turns[adv.turns.length - 1]?.action ?? '';
-  const { died: _d, aftermath: _a, rewound: _r, resumed: _s, powerHints: _p, costs: _c, ...rest } = adv;
+  const { died: _d, aftermath: _a, rewound: _r, resumed: _s, powerHints: _p, costs: _c, checkpointOwed: _o, ...rest } = adv;
   return {
     ...rest,
     hero: cp.hero,

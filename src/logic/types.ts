@@ -247,6 +247,8 @@ export type Adventure = {
   /** De held is gestorven (onder de regels met moeilijkheid). Alleen terug via een checkpoint. */
   died?: boolean;
   checkpoints?: Checkpoint[]; // nieuwste achteraan
+  /** Er eindigde een quest op een moment dat bewaren niet kon (bijna dood): zodra het weer kan alsnog. */
+  checkpointOwed?: boolean;
   /** Teruggegaan naar een checkpoint: na hoeveel beurten, en hoe de held was gestorven. */
   rewound?: { at: number; how: string };
   aftermath?: Aftermath;

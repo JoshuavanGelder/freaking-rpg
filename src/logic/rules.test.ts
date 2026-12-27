@@ -76,6 +76,10 @@ test('checkpoints per moeilijkheid: vaak, na een quest, of nooit', () => {
   normal = play(normal, {}, { endQuests: [{ title: 'Red Mira', result: 'half' }] });
   assert.deepEqual(normal.checkpoints?.map((c) => c.at), [6]);
   assert.equal(start('meedogenloos').checkpoints, undefined);
+  // Bijna dood als de quest eindigt: het checkpoint komt zodra de held is opgeknapt.
+  const low = play({ ...start('normaal'), state: { ...start('normaal').state, hp: 4 } }, {}, { endQuests: [{ title: 'Red Mira', result: 'mislukt' }] });
+  assert.deepEqual(low.checkpoints?.map((c) => c.at), [0]);
+  assert.deepEqual(play(low, {}, { heal: 'volledig' }).checkpoints?.map((c) => c.at), [2]);
   // Nooit bewaren in levensgevaar of met weinig leven.
   let bad = play(start('makkelijk'), { peril: 'levensgevaar' }, { endQuests: [{ title: 'Red Mira', result: 'gelukt' }] });
   assert.deepEqual(bad.checkpoints?.map((c) => c.at), [0]);

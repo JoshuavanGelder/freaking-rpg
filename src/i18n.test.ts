@@ -104,10 +104,11 @@ test('notities van een beurt volgen de taal van het avontuur', () => {
     changes: { xp: 10, addItems: ['Key'], addQuests: [{ title: 'Find the thief', detail: 'x' }], location: 'Town hall', addTraits: [{ name: 'Wind', kind: 'kracht', detail: 'x' }] },
   };
   const next = applyAnswer(en, p, parseAnswer(raw)!, 3);
-  assert.deepEqual(next.turns[0].notes, ['+ Key', 'New quest: Find the thief', 'Location: Town hall', 'New power: Wind']);
+  assert.deepEqual(next.turns[0].notes, ['+ Key', 'New quest: Find the thief', 'Location: Town hall']); // beginkrachten geven geen melding
+  const later = applyAnswer(next, makePending('turn', 'x', 4), parseAnswer({ narration: 'x', changes: { addTraits: [{ name: 'Fire', kind: 'kracht', detail: '' }] } })!, 5);
+  assert.deepEqual(later.turns[1].notes, ['New power: Fire']);
   const nl = applyAnswer(newAdventure(world, hero, 1, 'adv-nl-2'), p, parseAnswer(raw)!, 3);
   assert.ok(nl.turns[0].notes.includes('Nieuwe quest: Find the thief'));
-  assert.ok(nl.turns[0].notes.includes('Nieuwe kracht: Wind'));
 });
 
 test('verbruik en status in het Engels', () => {

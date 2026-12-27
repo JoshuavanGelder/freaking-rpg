@@ -712,7 +712,8 @@ export function applyAnswer(adv: Adventure, pending: Pending, answer: Answer, no
     }
     traits.push(tr);
     if (tr.kind === 'kracht') traitsNew++;
-    notes.push(t(lang, tr.kind === 'zwakte' ? 'note.weaknessNew' : 'note.powerNew', { name: tr.name }));
+    // Beginkrachten zijn geen nieuws: die staan gewoon klaar als knop.
+    if (s.powersListed) notes.push(t(lang, tr.kind === 'zwakte' ? 'note.weaknessNew' : 'note.powerNew', { name: tr.name }));
   }
   traits = traits.slice(-MAX_TRAITS);
 
@@ -790,7 +791,8 @@ export function applyAnswer(adv: Adventure, pending: Pending, answer: Answer, no
     updatedAt: now,
   };
   const save = checkpointDue(next, difficulty, turnNo, { start: pending.kind === 'start', questEnded: moved.ended.length > 0, rested: c.heal === 'volledig' });
-  return save ? addCheckpoint(next, difficulty, turnNo, location || next.title) : next;
+  if (save) return addCheckpoint(next, difficulty, turnNo, location || next.title);
+  return moved.ended.length > 0 && !ended && RULES[difficulty].checkpoints > 0 ? { ...next, checkpointOwed: true } : next;
 }
 
 /** Zichtbare tekst van de laatste beurt in de lijst ("Beurt 12"). */
