@@ -1,0 +1,132 @@
+{
+ "id": "test-my6colmv",
+ "finishedAt": "2026-12-27T21:19:07.290Z",
+ "durationMs": 19184,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "judgement": {
+   "plan": "slecht",
+   "risk": "wanhopig",
+   "attribute": "Sluwheid",
+   "outcome": "mislukt",
+   "cost": "gescheiden"
+  },
+  "narration": "Je zakt tegen de brugpijler. Eén adem, twee. Je benen zijn lood.\n\n‘Dief!’ De schildwacht staat al boven je. Zijn speerschacht treft je slaap, de sleutel klettert over de stenen. De kapitein raapt hem op, kijkt van jou naar Fenne en hangt het koord weer om. ‘Geen tijd om hem op te knopen. Rijden.’\n\nAls je bijkomt, is het licht. Je strompelt het wielspoor na tot de heuvelrand. Beneden, in de grijze Askool, valt een poort open. Mannen met witte maskers tillen zes kinderen uit de kar. Het kleinste gele jurkje kijkt om, zoekt de heuvels af.\n\nDan sluit de poort. Fenne is van de Askoning.",
+  "choices": [
+   "Daal af en zoek een weg naar binnen",
+   "Ga terug en vraag Berthe om vergeving",
+   "Schreeuw de Askoning je uitdaging toe"
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": -2,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 3,
+   "addItems": [],
+   "removeItems": [
+    "IJzeren sleutel van de kar"
+   ],
+   "addQuests": [],
+   "questSteps": [],
+   "endQuests": [
+    {
+     "title": "Haal Fenne uit de ijzeren kar",
+     "result": "mislukt"
+    }
+   ],
+   "location": "Heuvelrand boven de Askool",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Schaduwstap",
+   "Fluisterwind"
+  ],
+  "summary": "Soldaten van de Askoning namen uit Dornhal één kind per haard, ook Jorans zusje Fenne. Berthe vertrok nadat Joran haar lafaard noemde. Joran volgde de kar en stal bij de Galgenbrug de sleutel, maar rustte uit vlak bij een schildwacht en werd neergeslagen. Fenne en vijf andere kinderen zijn nu achter de poort van de Askool, bij de Askoning. De eerste missie is mislukt; nu volgt de nasleep: wat Joran verloren heeft en wie hem nog wil helpen.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "scene",
+   "prompt": "Young man around nineteen, lean build, messy dark brown hair, thin scar on his chin, worn grey-blue travel coat, linen shirt, leather belt and boots, kneeling alone on a hill ridge at grey dawn, looking down at a vast ashen fortress whose huge iron gate closes behind a small cart, wide cinematic view from behind his shoulder",
+   "fallback": "A vast grey fortress with a huge closed iron gate in an ashen valley at dawn, seen from a windswept hill ridge, drifting mist and pale cold light"
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Fenne",
+    "look": "",
+    "status": "levend",
+    "home": "de Askool",
+    "role": "",
+    "note": "Achter de poort van de Askool, in handen van de Askoning",
+    "companion": "nee",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "",
+    "bond": "",
+    "remember": "Zocht vanaf de poort van de Askool de heuvels af"
+   },
+   {
+    "name": "de kapitein",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Nam de sleutel terug en leverde de kinderen af",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Vindt je een lastige jongen, niet eens het ophangen waard",
+    "bond": "",
+    "remember": ""
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "De Askool",
+     "detail": "Grijze vesting van de Askoning in een dal, met een grote poort en gemaskerde dienaren."
+    }
+   ],
+   "facts": [
+    "Fenne en vijf kinderen uit Dornhal zijn in de Askool aan de Askoning gegeven."
+   ],
+   "forgetFacts": [
+    "Joran heeft de sleutel van de kar van de kapitein gestolen.",
+    "In de kar zitten naast Fenne nog vijf kinderen uit Dornhal.",
+    "De kapitein wil Joran bij zonsopgang laten hangen."
+   ],
+   "time": "ochtend, tweede dag"
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": []
+  },
+  "title": ""
+ },
+ "model": "sonnet",
+ "effort": "low",
+ "usage": {
+  "input": 2,
+  "output": 2968,
+  "cacheRead": 19019,
+  "cacheWrite": 5521,
+  "costUsd": 0.0537,
+  "apiMs": 18501,
+  "numTurns": 2
+ }
+}
