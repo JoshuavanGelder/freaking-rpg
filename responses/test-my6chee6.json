@@ -1,0 +1,122 @@
+{
+ "id": "test-my6chee6",
+ "finishedAt": "2026-12-27T21:13:37.655Z",
+ "durationMs": 24883,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "slecht",
+   "risk": "kansloos",
+   "attribute": "",
+   "outcome": "mislukt",
+   "cost": "positie"
+  },
+  "narration": "Je vuist haalt de kaak van de kapitein niet eens. Hij vangt je pols, draait hem om en ramt zijn knie in je ribben. Iets kraakt. Dan regent het laarzen.\n\n‘Joran!’ Fennes gezicht zit tegen de tralies geperst. ‘Joran, stá op!’\n\nJe probeert het. De kar rolt onder de poortboog door en de deuren slaan dicht.\n\nZe binden je polsen achter de paal van de windklok. De kapitein hurkt voor je en veegt jouw spuug van zijn handschoen. ‘Bij zonsopgang hang je. Dan weet Dornhal wat één klap kost.’\n\nHij rijdt de kar achterna. Twee soldaten blijven achter, met een fakkel die lange schaduwen over de keien werpt.",
+  "choices": [
+   "Stap vastgebonden in de fakkelschaduw",
+   "Fluister via de wind om Berthes hulp",
+   "Hits de twee bewakers tegen elkaar op"
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": -7,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 2,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Haal Fenne uit de ijzeren kar",
+     "step": "dreiging"
+    }
+   ],
+   "endQuests": [],
+   "location": "Paal bij de windklok",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Schaduwstap",
+   "Fluisterwind",
+   "Windstoot"
+  ],
+  "summary": "Soldaten van de Askoning eisen in Dornhal één kind per haard. Joran viel de kapitein aan, werd neergeslagen en aan de paal van de windklok gebonden; hij hangt bij zonsopgang. De kar met zijn zusje Fenne is de noordpoort uit. Berthe waarschuwde dat hij te zwak is. Doel: ontsnappen en Fenne bevrijden voordat de kar de Askoning bereikt.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "scene",
+   "prompt": "young man around nineteen, lean build, messy dark brown hair, sharp grey eyes, thin scar on his chin, worn grey-blue travel coat, linen shirt, leather belt and boots, sitting bound against a wooden post on a cobbled square at dusk, two guards in black chainmail with a torch, long shadows, closed town gate behind",
+   "fallback": "A cobbled medieval town square at dusk, a tall wooden wind clock post, a flickering torch casting long shadows, a closed stone gate in the distance"
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "de kapitein",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Wil Joran bij zonsopgang laten hangen; reed de kar achterna",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Een brutale jongen, goed als voorbeeld aan de galg",
+    "bond": "slechter",
+    "remember": "Veegde Jorans spuug van zijn handschoen"
+   },
+   {
+    "name": "Fenne",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "De noordpoort uit in de ijzeren kar",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "",
+    "bond": "",
+    "remember": "Riep door de tralies dat Joran moest opstaan"
+   }
+  ],
+  "canon": {
+   "places": [],
+   "facts": [
+    "De kapitein wil Joran bij zonsopgang laten hangen."
+   ],
+   "forgetFacts": [],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": []
+  }
+ },
+ "model": "sonnet",
+ "effort": "low",
+ "usage": {
+  "input": 4,
+  "output": 4041,
+  "cacheRead": 41329,
+  "cacheWrite": 5736,
+  "costUsd": 0.0675,
+  "apiMs": 24143,
+  "numTurns": 3
+ }
+}
