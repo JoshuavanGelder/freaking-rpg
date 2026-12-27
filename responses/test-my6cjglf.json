@@ -1,0 +1,84 @@
+{
+ "id": "test-my6cjglf",
+ "finishedAt": "2026-12-27T21:15:14.525Z",
+ "durationMs": 13156,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "veilig",
+   "attribute": "Sluwheid",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "Je houdt je mond en kijkt. Het mes tikt, tikt, en stopt als de soldaat merkt dat je niet hapt. ‘Stil ineens?’ Hij geeuwt.\n\nZijn maat loopt met een lege kruik naar de put aan de overkant. De fakkel staat laag tussen de keien en werpt de schaduw van de paal lang en zwart naar achteren, tot in de schaduw onder de hooikar bij de smidse. Twintig passen. Je rug rust er middenin.\n\nDaar heb je geen losse handen voor nodig. Alleen die vlam, die blijft branden.\n\nAan de gordel van de soldaat hangt een sleutelring en een kort zwaard. Zijn ogen vallen half dicht.",
+  "choices": [
+   "Stap door de schaduw naar de hooikar",
+   "Gris eerst zijn zwaard, dan verdwijnen",
+   "Stuur Berthe fluisterend je spijt"
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 2,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Schaduwstap",
+   "Fluisterwind",
+   "Windstoot"
+  ],
+  "summary": "Soldaten van de Askoning eisen in Dornhal één kind per haard. Joran viel de kapitein aan en is aan de paal van de windklok gebonden; hij hangt bij zonsopgang. De kar met zijn zusje Fenne is de noordpoort uit. Berthe wilde hem lossnijden, maar Joran noemde haar lafaard; ze vertrok. Nu dommelt een bewaker naast hem, de ander haalt water, en een schaduw loopt van de paal naar de hooikar bij de smidse. Doel: ontsnappen en Fenne bevrijden voordat de kar de Askoning bereikt.",
+  "gameOver": false,
+  "image": {
+   "show": false,
+   "kind": "scene",
+   "prompt": "young man around nineteen, lean build, messy dark brown hair, sharp grey eyes, thin scar on his chin, worn grey-blue travel coat, tied to a wooden post at night, a drowsy soldier beside him, low torch casting long shadows toward a hay cart",
+   "fallback": "night-time medieval town square with cobblestones, a low torch casting long shadows toward a hay cart beside a smithy, a stone well"
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [],
+  "canon": {
+   "places": [],
+   "facts": [],
+   "forgetFacts": [],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": []
+  }
+ },
+ "model": "sonnet",
+ "effort": "low",
+ "usage": {
+  "input": 2,
+  "output": 1923,
+  "cacheRead": 19019,
+  "cacheWrite": 4258,
+  "costUsd": 0.0382,
+  "apiMs": 12469,
+  "numTurns": 2
+ }
+}
