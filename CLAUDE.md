@@ -171,9 +171,11 @@ de held ging nooit dood, mislukken kostte meestal alleen wat leven, en een actie
 - Ik kan niet luisteren: het controleren is objectief (piek, RMS, geen clipping, naadloze lussen op de gedecodeerde ogg).
 
 ## Bouwen en controleren (sandbox zonder npm)
-- `npm install` werkt lokaal niet. Wel: node 22, `tsc`, python3.
+- `npm install` werkte in dec 2026 wel in de sandbox (dan ook de echte `tsc` en een webversie voor schermafbeeldingen); zo niet: node 22, `tsc`, python3.
 - Tests: `npm test` (node --experimental-strip-types). Logica-bestanden importeren elkaar met `.ts`-extensie.
 - Typecheck lokaal: `./scripts/typecheck-local.sh` (stubs in `scripts/typecheck-stubs.d.ts`).
+- **Pakketversies staan vast** in `package.json` (passend bij Expo SDK 57). Met `*` haalde de bouw in december 2026 SDK 58-onderdelen op en mislukte hij in
+  "Versies afstemmen". Bij een nieuwe Expo-versie alles tegelijk ophogen.
 - CI `android.yml`: job `checks` (tests, expo install --fix, tsc) en job `build` (prebuild, Gradle, release).
 
 ## Architectuur
