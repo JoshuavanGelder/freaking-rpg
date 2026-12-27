@@ -118,7 +118,8 @@ export function StoryScreen({ id }: { id: string }) {
         </ScrollView>
       </RevealCtx.Provider>
 
-      {!adv.ended && !adv.error ? <ActionBar adv={adv} disabled={waiting} bottom={insets.bottom} /> : null}
+      {/* Met het paneel open is er te weinig ruimte: dan zou het invoerveld uit beeld vallen. */}
+      {!adv.ended && !adv.error && !endOpen ? <ActionBar adv={adv} disabled={waiting} bottom={insets.bottom} /> : null}
     </View>
   );
 }
@@ -557,13 +558,14 @@ function ActionBar({ adv, disabled, bottom }: { adv: Adventure; disabled: boolea
           </T>
         </Row>
       ) : null}
-      {!disabled && powers.length ? (
+      {/* Keuzes open of alle krachten open, nooit allebei: het invoerveld moet ook met het toetsenbord open zichtbaar blijven. */}
+      {!disabled && !open && powers.length ? (
         <ScrollView
           horizontal={!allPowers}
           showsHorizontalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           accessibilityLabel={t('action.powersA11y')}
-          style={{ flexGrow: 0, maxHeight: allPowers ? 190 : 44 }}
+          style={{ flexGrow: 0, maxHeight: allPowers ? 150 : 44 }}
           contentContainerStyle={{ flexDirection: 'row', flexWrap: allPowers ? 'wrap' : 'nowrap', gap: 8 }}
         >
           {shown.map((p) => (
