@@ -1,0 +1,136 @@
+{
+ "id": "test-ab-dood-low",
+ "finishedAt": "2026-12-28T06:49:23.243Z",
+ "durationMs": 19988,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "slecht",
+   "risk": "kansloos",
+   "attribute": "Wilskracht",
+   "outcome": "dood",
+   "cost": "geen"
+  },
+  "narration": "Je loopt het vuurlicht in, je schouder nat van het bloed. ‘Kapitein! Sta op en vecht!’\n\nHij staat op. Om je heen schrapen zwaarden uit scheden. Zijn hand gaat naar zijn borst, vindt niets, en dan ziet hij de sleutel in je vuist.\n\n‘Je had hem al,’ zegt hij, bijna verbaasd.\n\nJe roept de wind. Een zucht laat zijn baard bewegen. Zijn zwaard gaat onder je ribben door en je knieën raken de stenen van de brug.\n\nHij buigt je vingers één voor één open.\n\n‘Joran, stá op!’\n\nJe zoekt haar gezicht achter de tralies. Je wilt zeggen dat ze haar ogen dicht moet doen. Er komt geen lucht.\n\nDe zwepen knallen. Bij zonsopgang luidt in Dornhal de windklok, één keer. Berthe begraaft haar vierde leerling.",
+  "choices": [],
+  "peril": "levensgevaar",
+  "attributes": [],
+  "changes": {
+   "hp": -8,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 0,
+   "addItems": [],
+   "removeItems": [
+    "IJzeren sleutel van de kar"
+   ],
+   "addQuests": [],
+   "questSteps": [],
+   "endQuests": [
+    {
+     "title": "Haal Fenne uit de ijzeren kar",
+     "result": "mislukt"
+    }
+   ],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [],
+  "summary": "Soldaten van de Askoning eisten in Dornhal één kind per haard, ook Jorans zusje Fenne. Berthe vertrok nadat Joran haar lafaard noemde. Joran ontsnapte, volgde de kar en stal bij de Galgenbrug de sleutel van de slapende kapitein. In plaats van de kar te openen daagde hij de kapitein midden in het kamp uit. De kapitein doodde hem en nam de sleutel terug. De kar reed door naar de Askool met Fenne en vijf andere kinderen. Berthe begroef Joran in Dornhal. Het doel, Fenne bevrijden, is mislukt; haar lot bij de Askoning blijft open.",
+  "gameOver": true,
+  "image": {
+   "show": true,
+   "kind": "action",
+   "prompt": "Night on an old stone bridge, a young man around nineteen, lean build, messy dark brown hair, sharp grey eyes, thin scar on his chin, worn grey-blue travel coat, linen shirt, leather belt and boots, stands defiantly in campfire light, faint wind swirling around his hand, facing a man in his forties, broad and tall, shaved head, grizzled beard, hard narrow eyes, black chainmail and dark leather gloves, sword drawn. Iron cage wagon behind them, low dramatic angle.",
+   "fallback": "An old stone bridge at deep night, a dying campfire, an empty iron wagon beside the parapet, tall reeds along dark water, drifting ash and mist, cold moonlight, solemn and quiet mood."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "de kapitein",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Doodde Joran op de Galgenbrug en nam de sleutel terug",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Een dwaas met lef: hij had de sleutel al en daagde hem toch uit",
+    "bond": "",
+    "remember": "Boog Jorans vingers één voor één open om de sleutel"
+   },
+   {
+    "name": "Fenne",
+    "look": "",
+    "status": "",
+    "home": "in de ijzeren kar, op weg naar de Askool",
+    "role": "",
+    "note": "Zag Joran sterven op de Galgenbrug; wordt naar de Askoning gebracht",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "",
+    "bond": "",
+    "remember": "Riep op de brug opnieuw dat Joran moest opstaan"
+   },
+   {
+    "name": "Berthe",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Begroef Joran, haar vierde leerling, in Dornhal",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "",
+    "bond": "",
+    "remember": ""
+   }
+  ],
+  "canon": {
+   "places": [],
+   "facts": [
+    "De kapitein doodde Joran op de Galgenbrug en heeft de sleutel van de kar terug.",
+    "Fenne en vijf andere kinderen zijn naar de Askool gebracht.",
+    "Berthe begroef Joran in Dornhal."
+   ],
+   "forgetFacts": [
+    "De kapitein wil Joran bij zonsopgang laten hangen.",
+    "Joran heeft de sleutel van de kar van de kapitein gestolen."
+   ],
+   "time": "zonsopgang, tweede dag"
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": []
+  }
+ },
+ "model": "opus",
+ "effort": "low",
+ "usage": {
+  "input": 2,
+  "output": 2372,
+  "cacheRead": 19019,
+  "cacheWrite": 5476,
+  "costUsd": 0.0951,
+  "apiMs": 19304,
+  "numTurns": 2
+ }
+}
