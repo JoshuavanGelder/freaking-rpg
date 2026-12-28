@@ -1,0 +1,114 @@
+{
+ "id": "my7rajvq-vv7hf",
+ "finishedAt": "2026-12-28T20:55:37.059Z",
+ "durationMs": 20365,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "slim",
+   "risk": "veilig",
+   "attribute": "Nerve",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "\"Me,\" you say. \"I fired that thing indoors. The wall caught, then your floor. I ran.\"\n\nTess picks up the arc caster and rubs the soot from its muzzle. A train thunders overhead. She waits until it has passed.\n\n\"I raised you in that flat,\" she says. Her voice cracks. \"I'm going to be angry for a long time. But you said it to my face.\"\n\nThen she takes your scorched hand and doesn't let go. Warm gold light wells between her fingers. The last burns close.\n\n\"My turn. I've hidden this since you were six. That's why I was on Vale's list.\" She drops the arc caster in your lap. \"Those people are in the cells and I'm not. Tomorrow at midnight he takes everything. So, genius. How do we get back in?\"",
+  "choices": [
+   "Ask Tess to stay behind, out of reach",
+   "Strip the van to build a Spire-breaker",
+   "Drive back now, before they repair the cells"
+  ],
+  "peril": "rustig",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 12,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [
+    {
+     "title": "Break the Spire before midnight",
+     "detail": "Free Dawnguard's team and stop Vale with Tess before tomorrow midnight.",
+     "main": true,
+     "threat": "Vale drains every power in the city for himself, Tess's included, and the captives die."
+    }
+   ],
+   "questSteps": [],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Build Gadget",
+   "Find the Flaw",
+   "Hack Device"
+  ],
+  "summary": "The Vale Spire drained Halden Bay's heroes. Josggadgetboy burned down his own workshop escaping, opened the cells, then fled with Tess in Vale's van, leaving Dawnguard and the weakened heroes to be recaptured. Under a rail bridge he confessed that his own shot started the fire. Tess, angry but moved by his honesty, revealed her hidden healing power: the reason Vale wanted her. She wants to go back. Goal and ending: prepare briefly, return to the Spire, learn the crown's secret from Dawnguard, and confront Vale at the top before tomorrow midnight; the finale decides whether the captives, Tess and the heroes' powers can be saved.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "scene",
+   "prompt": "Inside a parked black van at night under a dark iron rail bridge, a woman in her early thirties, athletic build, freckled face, dark brown hair in a loose braid, tired hazel eyes, navy paramedic jacket, holds the hand of a young man in his early twenties, lean, messy dark brown hair, hazel eyes, grease smudge on cheek, worn olive work jacket, grey hoodie. Warm golden light glows between their hands, rain on the windscreen, intimate close shot.",
+   "fallback": "Empty front seats of a parked black van at night under a dark iron rail bridge, rain streaking the windscreen, soft warm golden light on the dashboard, distant violet glow over the city."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Tess",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Knows his shot started the fire. Has a healing power; her brother now knows.",
+    "companion": "",
+    "wants": "To go back and free the captives before midnight",
+    "fears": "",
+    "secret": "Healing serious wounds drains her dangerously; she hasn't told her brother.",
+    "opinion": "Still angry about the fire, but you told her the truth to her face.",
+    "bond": "beter",
+    "remember": "He confessed to the fire in the van, and she showed him her light."
+   }
+  ],
+  "canon": {
+   "places": [],
+   "facts": [
+    "Tess knows her brother's own shot started the fire that destroyed her flat.",
+    "Tess can heal by touch; she told her brother, and it is why Vale listed her."
+   ],
+   "forgetFacts": [
+    "Tess knows her flat and medical kit burned, but not that her brother's shot caused it."
+   ],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "calm",
+   "sfx": [
+    "magic_ping"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "medium",
+ "usage": {
+  "input": 2,
+  "output": 2319,
+  "cacheRead": 19019,
+  "cacheWrite": 5810,
+  "costUsd": 0.0967,
+  "apiMs": 19891,
+  "numTurns": 2
+ }
+}
