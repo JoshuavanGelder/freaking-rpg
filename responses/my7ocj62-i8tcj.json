@@ -1,0 +1,118 @@
+{
+ "id": "my7ocj62-i8tcj",
+ "finishedAt": "2026-12-28T19:33:14.182Z",
+ "durationMs": 23255,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "riskant",
+   "attribute": "Improvisation",
+   "outcome": "mislukt",
+   "cost": "positie"
+  },
+  "narration": "You tear the cover off the call panel and twist two wires together with your bare fingers. Violet sparks bite to the bone. Overhead, something clunks.\n\nNot the brake locking. The brake letting go.\n\nThe lift screams down the shaft and hits the bottom hard enough to crack the floor. The doors burst off their rails. Behind them, the cable drops in coils onto the crushed roof. Nobody will be riding that up again.\n\nFour guards stagger out through the dust, bruised, furious and armed. Dawnguard shrugs off her ropes and steps in front of you. So much for the prisoner.\n\nThe speaker crackles. \"Vale needs the ones in the glass. He doesn't need the driver.\"\n\nFour rifles come up.\n\n\"No!\" Tess screams, pounding the glass.",
+  "choices": [
+   "Overload the central column",
+   "Send Dawnguard charging at the guards",
+   "Raise your hands and bargain"
+  ],
+  "peril": "levensgevaar",
+  "attributes": [],
+  "changes": {
+   "hp": -2,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 2,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Free Tess from the Vale Spire",
+     "step": "dreiging"
+    }
+   ],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Overload",
+   "Find the Flaw",
+   "Hack Device"
+  ],
+  "summary": "The Vale Spire began draining powers across Halden Bay and the heroes fell. Tess was seized for it. Josggadgetboy burned down his own workshop escaping, stole Vale's van and brought Dawnguard to the Spire as a fake prisoner. The guard took his arc caster. He reached Tess and the captive heroes in the cells, but his attempt to jam the lift wrecked it at the bottom. Four armed guards now have orders to shoot him. Tess doesn't know her flat burned; Dawnguard knows suspiciously much. Plan: survive the guards, free Tess, find another way up, learn how the Spire works, then face Vale at the top before tomorrow midnight; the finale decides whether Tess and the heroes' powers can both be saved.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "action",
+   "prompt": "Underground ring of glowing glass cells around a violet column. Young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots, beside a sparking wall panel. In front of him, woman in her fifties, tall and broad-shouldered, strong weathered face, short silver hair, grey eyes, long white coat torn at the sleeve, dark trousers, heavy boots. Four guards emerge from a wrecked lift through dust, low angle.",
+   "fallback": "Underground chamber with a ring of empty glass cells wired by glowing violet cables to a central column, a wrecked lift with buckled doors, coiled steel cable, drifting dust, sparks from a wall panel, dramatic dim light."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Dawnguard",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "In the cells, powerless; ropes off, cover blown, standing between the hero and four rifles.",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "",
+    "bond": "",
+    "remember": ""
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "Vale Spire",
+     "detail": "Ring of glass cells under the north dock, wired by violet cables to a central column; its only lift lies wrecked at the bottom."
+    }
+   ],
+   "facts": [
+    "Josggadgetboy wrecked the only lift to the cells; it will never run again.",
+    "Vale's guards have orders to shoot Josggadgetboy and keep the captives alive."
+   ],
+   "forgetFacts": [
+    "The dock guard knows Josggadgetboy is an impostor and is sending men down in the lift."
+   ],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "action",
+   "sfx": [
+    "fall",
+    "danger_sting"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 2658,
+  "cacheRead": 19019,
+  "cacheWrite": 5507,
+  "costUsd": 0.101,
+  "apiMs": 22818,
+  "numTurns": 2
+ }
+}
