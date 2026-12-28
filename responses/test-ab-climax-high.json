@@ -1,0 +1,110 @@
+{
+ "id": "test-ab-climax-high",
+ "finishedAt": "2026-12-28T06:49:25.996Z",
+ "durationMs": 25689,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "slecht",
+   "risk": "wanhopig",
+   "attribute": "Windbeheersing",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "Fenne drukt haar hand op de mond van het snikkende jongetje. De schildwacht luistert, spuwt over de brugleuning en keert je zijn rug toe.\n\nNu. De sleutel draait half en loopt vast in de roest. Je legt je lippen tegen het slot en perst al je wind door dat ene gaatje. Binnenin knapt de grendel, niet luider dan een brekende tak.\n\nDe kapitein snurkt door.\n\nJe trekt Fenne naar buiten. Ze slaat haar armen om je nek, zo hard dat je gewonde schouder brandt, en je laat haar begaan. Je hebt haar.\n\nDan voel je haar verstijven. Achter haar, in de open kar, zitten vijf kinderen met grote ogen.\n\n‘Joran,’ fluistert ze. ‘Zij ook.’",
+  "choices": [
+   "Til ook de andere vijf eruit",
+   "Draag Fenne weg, laat de rest achter",
+   "Grijp het zwaard van de slapende kapitein"
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 22,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [],
+   "endQuests": [
+    {
+     "title": "Haal Fenne uit de ijzeren kar",
+     "result": "gelukt"
+    }
+   ],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Schaduwstap",
+   "Fluisterwind",
+   "Windstoot"
+  ],
+  "summary": "Soldaten van de Askoning eisten in Dornhal één kind per haard, ook Jorans zusje Fenne. Berthe vertrok nadat Joran haar lafaard noemde. Joran ontsnapte, raakte bij de voorde gewond, volgde de kar en stal bij de Galgenbrug de sleutel van de slapende kapitein. Met sleutel en wind brak hij het slot en trok Fenne eruit: zij is vrij. De kapitein slaapt nog, de schildwacht staat met zijn rug naar hen toe. Fenne wil de vijf andere kinderen niet achterlaten. Hoofddoel gehaald; nu volgt de nasleep: wat gebeurt er met de vijf, en hoe komen ze weg?",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "action",
+   "prompt": "Night beside an old stone bridge, a young man around nineteen, lean build, messy dark brown hair, sharp grey eyes, thin scar on his chin, worn grey-blue travel coat, linen shirt, leather belt and boots, lifting a girl of nine, small and wiry, freckled face, tangled dark brown braid, mustard yellow wool dress, muddy bare knees, out of an open iron wagon. She hugs his neck. Swirling wind around the broken lock, moonlight, distant torch glow, low angle.",
+   "fallback": "An old stone bridge at deep night, an iron wagon with its barred door standing open, tall reeds along dark water, pale moonlight, faint mist and the warm glow of a distant torch."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Fenne",
+    "look": "",
+    "status": "levend",
+    "home": "",
+    "role": "",
+    "note": "Door Joran uit de ijzeren kar bevrijd bij de Galgenbrug",
+    "companion": "ja",
+    "wants": "Dat ook de vijf andere kinderen vrijkomen",
+    "fears": "",
+    "secret": "",
+    "opinion": "Je kwam haar echt halen; nu verwacht ze dat je iedereen redt",
+    "bond": "beter",
+    "remember": "Hing om Jorans nek bij de open kar en fluisterde: ‘Zij ook.’"
+   }
+  ],
+  "canon": {
+   "places": [],
+   "facts": [
+    "Joran heeft Fenne bij de Galgenbrug uit de ijzeren kar bevrijd.",
+    "Het slot van de kar is kapot; vijf kinderen uit Dornhal zitten er nog in."
+   ],
+   "forgetFacts": [
+    "In de kar zitten naast Fenne nog vijf kinderen uit Dornhal."
+   ],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": []
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 2961,
+  "cacheRead": 24280,
+  "cacheWrite": 336,
+  "costUsd": 0.0668,
+  "apiMs": 25087,
+  "numTurns": 2
+ }
+}
