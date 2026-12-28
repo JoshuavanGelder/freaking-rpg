@@ -1,0 +1,107 @@
+{
+ "id": "my7nrjq1-5qydp",
+ "finishedAt": "2026-12-28T19:16:45.135Z",
+ "durationMs": 14821,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "riskant",
+   "attribute": "Invention",
+   "outcome": "prijs",
+   "cost": "positie"
+  },
+  "narration": "Microwave coil. Welder's capacitor. The barrel of Tess's old leaf blower. Your hands know the order before you do, and when you twist the last wire home, the thing hums against your ribs and spits a blue spark across the bench.\n\nAn arc caster. Ugly, heavy, alive.\n\nDawnguard stares at it. \"You made that out of rubbish?\"\n\n\"Out of a microwave, mostly.\"\n\nBut it took too long. Boots scrape on the back step. Your only other exit goes dark as someone fills it. Red aiming lights slide through the front shutters and settle, one after another, on your jacket.\n\n\"Send out the old woman,\" a voice calls. \"Or we shoot through the wall.\"\n\nDawnguard grips the workbench, trying to stand. Her knees won't hold.",
+  "choices": [
+   "Blast the front shutters with the arc caster",
+   "Ask Dawnguard to pretend to surrender",
+   "Haul Dawnguard upstairs to Tess's flat"
+  ],
+  "peril": "levensgevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 8,
+   "addItems": [
+    "Arc caster"
+   ],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Overload",
+   "Hack Device",
+   "Quick Fix"
+  ],
+  "summary": "The Vale Spire began draining powers across Halden Bay and the heroes fell. Dawnguard crashed through the workshop roof. Tess was seized because she is on a list, and is being taken to the Spire. Josggadgetboy built an arc caster from scrap, but it took too long: Vale's armed men now cover both the front and back of the workshop and demand Dawnguard. Plan: escape, gather parts and an ally or two, learn how the Spire works, break in, then face Vale at the top before tomorrow midnight; the finale decides whether Tess and the heroes' powers can both be saved.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "action",
+   "prompt": "Young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots, holding a bulky improvised device of copper coils crackling with blue sparks in a cluttered brick workshop at night, thin red light beams through front shutters, violet glow through a hole in the roof, low angle",
+   "fallback": "Cluttered brick repair workshop at night, workbench covered in copper coils and tools, scrap bins, thin red light beams through metal shutters, violet glow falling through a hole in the roof, dust in the air."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Dawnguard",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Surprised by what you can build; unsure you'll survive using it.",
+    "bond": "",
+    "remember": "You built a weapon from a microwave while she watched."
+   }
+  ],
+  "canon": {
+   "places": [],
+   "facts": [
+    "Vale's armed men have surrounded the workshop and want Dawnguard handed over."
+   ],
+   "forgetFacts": [],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": [
+    "lightning",
+    "danger_sting"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "medium",
+ "usage": {
+  "input": 2,
+  "output": 1818,
+  "cacheRead": 19019,
+  "cacheWrite": 3760,
+  "costUsd": 0.0703,
+  "apiMs": 14357,
+  "numTurns": 2
+ }
+}
