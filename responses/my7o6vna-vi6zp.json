@@ -1,0 +1,101 @@
+{
+ "id": "my7o6vna-vi6zp",
+ "finishedAt": "2026-12-28T19:28:44.729Z",
+ "durationMs": 17842,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "riskant",
+   "attribute": "Improvisation",
+   "outcome": "prijs",
+   "cost": "kwijt"
+  },
+  "narration": "\"Replacement,\" you say. \"His driver's holding a towel round Harker's hand. The paramedic bit him to the bone.\"\n\nThe guard barks a laugh. \"Heard the screaming from here.\" He ticks his clipboard. Then his torch slides across the passenger seat and stops. \"What's that?\"\n\nThe arc caster. Still warm.\n\n\"Took it off the old woman.\"\n\n\"Then it's evidence.\" He reaches in and lifts it out by the barrel. You make your hands stay on the wheel while he locks it in a steel cage beside the gate and pockets the key.\n\n\"Cells are down. Walk her in yourself.\"\n\nYou haul Dawnguard out by the arm. The lift stands open, humming violet. \"Now we have nothing,\" she breathes. Behind you, the guard picks up his phone.",
+  "choices": [
+   "Take the lift down to Tess now",
+   "Steal the cage key from the guard",
+   "Ask Dawnguard how she knows the cells"
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 8,
+   "addItems": [],
+   "removeItems": [
+    "Arc caster"
+   ],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Free Tess from the Vale Spire",
+     "step": "vooruit"
+    }
+   ],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Hack Device",
+   "Build Gadget",
+   "Find the Flaw"
+  ],
+  "summary": "The Vale Spire began draining powers across Halden Bay and the heroes fell. Tess was seized for it. Josggadgetboy built an arc caster, burned down his own workshop escaping, stole Vale's van and tricked the captors into handing him Dawnguard, who now poses as his prisoner. At the north dock he passed as a replacement driver, but the guard confiscated the arc caster. The lift to the cells stands open; the guard is making a phone call. Dawnguard knows suspiciously much about the cells. Plan: take the lift down to Tess, learn how the Spire works, then face Vale at the top before tomorrow midnight; the finale decides whether Tess and the heroes' powers can both be saved.",
+  "gameOver": false,
+  "image": {
+   "show": false,
+   "kind": "scene",
+   "prompt": "Young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots, leading a woman in her fifties, tall and broad-shouldered, strong weathered face, short silver hair, grey eyes, long white coat torn at the sleeve, dark trousers, heavy boots, towards an open lift glowing violet in a floodlit loading dock, black van behind them, low angle, tense lighting",
+   "fallback": "A floodlit concrete loading dock at night with a parked black van, a closed rolling gate, a steel storage cage on the wall and an open lift glowing soft violet at the back."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [],
+  "canon": {
+   "places": [
+    {
+     "name": "North dock",
+     "detail": "Gated, floodlit loading entrance of the Vale Spire; steel evidence cage beside the gate, one lift at the back down to the cells."
+    }
+   ],
+   "facts": [
+    "The arc caster is locked in the steel cage at the north dock; the dock guard has the key.",
+    "The dock guard believes Josggadgetboy is a replacement driver for Harker's crew."
+   ],
+   "forgetFacts": [],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": [
+    "lock_click"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "medium",
+ "usage": {
+  "input": 2,
+  "output": 2116,
+  "cacheRead": 19019,
+  "cacheWrite": 5384,
+  "costUsd": 0.0892,
+  "apiMs": 17466,
+  "numTurns": 2
+ }
+}
