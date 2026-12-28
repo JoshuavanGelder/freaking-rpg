@@ -1,0 +1,112 @@
+{
+ "id": "test-ab-checkpoint-medium",
+ "finishedAt": "2026-12-28T06:49:30.817Z",
+ "durationMs": 19909,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "slim",
+   "risk": "veilig",
+   "attribute": "Sluwheid",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "Berthe kijkt de kar na en wrijft as tussen haar vingers.\n\n‘Ik heb al eens een leerling begraven,’ zegt ze. ‘Dus je luistert.’\n\nZe knikt naar de noordpoort. Het valhek is neer. Twee soldaten draaien aan de lier, en de kar komt knarsend tot stilstand onder de boog.\n\n‘Achterop zit een grendel met een pen. Geen slot. Die kerels zijn bang voor volwassenen, niet voor kinderen. Ik luid de windklok. Dan kijkt iedereen naar het plein, en jij stapt door de schaduw naar de kar.’\n\n‘En jij?’\n\n‘Ik ben oud. Laat ze maar komen.’ Ze duwt je naar de donkere muur. ‘Pen eruit, Fenne eruit, wegwezen. Eén kind, Joran. Niet allemaal.’\n\nIn de kar begint een jongetje te huilen. Het valhek is al halverwege.",
+  "choices": [
+   "Laat Berthe luiden en stap naar Fenne",
+   "Zeg Berthe dat je alle kinderen bevrijdt",
+   "Stuur Berthe weg en ga alleen"
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 5,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Haal Fenne uit de ijzeren kar",
+     "step": "vooruit"
+    }
+   ],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Schaduwstap",
+   "Fluisterwind",
+   "Windstoot"
+  ],
+  "summary": "Soldaten van de Askoning eisen in Dornhal één kind per haard. Jorans zusje Fenne zit in een ijzeren kar, die nu stilstaat onder de noordpoort terwijl het valhek omhoog gaat. Berthe heeft een plan: zij luidt de windklok als afleiding, Joran stapt door de schaduw naar de kar, trekt de pen uit de grendel en haalt alleen Fenne eruit. De andere kinderen zou hij dan achterlaten. Doel: Fenne bevrijden voordat de kar de Askoning bereikt; de beslissing valt bij de poort of kort daarna op de weg.",
+  "gameOver": false,
+  "image": {
+   "show": false,
+   "kind": "scene",
+   "prompt": "Evening in a small medieval town square, a young man around nineteen, lean build, messy dark brown hair, sharp grey eyes, thin scar on his chin, worn grey-blue travel coat, linen shirt, leather belt and boots, crouching by a dark wall beside an elderly woman in her seventies, short and stooped, deeply lined face, cropped white hair, sharp pale eyes, patched brown wool scarf-like shawl, ash-stained fingers, pointing toward an iron wagon halted under a shadowed gate arch, torchlight, low angle",
+   "fallback": "A medieval town square at dusk with a stone gate arch, a half-raised wooden portcullis, deep shadows across the cobblestones, warm torchlight on old walls and thin smoke drifting in the evening sky."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Berthe",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Wil de windklok luiden als afleiding; verloor eerder een leerling",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Vindt je begaafd en onbesuisd, maar waardeert dat je eerst raad vroeg",
+    "bond": "beter",
+    "remember": "Joran vroeg haar om raad in plaats van blind achter de kar aan te rennen"
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "Noordpoort",
+     "detail": "Stenen poortboog van Dornhal met diepe schaduw en een valhek dat met een lier omhoog gaat."
+    }
+   ],
+   "facts": [
+    "De ijzeren kar is achterop dicht met een grendel en een pen, zonder slot."
+   ],
+   "forgetFacts": [],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": []
+  }
+ },
+ "model": "opus",
+ "effort": "medium",
+ "usage": {
+  "input": 2,
+  "output": 2110,
+  "cacheRead": 22077,
+  "cacheWrite": 336,
+  "costUsd": 0.0493,
+  "apiMs": 19332,
+  "numTurns": 2
+ }
+}
