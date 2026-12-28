@@ -1,0 +1,61 @@
+{
+ "id": "my7nnr3b-lbrwu",
+ "rules": 2,
+ "difficulty": "normaal",
+ "threads": [],
+ "slots": {
+  "main": true,
+  "side": 1
+ },
+ "listPowers": true,
+ "createdAt": "2026-12-28T19:13:32.135Z",
+ "kind": "start",
+ "model": "opus",
+ "lang": "en",
+ "world": {
+  "setting": "Superheroes",
+  "settingText": "",
+  "tones": [
+   "Epic"
+  ],
+  "toneText": "",
+  "wishes": "",
+  "textLength": "normaal",
+  "arc": "middel",
+  "difficulty": "normaal",
+  "lang": "en"
+ },
+ "hero": {
+  "name": "Josggadgetboy",
+  "className": "Gadget genius",
+  "powers": "Is normal human except for gadgets he makes along the way",
+  "looks": ""
+ },
+ "state": {
+  "hp": 20,
+  "maxHp": 20,
+  "gold": 10,
+  "xp": 0,
+  "level": 1,
+  "location": "",
+  "attributes": [],
+  "inventory": [],
+  "quests": [],
+  "traits": [],
+  "peril": "rustig"
+ },
+ "summary": "",
+ "cast": [],
+ "recent": [],
+ "action": null,
+ "roll": 5,
+ "pacing": {
+  "turn": 0,
+  "total": 25,
+  "from": 0
+ },
+ "sound": {
+  "ambience": null,
+  "mood": null
+ }
+}
