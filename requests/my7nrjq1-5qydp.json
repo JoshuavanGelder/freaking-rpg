@@ -1,0 +1,270 @@
+{
+ "id": "my7nrjq1-5qydp",
+ "rules": 2,
+ "difficulty": "normaal",
+ "fate": {
+  "rows": [
+   {
+    "attribute": "Invention",
+    "veilig": "gelukt",
+    "riskant": "prijs",
+    "wanhopig": "mislukt",
+    "kansloos": "mislukt"
+   },
+   {
+    "attribute": "Improvisation",
+    "veilig": "gelukt",
+    "riskant": "prijs",
+    "wanhopig": "mislukt",
+    "kansloos": "mislukt"
+   },
+   {
+    "attribute": "Perception",
+    "veilig": "gelukt",
+    "riskant": "prijs",
+    "wanhopig": "mislukt",
+    "kansloos": "mislukt"
+   },
+   {
+    "attribute": "Nerve",
+    "veilig": "gelukt",
+    "riskant": "prijs",
+    "wanhopig": "mislukt",
+    "kansloos": "mislukt"
+   },
+   {
+    "attribute": "Agility",
+    "veilig": "gelukt",
+    "riskant": "mislukt",
+    "wanhopig": "mislukt",
+    "kansloos": "mislukt"
+   },
+   {
+    "attribute": "Strength",
+    "veilig": "prijs",
+    "riskant": "mislukt",
+    "wanhopig": "mislukt",
+    "kansloos": "mislukt"
+   },
+   {
+    "attribute": "",
+    "veilig": "prijs",
+    "riskant": "mislukt",
+    "wanhopig": "mislukt",
+    "kansloos": "mislukt"
+   }
+  ],
+  "lethal": {
+   "veilig": false,
+   "riskant": false,
+   "wanhopig": false,
+   "kansloos": false
+  }
+ },
+ "threads": [
+  {
+   "title": "Free Tess from the Vale Spire",
+   "detail": "Get Tess out before the Spire fires tomorrow at midnight.",
+   "main": true,
+   "threat": "At midnight the Spire fires, killing Tess and every captive wired into it.",
+   "phase": "begin",
+   "pressure": "laag",
+   "turnsLeft": 24
+  }
+ ],
+ "slots": {
+  "main": false,
+  "side": 1
+ },
+ "createdAt": "2026-12-28T19:16:29.209Z",
+ "kind": "turn",
+ "model": "opus",
+ "lang": "en",
+ "world": {
+  "setting": "Superheroes",
+  "settingText": "",
+  "tones": [
+   "Epic"
+  ],
+  "toneText": "",
+  "wishes": "",
+  "textLength": "normaal",
+  "arc": "middel",
+  "difficulty": "normaal",
+  "lang": "en"
+ },
+ "hero": {
+  "name": "Josggadgetboy",
+  "className": "Gadget genius",
+  "powers": "Is normal human except for gadgets he makes along the way",
+  "looks": "",
+  "heroLook": "Young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots",
+  "heart": {
+   "want": "To prove an ordinary human can stand among heroes",
+   "dear": "His sister Tess, who raised him",
+   "fear": "Arriving too late with a gadget that fails"
+  }
+ },
+ "state": {
+  "hp": 20,
+  "maxHp": 20,
+  "gold": 10,
+  "xp": 0,
+  "level": 1,
+  "location": "Josggadgetboy's workshop",
+  "attributes": [
+   {
+    "name": "Invention",
+    "value": 5
+   },
+   {
+    "name": "Improvisation",
+    "value": 4
+   },
+   {
+    "name": "Perception",
+    "value": 3
+   },
+   {
+    "name": "Nerve",
+    "value": 3
+   },
+   {
+    "name": "Agility",
+    "value": 2
+   },
+   {
+    "name": "Strength",
+    "value": 1
+   }
+  ],
+  "inventory": [],
+  "quests": [
+   {
+    "title": "Free Tess from the Vale Spire",
+    "detail": "Get Tess out before the Spire fires tomorrow at midnight.",
+    "done": false,
+    "threat": "At midnight the Spire fires, killing Tess and every captive wired into it.",
+    "main": true,
+    "born": 0,
+    "deadline": 25,
+    "progress": 0,
+    "size": 5,
+    "danger": 0,
+    "movedAt": 0
+   }
+  ],
+  "traits": [
+   {
+    "name": "Build Gadget",
+    "kind": "kracht",
+    "detail": "Turns scrap and spare parts into a working device."
+   },
+   {
+    "name": "Quick Fix",
+    "kind": "kracht",
+    "detail": "Repairs or rewires broken machines in a hurry."
+   },
+   {
+    "name": "Find the Flaw",
+    "kind": "kracht",
+    "detail": "Studies a machine and spots its weak point."
+   },
+   {
+    "name": "Hack Device",
+    "kind": "kracht",
+    "detail": "Breaks into locks, drones and electronics with the right parts."
+   },
+   {
+    "name": "Overload",
+    "kind": "kracht",
+    "detail": "Pushes a device past its limits for one huge burst, usually wrecking it."
+   },
+   {
+    "name": "Only Human",
+    "kind": "zwakte",
+    "detail": "Has no superpowers: bullets, falls and fists hurt like anyone else."
+   },
+   {
+    "name": "Nothing Without Gear",
+    "kind": "zwakte",
+    "detail": "Without gadgets or parts, there is little to fight with."
+   }
+  ],
+  "peril": "gevaar",
+  "powersListed": true
+ },
+ "summary": "The Vale Spire began draining powers across Halden Bay, and the city's heroes fell from the sky. Dawnguard crashed through the workshop roof. Tess was seized from her ambulance because she is on a list, and is being taken to the Spire. Armed men are closing in on the workshop. Plan: gather parts and allies, learn how the Spire works, break in, then face Vale at the top before tomorrow midnight; the finale decides whether Tess and the heroes' powers can both be saved.",
+ "cast": [
+  {
+   "name": "Tess",
+   "look": "woman in her early thirties, athletic build, freckled face, dark brown hair in a loose braid, tired hazel eyes, navy paramedic jacket, dark work trousers, sturdy boots",
+   "home": "flat above the workshop",
+   "role": "your older sister, a paramedic",
+   "note": "Seized from her ambulance and being taken to the Vale Spire.",
+   "wants": "To keep her patients and her little brother alive",
+   "fears": "That her brother dies trying to save her",
+   "secret": "She has a healing power and has hidden it for years.",
+   "opinion": "Thinks you're brilliant, and far too careless with your own life."
+  },
+  {
+   "name": "Dawnguard",
+   "look": "woman in her fifties, tall and broad-shouldered, strong weathered face, short silver hair, grey eyes, long white coat torn at the sleeve, dark trousers, heavy boots",
+   "role": "the city's greatest hero, now powerless",
+   "note": "Crashed through the workshop roof, drained and badly weakened.",
+   "wants": "To save her fallen team and regain her light",
+   "fears": "Being useless while others die for her",
+   "secret": "She helped Vale fund the Spire, believing it would protect the city.",
+   "opinion": "Doesn't know you yet; sees a kid with a screwdriver."
+  },
+  {
+   "name": "Magnus Vale",
+   "look": "man in his sixties, slim and upright, narrow clean-shaven face, neatly combed white hair, pale blue eyes, charcoal overcoat, black gloves",
+   "home": "top of the Vale Spire",
+   "role": "industrialist who owns the Vale Spire",
+   "wants": "A world where nobody is born above anyone else",
+   "fears": "Being powerless again, as when his family died",
+   "secret": "He means to keep all the stolen power for himself.",
+   "opinion": "Has never heard of you."
+  }
+ ],
+ "canon": {
+  "places": [
+   {
+    "name": "Josggadgetboy's workshop",
+    "detail": "Cluttered brick repair shop in a harbour alley, now with a hole in the roof; Tess's flat is upstairs."
+   },
+   {
+    "name": "Vale Spire",
+    "detail": "Towering glass skyscraper in the centre of Halden Bay, burning violet at the top; owned by Magnus Vale."
+   },
+   {
+    "name": "Halden Bay",
+    "detail": "Large harbour city, long protected by its superheroes."
+   }
+  ],
+  "facts": [
+   "The Vale Spire drains the power of anyone who has it.",
+   "The Spire will take everything tomorrow at midnight.",
+   "Tess's name is on a list held by the men who seized her."
+  ],
+  "time": "late evening, first day"
+ },
+ "recent": [
+  {
+   "action": null,
+   "narration": "The strongest woman in Halden Bay comes through your workshop roof and doesn't get up.\n\nDawnguard once held a collapsing bridge on her shoulders. Now she lies in your scrap bins, shaking, her golden light guttering out. Through the hole above, you see other heroes dropping from the sky like dead stars. Behind them, the Vale Spire burns violet.\n\n\"It drinks power,\" she rasps. \"Anyone who has it. Tomorrow at midnight, it takes everything.\"\n\nYour phone buzzes. Your sister Tess, shouting over sirens. \"Josggadgetboy, they've stopped my ambulance! They're saying I'm on a list—\" Glass breaks. The line stays open just long enough for a man's calm voice: \"Bring her to the Spire.\"\n\nOutside, heavy boots turn into your alley. They're following Dawnguard's trail."
+  }
+ ],
+ "action": "Build a weapon from the scrap bins",
+ "roll": 6,
+ "pacing": {
+  "turn": 1,
+  "total": 25,
+  "from": 0
+ },
+ "sound": {
+  "ambience": "city_rain",
+  "mood": "tense"
+ }
+}
