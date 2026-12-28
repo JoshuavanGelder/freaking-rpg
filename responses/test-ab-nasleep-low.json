@@ -1,0 +1,103 @@
+{
+ "id": "test-ab-nasleep-low",
+ "finishedAt": "2026-12-28T06:49:22.012Z",
+ "durationMs": 15732,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "slim",
+   "risk": "veilig",
+   "attribute": "Wilskracht",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "Berthe zit op een steen en wrijft as van haar vingers. Het gaat er niet af.\n\n‘Het spijt me,’ zeg je. ‘Van dat goud. Van lafaard. Je kwam me halen en ik spuugde op je.’\n\nZe zwijgt zo lang dat je beneden de poortwachters hoort wisselen.\n\n‘Veertig jaar woonde ik naast die klok,’ zegt ze dan. ‘Vannacht hoorde ik hem vallen.’ Ze kijkt je eindelijk aan. ‘Dat vergeef ik je niet vandaag. Maar je zegt het zonder iets te vragen. Dat deden die andere drie nooit.’\n\nZe trekt je kraag opzij, bekijkt je schouder en scheurt een reep van haar sjaal. Haar knopen zijn hard, haar handen niet.\n\n‘Fenne keek omhoog,’ zeg je.\n\n‘Ik zag het.’ Haar blik blijft op de Askool hangen, net iets te lang.",
+  "choices": [
+   "Vraag Berthe wat ze over de Askool weet",
+   "Vraag Berthe je hier verder te onderwijzen",
+   "Daal alleen af naar de poort"
+  ],
+  "peril": "rustig",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "klein",
+   "regen": "",
+   "gold": 0,
+   "xp": 5,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Fluisterwind",
+   "Schaduwstap"
+  ],
+  "summary": "Soldaten van de Askoning namen uit Dornhal één kind per haard, ook Jorans zusje Fenne. Joran stal bij de Galgenbrug de sleutel, maar rustte te vroeg en faalde: Fenne zit nu in de Askool. Als straf hakten de soldaten de windklok om en brandde Berthes hutje af. Op de heuvelrand bood Joran Berthe oprecht zijn excuses aan. Ze vergeeft hem nog niet alles, maar verbond zijn schouder en blijft bij hem. Ze keek opvallend lang naar de Askool. Hoofddoel: Fenne ooit vrij krijgen; eerst moet Joran sterker worden en een weg naar binnen vinden.",
+  "gameOver": false,
+  "image": {
+   "show": false,
+   "kind": "scene",
+   "prompt": "On a windswept hill ridge in morning light, an elderly woman in her seventies, short and stooped, deeply lined face, cropped white hair, sharp pale eyes, patched brown wool scarf-like shawl, ash-stained fingers, ties a cloth strip around the shoulder of a young man around nineteen, lean build, messy dark brown hair, sharp grey eyes, thin scar on his chin, worn grey-blue travel coat, linen shirt, leather belt and boots. A grey fortress lies in the valley below.",
+   "fallback": "A windswept grassy hill ridge in pale morning light, a flat grey stone in the foreground, a distant grey fortress with a large gate in the misty valley below, quiet and melancholy mood."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Berthe",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Verbond Jorans schouder op de heuvelrand; haar hutje is verbrand",
+    "companion": "ja",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Vergeeft je nog niet alles, maar je spijt was echt",
+    "bond": "beter",
+    "remember": "Joran bood zijn excuses aan zonder er iets voor terug te vragen"
+   }
+  ],
+  "canon": {
+   "places": [],
+   "facts": [
+    "Berthe blijft bij Joran, maar heeft hem het verlies van haar huis nog niet vergeven."
+   ],
+   "forgetFacts": [
+    "Berthe weigerde Joran los te snijden nadat hij haar lafaard noemde."
+   ],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": []
+  }
+ },
+ "model": "opus",
+ "effort": "low",
+ "usage": {
+  "input": 2,
+  "output": 1776,
+  "cacheRead": 19019,
+  "cacheWrite": 5487,
+  "costUsd": 0.0832,
+  "apiMs": 15132,
+  "numTurns": 2
+ }
+}
