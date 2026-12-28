@@ -1,0 +1,133 @@
+{
+ "id": "test-ab-gewoon-medium",
+ "finishedAt": "2026-12-28T06:49:41.320Z",
+ "durationMs": 27050,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "veilig",
+   "attribute": "Wilskracht",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "‘Dat is geen antwoord,’ zegt Berthe. Maar je blijft haar aankijken, en zij kijkt als eerste weg.\n\n‘Hij heette Aldric. Hij at zijn brood altijd met de korst eerst.’ Ze wrijft over haar zwarte vingers. ‘Mijn eerste leerling. Ik had hem moeten begraven.’\n\nZe knikt naar de witte maskers op de muur. ‘Dat waren ook kinderen. Hij brandt hun naam eruit, in zijn vuur. Daarna gehoorzamen ze. Morgen bij zonsopgang zijn die van jou aan de beurt.’\n\n‘En dat vuur?’\n\n‘Zonder dat vuur is hij een oude man. Het verdraagt geen wind. Daarom moest mijn klok om.’ Ze wijst naar een zwarte gleuf laag in de noordmuur. ‘In de schemering storten ze daar de as. Dan staat het luik open.’",
+  "choices": [
+   "Berthe vragen met je mee te gaan",
+   "Nu meteen naar de asgleuf sluipen",
+   "Berthe verwijten dat ze dit verzweeg"
+  ],
+  "peril": "rustig",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 8,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [
+    {
+     "title": "Red Fenne voor zonsopgang",
+     "detail": "Haal Fenne uit de Askool voordat haar naam verbrandt.",
+     "main": true,
+     "threat": "Bij zonsopgang brandt de Askoning Fennes naam weg en krijgt ze een wit masker."
+    }
+   ],
+   "questSteps": [],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Fluisterwind",
+   "Schaduwstap",
+   "Windstoot"
+  ],
+  "summary": "Soldaten van de Askoning namen uit Dornhal één kind per haard, ook Jorans zusje Fenne. Joran stal bij de Galgenbrug de sleutel, maar rustte te vroeg en faalde: Fenne zit in de Askool. Als straf werd de windklok omgehakt en verbrandde Berthes hutje. Op de heuvelrand bekende Berthe dat de Askoning haar eerste leerling Aldric was. Hoofddoel: Fenne bevrijden vóór zonsopgang van de derde dag, wanneer haar naam wordt weggebrand. Nog te doen: in de schemering via de asgleuf naar binnen, het vuur bereiken en met wind doven; daar valt de beslissing. Open: gaat Berthe mee, en vergeeft ze Joran?",
+  "gameOver": false,
+  "image": {
+   "show": false,
+   "kind": "scene",
+   "prompt": "On a windswept grassy hill ridge in grey morning light, an elderly woman in her seventies, short and stooped, deeply lined face, cropped white hair, sharp pale eyes, patched brown wool scarf-like shawl, ash-stained fingers, points down at a grey fortress in a valley. Beside her on a stone sits a young man around nineteen, lean build, messy dark brown hair, sharp grey eyes, thin scar on his chin, worn grey-blue travel coat, linen shirt, leather belt and boots. Wide shot from behind.",
+   "fallback": "A windswept grassy hill ridge with a flat stone, overlooking a misty valley with a large grey stone fortress, a closed gate and thin smoke rising, soft grey morning light."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Berthe",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Bekende dat de Askoning, Aldric, haar eerste leerling was",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "Zij leerde Aldric zelf hoe je een naam in vuur bindt",
+    "opinion": "",
+    "bond": "",
+    "remember": "Vertelde Joran als eerste over Aldric en zijn broodkorsten"
+   },
+   {
+    "name": "de Askoning",
+    "look": "elderly man in his sixties, tall and gaunt, hollow cheeks, long ash-grey hair, pale burning amber eyes, heavy charcoal wool robe with singed sleeves",
+    "status": "levend",
+    "home": "de Askool",
+    "role": "heerser van de Askool, vijand van Joran",
+    "note": "Heet eigenlijk Aldric; zonder zijn vuur is hij een oude man",
+    "companion": "",
+    "wants": "Zijn vuur eeuwig laten branden en gehoorzaamd worden",
+    "fears": "Wind die zijn vuur dooft",
+    "secret": "",
+    "opinion": "",
+    "bond": "",
+    "remember": ""
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "De Askool",
+     "detail": "Grijze vesting van de Askoning in een dal, met grote poort, gemaskerde dienaren en een asgleuf laag in de noordmuur."
+    }
+   ],
+   "facts": [
+    "De Askoning heet Aldric en was Berthes eerste leerling; Joran weet dit nu.",
+    "De witte maskers zijn vroegere kinderen van wie de naam is weggebrand.",
+    "Bij zonsopgang van de derde dag verbrandt de Askoning de namen van Fenne en de andere kinderen.",
+    "Het vuur van de Askoning verdraagt geen wind; zonder dat vuur is hij machteloos.",
+    "In de schemering staat het luik van de asgleuf in de noordmuur open."
+   ],
+   "forgetFacts": [],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": []
+  }
+ },
+ "model": "opus",
+ "effort": "medium",
+ "usage": {
+  "input": 2,
+  "output": 2966,
+  "cacheRead": 19019,
+  "cacheWrite": 5399,
+  "costUsd": 0.1063,
+  "apiMs": 26415,
+  "numTurns": 2
+ }
+}
