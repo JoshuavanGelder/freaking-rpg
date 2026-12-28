@@ -1,0 +1,324 @@
+{
+ "id": "my7qy5vp-68tu1",
+ "rules": 2,
+ "difficulty": "normaal",
+ "fate": {
+  "rows": [
+   {
+    "attribute": "Invention",
+    "veilig": "gelukt",
+    "riskant": "gelukt",
+    "wanhopig": "prijs",
+    "kansloos": "mislukt"
+   },
+   {
+    "attribute": "Improvisation",
+    "veilig": "gelukt",
+    "riskant": "gelukt",
+    "wanhopig": "prijs",
+    "kansloos": "mislukt"
+   },
+   {
+    "attribute": "Perception",
+    "veilig": "gelukt",
+    "riskant": "prijs",
+    "wanhopig": "prijs",
+    "kansloos": "mislukt"
+   },
+   {
+    "attribute": "Nerve",
+    "veilig": "gelukt",
+    "riskant": "prijs",
+    "wanhopig": "prijs",
+    "kansloos": "mislukt"
+   },
+   {
+    "attribute": "Agility",
+    "veilig": "gelukt",
+    "riskant": "prijs",
+    "wanhopig": "mislukt",
+    "kansloos": "mislukt"
+   },
+   {
+    "attribute": "Strength",
+    "veilig": "gelukt",
+    "riskant": "prijs",
+    "wanhopig": "mislukt",
+    "kansloos": "mislukt"
+   },
+   {
+    "attribute": "",
+    "veilig": "gelukt",
+    "riskant": "prijs",
+    "wanhopig": "mislukt",
+    "kansloos": "mislukt"
+   }
+  ],
+  "lethal": {
+   "veilig": false,
+   "riskant": false,
+   "wanhopig": false,
+   "kansloos": false
+  }
+ },
+ "threads": [
+  {
+   "title": "Free Tess from the Vale Spire",
+   "detail": "Get Tess out before the Spire fires tomorrow at midnight.",
+   "main": true,
+   "threat": "At midnight the Spire fires, killing Tess and every captive wired into it.",
+   "phase": "climax",
+   "pressure": "laag",
+   "turnsLeft": 13
+  }
+ ],
+ "slots": {
+  "main": false,
+  "side": 1
+ },
+ "avoidCost": "positie",
+ "createdAt": "2026-12-28T20:45:36.709Z",
+ "kind": "turn",
+ "model": "opus",
+ "lang": "en",
+ "world": {
+  "setting": "Superheroes",
+  "settingText": "",
+  "tones": [
+   "Epic"
+  ],
+  "toneText": "",
+  "wishes": "",
+  "textLength": "normaal",
+  "arc": "middel",
+  "difficulty": "normaal",
+  "lang": "en"
+ },
+ "hero": {
+  "name": "Josggadgetboy",
+  "className": "Gadget genius",
+  "powers": "Is normal human except for gadgets he makes along the way",
+  "looks": "",
+  "heroLook": "Young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots",
+  "heart": {
+   "want": "To prove an ordinary human can stand among heroes",
+   "dear": "His sister Tess, who raised him",
+   "fear": "Arriving too late with a gadget that fails"
+  }
+ },
+ "state": {
+  "hp": 20,
+  "maxHp": 20,
+  "gold": 10,
+  "xp": 94,
+  "level": 1,
+  "location": "Hollow shaft, behind the north dock",
+  "attributes": [
+   {
+    "name": "Invention",
+    "value": 5
+   },
+   {
+    "name": "Improvisation",
+    "value": 4
+   },
+   {
+    "name": "Perception",
+    "value": 3
+   },
+   {
+    "name": "Nerve",
+    "value": 3
+   },
+   {
+    "name": "Agility",
+    "value": 2
+   },
+   {
+    "name": "Strength",
+    "value": 1
+   }
+  ],
+  "inventory": [
+   "Vale's black van"
+  ],
+  "quests": [
+   {
+    "title": "Free Tess from the Vale Spire",
+    "detail": "Get Tess out before the Spire fires tomorrow at midnight.",
+    "done": false,
+    "threat": "At midnight the Spire fires, killing Tess and every captive wired into it.",
+    "main": true,
+    "born": 0,
+    "deadline": 25,
+    "progress": 5,
+    "size": 5,
+    "danger": 1,
+    "movedAt": 11
+   }
+  ],
+  "traits": [
+   {
+    "name": "Build Gadget",
+    "kind": "kracht",
+    "detail": "Turns scrap and spare parts into a working device."
+   },
+   {
+    "name": "Quick Fix",
+    "kind": "kracht",
+    "detail": "Repairs or rewires broken machines in a hurry."
+   },
+   {
+    "name": "Find the Flaw",
+    "kind": "kracht",
+    "detail": "Studies a machine and spots its weak point."
+   },
+   {
+    "name": "Hack Device",
+    "kind": "kracht",
+    "detail": "Breaks into locks, drones and electronics with the right parts."
+   },
+   {
+    "name": "Overload",
+    "kind": "kracht",
+    "detail": "Pushes a device past its limits for one huge burst, usually wrecking it."
+   },
+   {
+    "name": "Only Human",
+    "kind": "zwakte",
+    "detail": "Has no superpowers: bullets, falls and fists hurt like anyone else."
+   },
+   {
+    "name": "Nothing Without Gear",
+    "kind": "zwakte",
+    "detail": "Without gadgets or parts, there is little to fight with."
+   }
+  ],
+  "peril": "gevaar",
+  "powersListed": true
+ },
+ "summary": "The Vale Spire drained Halden Bay's heroes. Josggadgetboy burned down his own workshop escaping, reached the cells with Dawnguard as fake prisoner, wrecked the lift and overloaded the column, opening every cell. He then climbed the hollow shaft with Tess, leaving Dawnguard and the weakened heroes behind; Dawnguard, bitter, withheld a warning about the Spire's crown. Now he and Tess hang behind a grille at the north dock, the arc caster caged ten steps away, while six men prepare to rope down to the cells. Tess's touch strangely soothes burns; she doesn't know her flat burned. Plan: get Tess clear, learn the crown's secret, face Vale at the top before tomorrow midnight; the finale decides whether Tess and the heroes' powers can both be saved.",
+ "cast": [
+  {
+   "name": "Magnus Vale",
+   "look": "man in his sixties, slim and upright, narrow clean-shaven face, neatly combed white hair, pale blue eyes, charcoal overcoat, black gloves",
+   "home": "top of the Vale Spire",
+   "role": "industrialist who owns the Vale Spire",
+   "wants": "A world where nobody is born above anyone else",
+   "fears": "Being powerless again, as when his family died",
+   "secret": "He means to keep all the stolen power for himself.",
+   "opinion": "Has never heard of you."
+  },
+  {
+   "name": "Dawnguard",
+   "look": "woman in her fifties, tall and broad-shouldered, strong weathered face, short silver hair, grey eyes, long white coat torn at the sleeve, dark trousers, heavy boots",
+   "role": "the city's greatest hero, now powerless",
+   "note": "Left in the cells with her weakened team; withheld a warning about the Spire's crown.",
+   "wants": "To save her fallen team and regain her light",
+   "fears": "Being useless while others die for her",
+   "secret": "She helped Vale fund the Spire, believing it would protect the city.",
+   "opinion": "You opened her team's cells, then left them lying there. She's bitterly disappointed.",
+   "memories": [
+    "She threatened to break the driver's nose, then found out it was you.",
+    "You loosened her ropes at a red light on the way to the Spire.",
+    "You climbed away while she held up a trembling teammate."
+   ],
+   "bond": 1
+  },
+  {
+   "name": "Tess",
+   "look": "woman in her early thirties, athletic build, freckled face, dark brown hair in a loose braid, tired hazel eyes, navy paramedic jacket, dark work trousers, sturdy boots",
+   "home": "with her brother in the hollow shaft of the Vale Spire",
+   "role": "your older sister, a paramedic",
+   "note": "Freed and climbing with her brother; bit Harker; doesn't know her flat has burned down.",
+   "wants": "To keep her patients and her little brother alive",
+   "fears": "That her brother dies trying to save her",
+   "secret": "She has a healing power and has hidden it for years.",
+   "opinion": "Loves you, but is angry that you made her abandon her patients.",
+   "memories": [
+    "He came down for her, smelling of smoke, and she called him an idiot.",
+    "She held his scorched hands in the dark and let go too quickly."
+   ],
+   "companion": true,
+   "bond": -1
+  }
+ ],
+ "canon": {
+  "places": [
+   {
+    "name": "Halden Bay",
+    "detail": "Large harbour city, long protected by its superheroes."
+   },
+   {
+    "name": "Josggadgetboy's workshop",
+    "detail": "Brick repair shop in a harbour alley, now a burning ruin; Tess's flat has collapsed into it, blocking the front."
+   },
+   {
+    "name": "North dock",
+    "detail": "Gated, floodlit loading entrance of the Vale Spire; steel evidence cage beside the gate, one lift at the back down to the cells."
+   },
+   {
+    "name": "Vale Spire",
+    "detail": "Ring of opened glass cells under the north dock; the split central column reveals a hollow shaft climbing into the Spire; the lift is wrecked."
+   },
+   {
+    "name": "Hollow shaft",
+    "detail": "Ribbed metal shaft full of dead cables, climbing from the cells past a grille at the north dock into the Spire."
+   }
+  ],
+  "facts": [
+   "The Vale Spire drains the power of anyone who has it.",
+   "The Spire will take everything tomorrow at midnight.",
+   "Tess's name is on a list held by the men who seized her.",
+   "Josggadgetboy's own arc caster shot set fire to the workshop and Tess's flat.",
+   "Josggadgetboy tricked Vale's men into handing Dawnguard over to him.",
+   "Dawnguard knew exactly where the Spire's cells are, and avoided saying how.",
+   "The arc caster is locked in the steel cage at the north dock; the dock guard has the key.",
+   "Josggadgetboy wrecked the only lift to the cells; it will never run again.",
+   "Vale's guards have orders to shoot Josggadgetboy and keep the captives alive.",
+   "Josggadgetboy overloaded the cells' central column; every cell is open and the four guards there are knocked out.",
+   "Dawnguard's team is free of the cells, but powerless and barely able to stand.",
+   "Josggadgetboy left Dawnguard and her weakened team behind in the cells.",
+   "Dawnguard knows something about the Spire's crown and refused to tell Josggadgetboy.",
+   "Six of Vale's men are about to rope down the lift shaft to the cells."
+  ],
+  "time": "late evening, first day"
+ },
+ "recent": [
+  {
+   "action": "Explain that I am going to the north dock. I need to save my sister there",
+   "narration": "\"North dock,\" you say, and turn left. \"They have my sister. She raised me. I'm not leaving her in there for one more hour.\"\n\nThe mesh creaks as Dawnguard leans close. \"My team is in there too.\" A breath. \"Loosen these ropes, but leave them on. You'll need a prisoner to deliver.\"\n\nAt a red light you reach through the hatch and work the knot slack.\n\n\"The cells are under the dock,\" she adds. \"One lift, at the back.\" She says it quickly, then looks away.\n\nThe Spire fills the windscreen, violet fire crawling across its crown. Your plates catch the floodlights and the gate rolls up. You drive in. It rattles shut behind you.\n\nA guard with a clipboard strolls towards your window. \"You're not Harker's driver.\""
+  },
+  {
+   "action": "Claim you're the replacement driver",
+   "narration": "\"Replacement,\" you say. \"His driver's holding a towel round Harker's hand. The paramedic bit him to the bone.\"\n\nThe guard barks a laugh. \"Heard the screaming from here.\" He ticks his clipboard. Then his torch slides across the passenger seat and stops. \"What's that?\"\n\nThe arc caster. Still warm.\n\n\"Took it off the old woman.\"\n\n\"Then it's evidence.\" He reaches in and lifts it out by the barrel. You make your hands stay on the wheel while he locks it in a steel cage beside the gate and pockets the key.\n\n\"Cells are down. Walk her in yourself.\"\n\nYou haul Dawnguard out by the arm. The lift stands open, humming violet. \"Now we have nothing,\" she breathes. Behind you, the guard picks up his phone."
+  },
+  {
+   "action": "Take the lift down to Tess now",
+   "narration": "You don't look back at the guard. The doors close on his voice, and the lift drops.\n\nBelow lies a ring of glass cells, each wired by a throbbing violet cable to one central column. Heroes you grew up cheering for lie slumped behind the glass. Dawnguard counts them under her breath.\n\nIn the last cell, a woman with a loose braid lifts her head. Tess slams both palms against the glass.\n\n\"You idiot,\" she says, crying. Then she sniffs. \"Why do you smell of smoke?\"\n\nBefore you can answer, the lift shuts behind you and climbs away, empty. A speaker crackles.\n\n\"Harker's driver just picked up his phone. So who are you?\"\n\nFar above, boots tramp into the lift. It's the only way out."
+  },
+  {
+   "action": "Jam the lift before it comes down",
+   "narration": "You tear the cover off the call panel and twist two wires together with your bare fingers. Violet sparks bite to the bone. Overhead, something clunks.\n\nNot the brake locking. The brake letting go.\n\nThe lift screams down the shaft and hits the bottom hard enough to crack the floor. The doors burst off their rails. Behind them, the cable drops in coils onto the crushed roof. Nobody will be riding that up again.\n\nFour guards stagger out through the dust, bruised, furious and armed. Dawnguard shrugs off her ropes and steps in front of you. So much for the prisoner.\n\nThe speaker crackles. \"Vale needs the ones in the glass. He doesn't need the driver.\"\n\nFour rifles come up.\n\n\"No!\" Tess screams, pounding the glass."
+  },
+  {
+   "action": "Overload the central column",
+   "narration": "You dive behind the central column. The rifles follow you, then stop. Nobody dares shoot the thing that feeds Vale's Spire.\n\nYou do worse. You rip the thickest cable loose and ram it back into the intake, so the column drinks its own power. The hum climbs to a shriek.\n\n\"Down!\"\n\nViolet light bursts outward. It hurls the guards against the wall, and every cell springs open at once. Then darkness, and the clatter of rifles.\n\nTess reaches you first. She grips your scorched hands, and the sting fades beneath her thumbs. She lets go too quickly.\n\nDawnguard kneels among her team. They're alive, but barely able to stand. Through the split column, a hollow shaft climbs into the Spire."
+  },
+  {
+   "action": "Climb now with Tess, leave the others",
+   "narration": "\"They can't climb,\" you say. \"We can.\"\n\nDawnguard looks up, a trembling hero propped against her shoulder. \"You opened their cells to leave them on the floor?\" You have no answer. \"Then go. There's something you should know about that crown. Find it out yourself.\"\n\nShe turns her back.\n\nTess doesn't move until you're already in the shaft. Then she swears and follows. \"Those were patients,\" she says below you. She says nothing else.\n\nYou haul yourselves up rib by rib, boots slipping on dead cable, until light falls through a grille. The north dock. Your arc caster sits in its cage, ten steps away.\n\nBeside the wrecked lift, six men are clipping ropes to their belts. They're going down to the cells."
+  }
+ ],
+ "action": "Slip out and grab the arc caster",
+ "roll": 10,
+ "pacing": {
+  "turn": 12,
+  "total": 25,
+  "from": 0
+ },
+ "sound": {
+  "ambience": "dungeon",
+  "mood": "tense"
+ }
+}
