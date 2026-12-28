@@ -1,0 +1,133 @@
+{
+ "id": "test-ab-gewoon-low",
+ "finishedAt": "2026-12-28T06:49:40.458Z",
+ "durationMs": 25926,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "veilig",
+   "attribute": "Wilskracht",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "‘Dat is geen antwoord,’ zegt Berthe. Maar je blijft haar aankijken, en ze laat zich zuchtend in het gras zakken.\n\n‘Drie leerlingen heb ik begraven. Hem niet.’ Ze wrijft as van haar vingers. Het gaat er niet af. ‘Edric heette hij. Hij zat aan mijn tafel, net als jij.’\n\nDe wind trekt aan haar sjaal.\n\n‘Zijn lijf is verbrand. Alleen as houdt hem nog bijeen, en wind blaast as uiteen. Daarom moest mijn klok om.’ Ze knikt naar de witte maskers op de muur. ‘Dat waren ook kinderen. Morgen bij zonsopgang krijgt Fenne er een. Dan weet ze jouw naam niet meer. De hare ook niet.’\n\nBeneden, aan de noordkant, kiepen dienaren karren as door een laag luik.\n\n‘Dat gaat dicht als het donker wordt,’ zegt ze.",
+  "choices": [
+   "Vraag Berthe mee naar binnen te gaan",
+   "Sluip nu naar het asluik",
+   "Oefen eerst je wind tot de schemering"
+  ],
+  "peril": "rustig",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 6,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [
+    {
+     "title": "Fenne vóór het masker",
+     "detail": "Haal Fenne uit de Askool voordat ze haar naam vergeet.",
+     "main": true,
+     "threat": "Bij zonsopgang krijgt Fenne een wit masker en vergeet ze Joran voorgoed."
+    }
+   ],
+   "questSteps": [],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Schaduwstap",
+   "Fluisterwind",
+   "Windstoot"
+  ],
+  "summary": "Soldaten van de Askoning namen uit Dornhal één kind per haard, ook Jorans zusje Fenne. Joran stal bij de Galgenbrug de sleutel, maar rustte te vroeg en faalde: Fenne zit in de Askool. Als straf werd de windklok omgehakt en brandde Berthes hutje af. Op de heuvelrand vertelde Berthe dat de Askoning haar oud-leerling Edric is en dat wind hem kan breken. Hoofddoel: Fenne bevrijden vóór zonsopgang, wanneer ze een masker krijgt. Nog te doen: binnenkomen, bijvoorbeeld door het asluik dat bij donker sluit, Fenne vinden en ontkomen, met een beslissende confrontatie tussen wind en as. Open: gaat Berthe mee, en wat gebeurt er met de vijf andere kinderen?",
+  "gameOver": false,
+  "image": {
+   "show": false,
+   "kind": "scene",
+   "prompt": "On a windy grassy hilltop in grey morning light, a young man around nineteen, lean build, messy dark brown hair, sharp grey eyes, thin scar on his chin, worn grey-blue travel coat, linen shirt, leather belt and boots, sits on a stone listening to an elderly woman in her seventies, short and stooped, deeply lined face, cropped white hair, sharp pale eyes, patched brown wool scarf-like shawl, ash-stained fingers. Below them a grim grey fortress in a valley, pale ash drifting from a low hatch.",
+   "fallback": "A windswept grassy hilltop with a flat stone, overlooking a grey stone fortress in a misty valley, heaps of pale ash beside a low hatch in the northern wall, soft overcast morning light."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Berthe",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Gaf Edric, nu de Askoning, ooit les; haar hutje is verbrand",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Nog gekwetst; je ontweek haar vraag, maar je geeft Fenne niet op",
+    "bond": "",
+    "remember": "Vertelde Joran op de heuvelrand voor het eerst over Edric"
+   },
+   {
+    "name": "de Askoning",
+    "look": "man of about fifty, tall and gaunt, grey cracked ash-like skin, hollow cheeks, faintly glowing ember eyes, long ash-white hair, heavy charcoal grey robe",
+    "status": "levend",
+    "home": "de Askool",
+    "role": "vijand; heerser van de Askool, Berthes oud-leerling",
+    "note": "Heette vroeger Edric; alleen as houdt zijn verbrande lijf bijeen",
+    "companion": "",
+    "wants": "Een hof van kinderen die hem nooit verlaten",
+    "fears": "De wind, die zijn lijf uiteen kan blazen",
+    "secret": "",
+    "opinion": "",
+    "bond": "",
+    "remember": ""
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "De Askool",
+     "detail": "Grijze vesting van de Askoning in een dal, met een grote poort, gemaskerde dienaren en een laag asluik aan de noordkant."
+    }
+   ],
+   "facts": [
+    "De Askoning is Edric, een oud-leerling van Berthe; Joran weet dit nu.",
+    "Alleen as houdt de Askoning bijeen; wind kan hem uiteenblazen.",
+    "De gemaskerde dienaren waren kinderen; het masker laat hen hun naam vergeten.",
+    "Fenne krijgt bij zonsopgang op de derde dag een masker.",
+    "Het asluik aan de noordkant van de Askool sluit als het donker wordt."
+   ],
+   "forgetFacts": [],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": []
+  }
+ },
+ "model": "opus",
+ "effort": "low",
+ "usage": {
+  "input": 2,
+  "output": 2853,
+  "cacheRead": 19019,
+  "cacheWrite": 5400,
+  "costUsd": 0.1041,
+  "apiMs": 25315,
+  "numTurns": 2
+ }
+}
