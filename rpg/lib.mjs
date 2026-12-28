@@ -411,7 +411,7 @@ export function pickUsage(out) {
   };
 }
 
-/** Hoe hard de verteller nadenkt: de opening maakt de wereld (medium), gewone beurten zijn kort (low). Haiku kent het niet. */
+/** Hoe hard de verteller nadenkt: medium, en high op belangrijke momenten. Oude app-versies low, haiku kent het niet. */
 export function effortFor(model, r) {
   if (model === 'haiku') return null;
   if (r.kind === 'start') return 'medium';
