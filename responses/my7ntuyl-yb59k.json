@@ -1,0 +1,128 @@
+{
+ "id": "my7ntuyl-yb59k",
+ "finishedAt": "2026-12-28T19:18:41.060Z",
+ "durationMs": 22017,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "riskant",
+   "attribute": "Invention",
+   "outcome": "prijs",
+   "cost": "kwijt"
+  },
+  "narration": "You brace the leaf blower barrel on the vice and pull.\n\nBlue-white lightning hits the steel shutters and turns them into one enormous live wire. They burst outward. Four men go down twitching in the rain, their red lights swinging across the sky. Beyond them stands their black van, engine running, doors open. Nobody left to guard it.\n\nThen you smell it. The arc jumped to your solvent shelf.\n\nFire races up the wall, through the ceiling boards, into Tess's flat. Everything she kept from your childhood is up there. There's no putting this out.\n\nBehind you, an axe bites through the back door.\n\nDawnguard looks from the flames to the van. \"I can't run,\" she says. \"You can.\"",
+  "choices": [
+   "Haul Dawnguard to the van",
+   "Dash upstairs for Tess's things",
+   "Blast the men at the back door"
+  ],
+  "peril": "levensgevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 8,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Overload",
+   "Hack Device",
+   "Quick Fix"
+  ],
+  "summary": "The Vale Spire began draining powers across Halden Bay and the heroes fell. Dawnguard crashed through the workshop roof; Tess was seized and is being taken to the Spire. Josggadgetboy built an arc caster and blasted the front shutters open, felling the men there, but the shot set the workshop and Tess's flat ablaze beyond saving. Vale's van stands unguarded outside with its engine running, while more men chop through the back door and Dawnguard cannot run. Plan: escape, gather parts and an ally or two, learn how the Spire works, break in, then face Vale at the top before tomorrow midnight; the finale decides whether Tess and the heroes' powers can both be saved.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "action",
+   "prompt": "Young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots, firing a bulky homemade device that hurls blue-white lightning through bursting steel shutters, cluttered brick workshop, orange flames climbing the wall, rainy night alley and black van beyond, dramatic low angle",
+   "fallback": "A cluttered brick repair workshop at night with its front shutters blown open, warm orange glow on the walls, scattered tools and scrap metal, a rainy harbour alley and a parked black van outside."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Dawnguard",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Drained and too weak to run; told you to leave her behind.",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "",
+    "bond": "",
+    "remember": ""
+   },
+   {
+    "name": "Tess",
+    "look": "",
+    "status": "",
+    "home": "none; her flat above the workshop is burning down",
+    "role": "",
+    "note": "",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "",
+    "bond": "",
+    "remember": ""
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "Josggadgetboy's workshop",
+     "detail": "Brick repair shop in a harbour alley, front shutters blown out, burning beyond saving along with Tess's flat upstairs."
+    }
+   ],
+   "facts": [
+    "Vale's armed men are hunting Dawnguard; those at the back are breaking into the burning workshop.",
+    "Josggadgetboy's own arc caster shot set fire to the workshop and Tess's flat."
+   ],
+   "forgetFacts": [
+    "Vale's armed men have surrounded the workshop and want Dawnguard handed over."
+   ],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "action",
+   "sfx": [
+    "lightning",
+    "explosion"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 2573,
+  "cacheRead": 19019,
+  "cacheWrite": 4088,
+  "costUsd": 0.088,
+  "apiMs": 21522,
+  "numTurns": 2
+ }
+}
