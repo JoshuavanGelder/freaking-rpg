@@ -1,0 +1,130 @@
+{
+ "id": "my7r4c1k-8twio",
+ "finishedAt": "2026-12-28T20:50:55.757Z",
+ "durationMs": 29153,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "riskant",
+   "attribute": "Nerve",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "\"It won't work,\" you whisper. \"They have six rifles. If we go down there, we stay down there.\"\n\nTess looks at the taut ropes for one long breath. Then she moves, low and fast, into the passenger seat.\n\nThe engine catches just as the guard's torch finds the windscreen. You floor it. He dives aside, the gate bursts off its hinges, and his shots crack into empty air behind you.\n\nTen streets later, the Spire is a violet glow in the mirror and rain ticks on the roof. She's out. You got her out.\n\nTess doesn't smile. \"Take me home,\" she says. \"I need my kit. Then you can tell me how we're going back for them.\"\n\nHer home is ash. She doesn't know.",
+  "choices": [
+   "Tell Tess you burned down her flat",
+   "Drive elsewhere and dodge her question",
+   "Ask how her hands healed your burns"
+  ],
+  "peril": "rustig",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 18,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [],
+   "endQuests": [
+    {
+     "title": "Free Tess from the Vale Spire",
+     "result": "gelukt"
+    }
+   ],
+   "location": "Halden Bay streets",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Find the Flaw",
+   "Hack Device",
+   "Build Gadget"
+  ],
+  "summary": "The Vale Spire drained Halden Bay's heroes. Josggadgetboy burned down his own workshop escaping, reached the cells, opened them, then climbed out with Tess, leaving Dawnguard and the weakened heroes to be recaptured. He recovered his arc caster and convinced Tess a rescue now was hopeless; they smashed through the dock gate in Vale's van and got away. Tess is free, but wants her medical kit from home and expects to go back for the captives. She doesn't know he burned her flat. Her touch strangely soothes burns. Plan: face the truth with Tess, learn the crown's secret, return and confront Vale at the top before tomorrow midnight; the finale decides whether the captives and the heroes' powers can be saved.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "action",
+   "prompt": "A black van bursting through a floodlit steel dock gate at night, sparks and rain flying, seen from a low front angle. Behind the wheel, a young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, smudge of grease on his cheek, worn olive work jacket, grey hoodie. Beside him, woman in her early thirties, athletic build, freckled face, dark brown hair in a loose braid, tired hazel eyes, navy paramedic jacket. A towering spire glows violet behind them.",
+   "fallback": "A rainy harbour city street at night, wet cobblestones reflecting streetlights, a parked black van, warehouses on both sides, and a tall distant tower glowing violet against dark clouds."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Tess",
+    "look": "",
+    "status": "",
+    "home": "none any more; her flat burned down, on the run with her brother",
+    "role": "",
+    "note": "Escaped the Spire in the van; bit Harker; doesn't know her flat has burned down.",
+    "companion": "ja",
+    "wants": "To fetch her medical kit and go back for the captives",
+    "fears": "",
+    "secret": "",
+    "opinion": "Loves you and trusted your judgement, but expects you to go back for her patients.",
+    "bond": "",
+    "remember": "He talked her into the van while the ropes still hung taut."
+   },
+   {
+    "name": "Dawnguard",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Recaptured in the cells with her team; may be wounded. Josggadgetboy drove away without them.",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "",
+    "bond": "",
+    "remember": ""
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "North dock",
+     "detail": "Floodlit loading entrance of the Vale Spire; gate smashed off its hinges, broken evidence cage, wrecked lift shaft with six ropes."
+    }
+   ],
+   "facts": [
+    "Josggadgetboy and Tess escaped the Spire in Vale's black van; the dock guard saw them.",
+    "Tess expects her brother to go back with her for the captives."
+   ],
+   "forgetFacts": [],
+   "time": "close to midnight, first day"
+  },
+  "sound": {
+   "ambience": "city_rain",
+   "mood": "",
+   "sfx": [
+    "gunshot"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 3316,
+  "cacheRead": 19019,
+  "cacheWrite": 5816,
+  "costUsd": 0.1167,
+  "apiMs": 28688,
+  "numTurns": 2
+ }
+}
