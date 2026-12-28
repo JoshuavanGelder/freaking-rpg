@@ -1,0 +1,103 @@
+{
+ "id": "my7r8oqm-cozus",
+ "finishedAt": "2026-12-28T20:54:10.686Z",
+ "durationMs": 20795,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "veilig",
+   "attribute": "Nerve",
+   "outcome": "prijs",
+   "cost": "vertrouwen"
+  },
+  "narration": "You pull over under the rail bridge. If you keep driving, you'll never say it.\n\n\"There's no home, Tess. The flat burned down tonight. It came down on the workshop.\"\n\nThe wipers cross the glass twice.\n\n\"The door frame,\" she says. \"With your heights on it.\"\n\n\"Gone. All of it. Your kit too.\"\n\nShe nods slowly, the way she nods at families in hospital corridors. Then her face closes. \"I asked you why you smelled of smoke. You've known all night. You let me ask you to take me home.\"\n\nShe slides as far from you as the seat allows and pulls her sleeves down over her hands. Her eyes settle on the arc caster between you, and its blackened muzzle.\n\n\"How did it start?\"",
+  "choices": [
+   "Admit your own shot started the fire",
+   "Say Vale's men burned it down",
+   "Ask how her touch healed your hands"
+  ],
+  "peril": "rustig",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 5,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [],
+   "endQuests": [],
+   "location": "Under the rail bridge",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [],
+  "summary": "The Vale Spire drained Halden Bay's heroes. Josggadgetboy burned down his own workshop escaping, opened the cells, then fled with Tess in Vale's van, leaving Dawnguard and the weakened heroes to be recaptured. Parked under a rail bridge, he told Tess her flat and medical kit are gone. She is hurt that he hid it all night, and has asked how the fire started; he hasn't answered yet. Her touch strangely soothes burns. Plan: settle the truth with Tess, learn the crown's secret, return and confront Vale at the top before tomorrow midnight; the finale decides whether the captives and the heroes' powers can be saved.",
+  "gameOver": false,
+  "image": {
+   "show": false,
+   "kind": "scene",
+   "prompt": "Inside a parked black van under a rail bridge at night, rain on the windscreen. A young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, sits at the wheel. Beside him, turned away, a woman in her early thirties, athletic build, freckled face, dark brown hair in a loose braid, tired hazel eyes, navy paramedic jacket, dark work trousers, sturdy boots. Dim amber streetlight, quiet tension.",
+   "fallback": "A black van parked beneath an old iron rail bridge on a rainy night, wet cobblestones reflecting amber streetlights, a faint violet glow on the distant harbour skyline, quiet and melancholy mood."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Tess",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Escaped the Spire; knows her flat and kit burned, not who started the fire.",
+    "companion": "",
+    "wants": "To know the truth about the fire, then go back for the captives",
+    "fears": "",
+    "secret": "",
+    "opinion": "Loves you, but is hurt that you hid the fire from her all night.",
+    "bond": "slechter",
+    "remember": "He told her under the rail bridge that the door frame with his heights was gone."
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "Rail bridge",
+     "detail": "Dark iron bridge ten streets from the Spire, where Vale's black van is parked out of the rain."
+    }
+   ],
+   "facts": [
+    "Tess knows her flat and medical kit burned, but not that her brother's shot caused it."
+   ],
+   "forgetFacts": [],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "sad",
+   "sfx": []
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 2454,
+  "cacheRead": 19019,
+  "cacheWrite": 5782,
+  "costUsd": 0.0991,
+  "apiMs": 20321,
+  "numTurns": 2
+ }
+}
