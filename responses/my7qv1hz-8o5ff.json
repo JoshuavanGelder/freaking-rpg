@@ -1,0 +1,132 @@
+{
+ "id": "my7qv1hz-8o5ff",
+ "finishedAt": "2026-12-28T20:43:36.743Z",
+ "durationMs": 23642,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "riskant",
+   "attribute": "Agility",
+   "outcome": "prijs",
+   "cost": "vertrouwen"
+  },
+  "narration": "\"They can't climb,\" you say. \"We can.\"\n\nDawnguard looks up, a trembling hero propped against her shoulder. \"You opened their cells to leave them on the floor?\" You have no answer. \"Then go. There's something you should know about that crown. Find it out yourself.\"\n\nShe turns her back.\n\nTess doesn't move until you're already in the shaft. Then she swears and follows. \"Those were patients,\" she says below you. She says nothing else.\n\nYou haul yourselves up rib by rib, boots slipping on dead cable, until light falls through a grille. The north dock. Your arc caster sits in its cage, ten steps away.\n\nBeside the wrecked lift, six men are clipping ropes to their belts. They're going down to the cells.",
+  "choices": [
+   "Slip out and grab the arc caster",
+   "Keep climbing towards Vale",
+   "Ask Tess what she would do"
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 6,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Free Tess from the Vale Spire",
+     "step": "vooruit"
+    }
+   ],
+   "endQuests": [],
+   "location": "Hollow shaft, behind the north dock",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Hack Device",
+   "Build Gadget",
+   "Find the Flaw",
+   "Quick Fix"
+  ],
+  "summary": "The Vale Spire drained Halden Bay's heroes. Josggadgetboy burned down his own workshop escaping, reached the cells with Dawnguard as fake prisoner, wrecked the lift and overloaded the column, opening every cell. He then climbed the hollow shaft with Tess, leaving Dawnguard and the weakened heroes behind; Dawnguard, bitter, withheld a warning about the Spire's crown. Now he and Tess hang behind a grille at the north dock, the arc caster caged ten steps away, while six men prepare to rope down to the cells. Tess's touch strangely soothes burns; she doesn't know her flat burned. Plan: get Tess clear, learn the crown's secret, face Vale at the top before tomorrow midnight; the finale decides whether Tess and the heroes' powers can both be saved.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "action",
+   "prompt": "Inside a dark hollow vertical metal shaft, a young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots, clings to steel ribs beside a glowing grille. Below him climbs a woman in her early thirties, athletic build, freckled face, dark brown hair in a loose braid, tired hazel eyes, navy paramedic jacket, dark work trousers, sturdy boots. Floodlight stripes, faint violet glow, dramatic low angle.",
+   "fallback": "A dark hollow vertical metal shaft with steel ribs and thick hanging cables, white floodlight falling in stripes through a wall grille, a faint violet glow far above, dust drifting in the air."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Dawnguard",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Left in the cells with her weakened team; withheld a warning about the Spire's crown.",
+    "companion": "nee",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "You opened her team's cells, then left them lying there. She's bitterly disappointed.",
+    "bond": "slechter",
+    "remember": "You climbed away while she held up a trembling teammate."
+   },
+   {
+    "name": "Tess",
+    "look": "",
+    "status": "",
+    "home": "with her brother in the hollow shaft of the Vale Spire",
+    "role": "",
+    "note": "Freed and climbing with her brother; bit Harker; doesn't know her flat has burned down.",
+    "companion": "ja",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Loves you, but is angry that you made her abandon her patients.",
+    "bond": "slechter",
+    "remember": ""
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "Hollow shaft",
+     "detail": "Ribbed metal shaft full of dead cables, climbing from the cells past a grille at the north dock into the Spire."
+    }
+   ],
+   "facts": [
+    "Josggadgetboy left Dawnguard and her weakened team behind in the cells.",
+    "Dawnguard knows something about the Spire's crown and refused to tell Josggadgetboy.",
+    "Six of Vale's men are about to rope down the lift shaft to the cells."
+   ],
+   "forgetFacts": [],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": [
+    "climb"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 2821,
+  "cacheRead": 19019,
+  "cacheWrite": 5678,
+  "costUsd": 0.1057,
+  "apiMs": 22720,
+  "numTurns": 2
+ }
+}
