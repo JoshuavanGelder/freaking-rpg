@@ -1,0 +1,113 @@
+{
+ "id": "test-ab-checkpoint-high",
+ "finishedAt": "2026-12-28T06:49:51.410Z",
+ "durationMs": 21479,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "slim",
+   "risk": "veilig",
+   "attribute": "Sluwheid",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "Berthe kijkt naar de kar, dan naar jou. Haar asgrijze vingers laten je mouw los.\n\n‘De klok,’ zegt ze. ‘Paarden haten hem van dichtbij. Als ik hem luid, staat die kar stil onder de poort. In de schaduw.’ Ze tikt tegen je borst. ‘Jouw schaduw. De grendel zit aan de buitenkant. Eén stap erheen, één stap terug.’\n\nHet kan. Voor het eerst vanavond kan het echt.\n\n‘Eén kind, Joran. Meer kun je niet dragen. Je pakt Fenne en je kijkt niet naar de anderen. Zweer het, dan luid ik.’\n\nAchter de tralies zoekt Fenne het plein af. Naast haar houdt een jongetje haar vlecht vast. De voorste paarden zijn bijna bij de poort.",
+  "choices": [
+   "Zweer het en sluip naar de poort",
+   "Weiger: alle kinderen moeten eruit",
+   "Laat de wind Fenne iets toefluisteren"
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 5,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Haal Fenne uit de ijzeren kar",
+     "step": "vooruit"
+    }
+   ],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Schaduwstap",
+   "Fluisterwind",
+   "Windstoot"
+  ],
+  "summary": "Soldaten van de Askoning eisen in Dornhal één kind per haard. Fenne zit in een ijzeren kar die bijna bij de noordpoort is. Joran vroeg Berthe om raad en zij heeft een plan: zij luidt de windklok, de paarden schrikken en de kar stopt in de schaduw van de poortboog. Joran stapt door de schaduw, opent de grendel en neemt Fenne mee. Berthe wil eerst dat hij zweert alleen Fenne te redden en de andere kinderen achter te laten. Doel: Fenne bevrijden voordat de kar de Askoning bereikt; de beslissing valt bij de poort.",
+  "gameOver": false,
+  "image": {
+   "show": false,
+   "kind": "scene",
+   "prompt": "Evening market square of a small medieval town, a young man around nineteen, lean build, messy dark brown hair, sharp grey eyes, thin scar on his chin, worn grey-blue travel coat, linen shirt, leather belt and boots, listening to an elderly woman in her seventies, short and stooped, deeply lined face, cropped white hair, sharp pale eyes, patched brown wool scarf-like shawl, ash-stained fingers. Behind them an iron wagon rolls towards a dark stone gate arch, smoky torchlight, low angle.",
+   "fallback": "Evening market square of a small medieval town, cobblestones, drifting smoke, warm torchlight, an old bell tower on one side and a dark stone gate arch casting a long shadow in the distance."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Berthe",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Wil de windklok luiden als Joran zweert alleen Fenne te redden",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Vindt je begaafd en onbesuisd, maar je vroeg tenminste eerst om raad",
+    "bond": "",
+    "remember": "Joran vroeg haar om hulp in plaats van blind aan te vallen"
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "Noordpoort",
+     "detail": "Stenen poortboog aan de noordkant van Dornhal, met een diepe schaduw over de weg."
+    }
+   ],
+   "facts": [
+    "Berthe luidt de windklok alleen als Joran zweert enkel Fenne mee te nemen.",
+    "De grendel van de ijzeren kar zit aan de buitenkant."
+   ],
+   "forgetFacts": [],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": []
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 2401,
+  "cacheRead": 22077,
+  "cacheWrite": 335,
+  "costUsd": 0.0551,
+  "apiMs": 20660,
+  "numTurns": 2
+ }
+}
