@@ -246,10 +246,10 @@ test('verbruik en nadenkstand', () => {
     { input: 120, output: 900, cacheRead: 8000, cacheWrite: 40, costUsd: 0.0123, apiMs: 14000, numTurns: 1 },
   );
   assert.equal(pickUsage({ usage: { input_tokens: 'x' } }).input, 0);
-  assert.equal(effortFor('sonnet', 'start'), 'medium');
-  assert.equal(effortFor('opus', 'start'), 'medium');
-  assert.equal(effortFor('sonnet', 'turn'), 'low');
-  assert.equal(effortFor('haiku', 'start'), null);
+  assert.equal(effortFor('sonnet', { kind: 'start' }), 'medium');
+  assert.equal(effortFor('opus', { kind: 'start' }), 'medium');
+  assert.equal(effortFor('sonnet', { kind: 'turn' }), 'low');
+  assert.equal(effortFor('haiku', { kind: 'start' }), null);
 });
 
 test('taal: het verzoek zegt in welke taal de verteller schrijft (oude verzoeken: Nederlands)', () => {
@@ -317,4 +317,13 @@ test('verzoek van een oudere app-versie houdt de oude regels', () => {
   assert.match(t, /d20 roll for this turn: 3/);
   assert.match(t, /"Oude vorm"/);
   assert.doesNotMatch(t, /Outcome of this turn|END IT NOW/);
+});
+
+test('denkstand: belangrijke beurten high, gewone medium, oude app-versie low', () => {
+  const calm = v2({ state: { hp: 9, maxHp: 20, peril: 'gevaar' }, threads: [{ title: 'x', phase: 'begin' }] });
+  assert.equal(effortFor('opus', calm), 'medium');
+  for (const over of [{ threads: [{ title: 'x', phase: 'climax' }] }, { state: { peril: 'levensgevaar' } }, { aftermath: { title: 'x' } }, { resumed: { died: false } }, { rewound: { how: '' } }, { pacing: { turn: 24, total: 25 } }])
+    assert.equal(effortFor('opus', { ...calm, ...over }), 'high', JSON.stringify(over));
+  assert.equal(effortFor('opus', { ...calm, rules: undefined }), 'low');
+  assert.equal(effortFor('haiku', calm), null);
 });

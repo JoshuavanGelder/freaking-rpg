@@ -66,8 +66,9 @@ de techniek (GitHub-branch + workflow + warme runner + APK via Releases) komt da
   woonplaatsen blijven vast tot het verhaal iemand verhuist, de tijd van de dag moet kloppen. Oude avonturen (`canon` undefined) laten
   de verteller het blad eenmalig opbouwen uit samenvatting en recente beurten. Aanleiding: een dode man stond ineens weer op en een
   personage woonde ineens in een ander huis.
-- **Nadenkstand en verbruik**: `effortFor` in `rpg/lib.mjs`: de opening draait op `--effort medium` (wereld, eigenschappen, verhaalplan,
-  eerste canon; één keer per avontuur), gewone beurten op `low`, haiku zonder instelling. `handle.mjs` zet `effort` en `usage`
+- **Nadenkstand en verbruik**: `effortFor` in `rpg/lib.mjs`: opening en gewone beurten `medium`, belangrijke beurten (`keyMoment`: climax, levensgevaar,
+  nasleep, slot, verder na einde of checkpoint) `high`, haiku zonder instelling, oude app-versies `low`. Gemeten dec 2026 op Opus, 5 scènes × 3 standen:
+  low ±20 s, medium ±21 s, high ±26 s; kwaliteitsverschil klein. Joshua speelt op Opus en komt nooit aan zijn limiet: wachttijd telt, verbruik niet. `handle.mjs` zet `effort` en `usage`
   (tokens uit `claude -p`, kosten = schatting tegen API-prijzen) in het antwoord en als `::notice` in de workflow. De app bewaart de
   laatste 40 (`usageLog`, `src/logic/usage.ts`) en toont gemiddelden per soort beurt bij Instellingen → Verbruik per beurt.
 

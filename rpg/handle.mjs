@@ -60,7 +60,7 @@ export async function handleRequest(id, dataDir) {
   ];
   // Korter nadenken = sneller antwoord en minder verbruik. De opening (wereld, held, eigenschappen, verhaalplan) mag
   // wel wat dieper nadenken; dat is één keer per avontuur.
-  const effort = effortFor(model, request.kind);
+  const effort = effortFor(model, request);
   if (effort) args.push('--effort', effort);
 
   // Op de telefoon gekopieerde tokens bevatten vaak een regeleinde of spatie (het token loopt over twee

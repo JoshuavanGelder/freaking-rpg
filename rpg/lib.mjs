@@ -412,9 +412,22 @@ export function pickUsage(out) {
 }
 
 /** Hoe hard de verteller nadenkt: de opening maakt de wereld (medium), gewone beurten zijn kort (low). Haiku kent het niet. */
-export function effortFor(model, kind) {
+export function effortFor(model, r) {
   if (model === 'haiku') return null;
-  return kind === 'start' ? 'medium' : 'low';
+  if (r.kind === 'start') return 'medium';
+  if (r.rules !== 2) return 'low';
+  return keyMoment(r) ? 'high' : 'medium';
+}
+
+/** Beurten waarin veel tegelijk goed moet gaan: beslissende scène, levensgevaar, nasleep, slot, en verdergaan na een einde of checkpoint. */
+export function keyMoment(r) {
+  const p = r.pacing ?? {};
+  return (
+    (r.threads ?? []).some((q) => q.phase === 'climax' || q.phase === 'nu') ||
+    r.state?.peril === 'levensgevaar' ||
+    !!r.aftermath || !!r.resumed || !!r.rewound ||
+    (p.total > 0 && p.turn >= p.total - 1)
+  );
 }
 
 /** Haalt het eerste JSON-object uit een tekst (fallback als er geen structured_output is). */
