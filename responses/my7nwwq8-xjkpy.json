@@ -1,0 +1,120 @@
+{
+ "id": "my7nwwq8-xjkpy",
+ "finishedAt": "2026-12-28T19:21:06.180Z",
+ "durationMs": 24922,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "riskant",
+   "attribute": "Agility",
+   "outcome": "prijs",
+   "cost": "gescheiden"
+  },
+  "narration": "You run. She doesn't call after you.\n\nOver the smoking shutters, past the fallen men, rain in your eyes, the arc caster slamming against your hip. You throw yourself behind the wheel and look back.\n\nThe ceiling comes down. Tess's flat drops into your workshop in a roar of sparks and seals the front. Through a gap in the flames you see the back door give way. Two men haul Dawnguard up by the arms. She swings once, a punch that used to stop trains. It barely turns a man's head.\n\nThey drag her out the back.\n\nOn the dashboard, the radio crackles. \"Van Four, we have the old woman. Bring it round to the rear and load her for the Spire. Van Four, respond.\"",
+  "choices": [
+   "Answer the radio as Van Four",
+   "Ram the men holding Dawnguard",
+   "Leave her and race after Tess"
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 4,
+   "addItems": [
+    "Vale's black van"
+   ],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Free Tess from the Vale Spire",
+     "step": "vooruit"
+    }
+   ],
+   "endQuests": [],
+   "location": "Vale's van, harbour alley",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Hack Device",
+   "Overload",
+   "Quick Fix"
+  ],
+  "summary": "The Vale Spire began draining powers across Halden Bay and the heroes fell. Tess was seized and is being taken there. Josggadgetboy built an arc caster, blasted his way out and set his own workshop ablaze. He ran for Vale's van and got it, but Dawnguard, too weak to follow, was captured behind him. Her captors think the van is still theirs and are radioing \"Van Four\" to collect her at the rear and drive her to the Spire. Plan: use or lose the van, gather parts and an ally or two, learn how the Spire works, break in, then face Vale at the top before tomorrow midnight; the finale decides whether Tess and the heroes' powers can both be saved.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "action",
+   "prompt": "Young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots, gripping the wheel of a black van and looking back over his shoulder through the open door at a brick repair shop collapsing in flames, sparks swirling through night rain, orange firelight on wet cobbles, low dramatic angle",
+   "fallback": "A black van with its engine running in a rainy harbour alley at night, open door, glowing dashboard radio, orange light reflecting on wet cobblestones, old brick buildings, a distant glass tower glowing violet."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Dawnguard",
+    "look": "",
+    "status": "levend",
+    "home": "",
+    "role": "",
+    "note": "Captured behind the burning workshop; Vale's men want to drive her to the Spire.",
+    "companion": "nee",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Told you to run, and watched you do it without looking back.",
+    "bond": "",
+    "remember": "You ran for the van while the men broke in behind her."
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "Josggadgetboy's workshop",
+     "detail": "Brick repair shop in a harbour alley, now a burning ruin; Tess's flat has collapsed into it, blocking the front."
+    }
+   ],
+   "facts": [
+    "Vale's men captured Dawnguard when Josggadgetboy ran for the van without her.",
+    "Vale's men behind the workshop believe Van Four is still driven by their own crew."
+   ],
+   "forgetFacts": [
+    "Vale's armed men are hunting Dawnguard; those at the back are breaking into the burning workshop."
+   ],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "tense",
+   "sfx": [
+    "footsteps",
+    "fall"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 2738,
+  "cacheRead": 19019,
+  "cacheWrite": 4405,
+  "costUsd": 0.0938,
+  "apiMs": 24386,
+  "numTurns": 2
+ }
+}
