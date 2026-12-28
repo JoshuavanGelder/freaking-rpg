@@ -1,0 +1,112 @@
+{
+ "id": "my7o1vmm-0q0io",
+ "finishedAt": "2026-12-28T19:24:50.977Z",
+ "durationMs": 17669,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "slim",
+   "risk": "riskant",
+   "attribute": "Nerve",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "You swing the van round and reverse in, tail lights first. All they get of you is a wet sleeve on the mirror.\n\nThe rear doors open. The van dips as they heave her aboard. In the mirror, one man leans in to look towards the cab. You keep your eyes on the rain and drum two bored fingers on the wheel.\n\nThe doors slam. A fist bangs twice on the side. \"Go!\"\n\nYou go. Three streets on, a hoarse voice comes through the mesh behind you.\n\n\"When I get these hands free, driver, I'll break your nose.\"\n\n\"It's me.\"\n\nSilence. Then a cracked, astonished laugh. \"You came back.\"\n\nAhead, the road splits: left to the Spire's north dock, where they're expecting you, right to the dark scrapyards along the harbour.",
+  "choices": [
+   "Drive straight to the north dock",
+   "Turn off to scavenge the scrapyards",
+   "Ask Dawnguard what she knows about Vale"
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 14,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Free Tess from the Vale Spire",
+     "step": "vooruit"
+    }
+   ],
+   "endQuests": [],
+   "location": "Harbour road, in Vale's van",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Build Gadget",
+   "Find the Flaw",
+   "Hack Device"
+  ],
+  "summary": "The Vale Spire began draining powers across Halden Bay and the heroes fell. Tess was seized for it. Josggadgetboy built an arc caster, set his own workshop ablaze escaping, and stole Vale's van while Dawnguard was captured. Posing as Van Four, he backed into the rear alley and let her captors load her, then drove off with her unsuspected. The north dock now expects the van tonight. Plan: choose between going in at once or gathering parts first, enter by the north dock, learn how the Spire works, reach Tess, then face Vale at the top before tomorrow midnight; the finale decides whether Tess and the heroes' powers can both be saved.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "scene",
+   "prompt": "Inside a black van at night in heavy rain, a young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, grease smudge on his cheek, worn olive work jacket, grey hoodie, grips the wheel. Behind a wire mesh sits a woman in her fifties, tall and broad-shouldered, strong weathered face, short silver hair, grey eyes, long white coat torn at the sleeve, dark trousers, heavy boots, smiling in disbelief. Distant violet glow through the windscreen, view from the dashboard.",
+   "fallback": "A rain-soaked harbour road at night splitting in two directions, wet asphalt reflecting street lamps, dark scrapyards on one side, a distant glass skyscraper glowing violet at the top on the other."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Dawnguard",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Freed from Vale's men; in the back of the van, hands still bound, powerless.",
+    "companion": "ja",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Never expected you to come back for her, and is moved that you did.",
+    "bond": "beter",
+    "remember": "She threatened to break the driver's nose, then found out it was you."
+   }
+  ],
+  "canon": {
+   "places": [],
+   "facts": [
+    "Josggadgetboy tricked Vale's men into handing Dawnguard over to him.",
+    "The north dock expects Van Four to deliver Dawnguard tonight."
+   ],
+   "forgetFacts": [
+    "Vale's men captured Dawnguard when Josggadgetboy ran for the van without her."
+   ],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": [
+    "door_slam"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "medium",
+ "usage": {
+  "input": 2,
+  "output": 2119,
+  "cacheRead": 19019,
+  "cacheWrite": 5078,
+  "costUsd": 0.0868,
+  "apiMs": 17287,
+  "numTurns": 2
+ }
+}
