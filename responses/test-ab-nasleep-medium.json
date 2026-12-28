@@ -1,0 +1,102 @@
+{
+ "id": "test-ab-nasleep-medium",
+ "finishedAt": "2026-12-28T06:49:37.909Z",
+ "durationMs": 17238,
+ "status": "ok",
+ "message": "Klaar",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "veilig",
+   "attribute": "Wilskracht",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "Berthe kijkt niet op als je naast haar komt staan. Ze wrijft as van haar vingers, steeds dezelfde vinger.\n\n‘Het spijt me,’ zeg je. ‘Dat ik je lafaard noemde. En van je huis.’\n\nLang niets. Beneden schuift een grendel voor de poort.\n\n‘Veertig jaar woonde ik daar,’ zegt ze. ‘Het brandde in een uur.’ Dan trekt ze je aan je mouw omlaag, scheurt een reep van haar omslagdoek en bindt je schouder af, harder dan nodig. ‘Mijn laatste leerling zei nooit sorry. Die zei dat hij klaar was.’\n\nZe knoopt de reep vast en houdt je blik vast.\n\n‘Jij bent niet klaar, Joran. Maar ik blijf. Zeg me eerlijk: wat ging er mis bij die brug?’",
+  "choices": [
+   "Beken dat je ging rusten",
+   "Geef de schildwacht de schuld",
+   "Vraag wat zij over de Askoning weet"
+  ],
+  "peril": "rustig",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "klein",
+   "regen": "",
+   "gold": 0,
+   "xp": 4,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Fluisterwind"
+  ],
+  "summary": "Soldaten van de Askoning namen uit Dornhal één kind per haard, ook Jorans zusje Fenne. Joran stal bij de Galgenbrug de sleutel, maar rustte te vroeg en faalde: Fenne is nu in de Askool. Als straf hakten de soldaten de windklok om en brandde Berthes hutje af. Op de heuvelrand bood Joran Berthe zijn excuses aan; ze verbond zijn schouder en blijft bij hem, maar wil eerlijk horen wat er bij de brug misging. Nasleep loopt af. Hoofddoel: Fenne vrij krijgen uit de Askool; daarvoor moet Joran eerst sterker worden en een weg naar binnen vinden.",
+  "gameOver": false,
+  "image": {
+   "show": false,
+   "kind": "scene",
+   "prompt": "On a windswept hill ridge in morning light, an elderly woman in her seventies, short and stooped, deeply lined face, cropped white hair, sharp pale eyes, patched brown wool scarf-like shawl, ash-stained fingers, ties a strip of cloth around the shoulder of a young man around nineteen, lean build, messy dark brown hair, sharp grey eyes, thin scar on his chin, worn grey-blue travel coat, linen shirt, leather belt and boots. A grey fortress lies in the valley below.",
+   "fallback": "A windswept grassy hill ridge in pale morning light, overlooking a misty valley with a distant grey stone fortress and its large closed gate, cart tracks winding down the slope, quiet and melancholy mood."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Berthe",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Verbond Jorans schouder op de heuvelrand; blijft bij hem; haar hutje is verbrand",
+    "companion": "ja",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Je excuses raakten haar; vindt je nog lang niet klaar, maar de moeite waard",
+    "bond": "beter",
+    "remember": "Bond Jorans schouder af met een reep van haar omslagdoek"
+   }
+  ],
+  "canon": {
+   "places": [],
+   "facts": [
+    "Joran bood Berthe zijn excuses aan; zij beloofde bij hem te blijven."
+   ],
+   "forgetFacts": [
+    "Berthe weigerde Joran los te snijden nadat hij haar lafaard noemde."
+   ],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": []
+  }
+ },
+ "model": "opus",
+ "effort": "medium",
+ "usage": {
+  "input": 2,
+  "output": 1966,
+  "cacheRead": 24171,
+  "cacheWrite": 336,
+  "costUsd": 0.0469,
+  "apiMs": 16670,
+  "numTurns": 2
+ }
+}
