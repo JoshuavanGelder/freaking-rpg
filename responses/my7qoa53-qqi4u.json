@@ -1,0 +1,133 @@
+{
+ "id": "my7qoa53-qqi4u",
+ "finishedAt": "2026-12-28T20:38:25.004Z",
+ "durationMs": 28031,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "wanhopig",
+   "attribute": "Invention",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "You dive behind the central column. The rifles follow you, then stop. Nobody dares shoot the thing that feeds Vale's Spire.\n\nYou do worse. You rip the thickest cable loose and ram it back into the intake, so the column drinks its own power. The hum climbs to a shriek.\n\n\"Down!\"\n\nViolet light bursts outward. It hurls the guards against the wall, and every cell springs open at once. Then darkness, and the clatter of rifles.\n\nTess reaches you first. She grips your scorched hands, and the sting fades beneath her thumbs. She lets go too quickly.\n\nDawnguard kneels among her team. They're alive, but barely able to stand. Through the split column, a hollow shaft climbs into the Spire.",
+  "choices": [
+   "Climb now with Tess, leave the others",
+   "Ask Dawnguard how she knew this place",
+   "Strip the rifles and column for parts"
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "klein",
+   "regen": "",
+   "gold": 0,
+   "xp": 20,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Free Tess from the Vale Spire",
+     "step": "vooruit"
+    }
+   ],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Build Gadget",
+   "Find the Flaw",
+   "Quick Fix"
+  ],
+  "summary": "The Vale Spire began draining powers across Halden Bay and the heroes fell. Josggadgetboy burned down his own workshop escaping, stole Vale's van, and reached the cells with Dawnguard as a fake prisoner. He wrecked the only lift, then overloaded the central column: four guards were knocked out and every cell opened. Tess and the weakened heroes are loose, but still underground. The split column reveals a hollow shaft up into the Spire. Tess's touch strangely soothed his burned hands; she doesn't know her flat burned. Dawnguard knows suspiciously much. Plan: get Tess and the heroes up, learn how the Spire works, then face Vale at the top before tomorrow midnight; the finale decides whether Tess and the heroes' powers can both be saved.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "action",
+   "prompt": "Underground ring of glass cells, a tall central machine column bursting with a shockwave of violet light. Beside it crouches a young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots, gripping a thick sparking cable. Glass doors swing open around him, dust and sparks flying, dramatic low angle.",
+   "fallback": "An empty underground chamber with a ring of open glass cells around a split metal column, loose cables glowing faint violet, drifting dust, a dark hollow shaft leading upward, moody dim lighting."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Tess",
+    "look": "",
+    "status": "",
+    "home": "out of her cell, still beneath the Vale Spire",
+    "role": "",
+    "note": "Freed from her cell; bit Harker; doesn't know her flat has burned down.",
+    "companion": "ja",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "",
+    "bond": "",
+    "remember": "She held his scorched hands in the dark and let go too quickly."
+   },
+   {
+    "name": "Dawnguard",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Still powerless; kneeling among her freed, weakened team beneath the Spire.",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Deeply grateful: with no powers at all, you opened her team's cells.",
+    "bond": "beter",
+    "remember": ""
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "Vale Spire",
+     "detail": "Ring of opened glass cells under the north dock; the split central column reveals a hollow shaft climbing into the Spire; the lift is wrecked."
+    }
+   ],
+   "facts": [
+    "Josggadgetboy overloaded the cells' central column; every cell is open and the four guards there are knocked out.",
+    "Dawnguard's team is free of the cells, but powerless and barely able to stand."
+   ],
+   "forgetFacts": [
+    "Dawnguard is meant to be locked up together with Tess.",
+    "Dawnguard's fallen team is held in the glass cells near Tess."
+   ],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "tense",
+   "sfx": [
+    "explosion"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 3472,
+  "cacheRead": 0,
+  "cacheWrite": 24593,
+  "costUsd": 0.2662,
+  "apiMs": 27518,
+  "numTurns": 2
+ }
+}
