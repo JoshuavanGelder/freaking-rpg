@@ -1,0 +1,128 @@
+{
+ "id": "my7o0dib-nfl65",
+ "finishedAt": "2026-12-28T19:23:41.582Z",
+ "durationMs": 18042,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "slim",
+   "risk": "veilig",
+   "attribute": "Nerve",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "You hold the radio against your collar to muffle your voice, and make it bored.\n\n\"Van Four. Front's on fire. Coming round.\"\n\nStatic. Your thumb slips on the button, slick with rain.\n\n\"Copy, Four. Two of us with her. Load her and take her straight to the north dock. They'll open the gate when they see your plates.\" A pause. \"Put her with the paramedic. That one bit Harker.\"\n\nTess. Alive, and still fighting.\n\nYou ease the van to the corner and kill the headlights. Down the rear alley, two men wait in the firelight with Dawnguard sagging between them. One raises a hand and waves you in. In a few metres, he'll be able to see your face.",
+  "choices": [
+   "Back in and let them load Dawnguard",
+   "Blast both men with the arc caster",
+   "Leave Dawnguard and race to the north dock"
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 10,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Free Tess from the Vale Spire",
+     "step": "vooruit"
+    }
+   ],
+   "endQuests": [],
+   "location": "Rear alley, behind the workshop",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Hack Device",
+   "Overload",
+   "Quick Fix"
+  ],
+  "summary": "The Vale Spire began draining powers across Halden Bay and the heroes fell. Tess was seized for it. Josggadgetboy built an arc caster, set his own workshop ablaze escaping, and took Vale's van while Dawnguard was captured. Posing as Van Four on the radio, he fooled her captors and learned that Tess is alive and that the Spire's north dock opens for this van. He now sits at the corner of the rear alley, two men waiting with Dawnguard. Plan: decide Dawnguard's fate, gather parts, use the van to get in by the north dock, learn how the Spire works, then face Vale at the top before tomorrow midnight; the finale decides whether Tess and the heroes' powers can both be saved.",
+  "gameOver": false,
+  "image": {
+   "show": false,
+   "kind": "scene",
+   "prompt": "View from inside a dark van at night, over the shoulder of a young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots, holding a radio handset. Through the rainy windscreen, two men in dark jackets support a woman in her fifties, tall and broad-shouldered, strong weathered face, short silver hair, grey eyes, long white coat torn at the sleeve, dark trousers, heavy boots, in orange firelight.",
+   "fallback": "A narrow brick harbour alley at night seen through a rain-streaked van windscreen, warm orange glow reflecting on wet cobblestones, drifting smoke, a small green radio light on the dashboard, tense quiet mood."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Tess",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Alive, held captive for the Vale Spire; bit one of Vale's men, Harker.",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "",
+    "bond": "",
+    "remember": ""
+   },
+   {
+    "name": "Dawnguard",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Held by two of Vale's men in the rear alley, waiting for Van Four.",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "",
+    "bond": "",
+    "remember": ""
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "North dock",
+     "detail": "Gated loading entrance of the Vale Spire, where captives are brought in by van."
+    }
+   ],
+   "facts": [
+    "The guards at the Spire's north dock will open the gate for Van Four's plates.",
+    "Dawnguard is meant to be locked up together with Tess."
+   ],
+   "forgetFacts": [],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": []
+  }
+ },
+ "model": "opus",
+ "effort": "medium",
+ "usage": {
+  "input": 2,
+  "output": 2131,
+  "cacheRead": 19019,
+  "cacheWrite": 4730,
+  "costUsd": 0.0843,
+  "apiMs": 17617,
+  "numTurns": 2
+ }
+}
