@@ -1,0 +1,103 @@
+{
+ "id": "test-redo-a",
+ "finishedAt": "2026-12-29T20:25:47.552Z",
+ "durationMs": 26601,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "riskant",
+   "attribute": "Nerve",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "\"You're not touching it. I forbid it.\"\n\nTess laughs, one short breath. \"You forbid it. I signed your school reports.\"\n\n\"I burned your home down, Tess. I'm not losing you on top of it.\"\n\nThat stops her. She rubs at the grease on your cheek with her thumb and only makes it worse.\n\n\"Then this is what you get,\" she says. \"You go first. Whatever you can build, you try, and my hands stay in my pockets until you have. But I'm up there next to you, not in the van. And if midnight comes and you've got nothing, you don't get to say that word again.\"\n\nShe means it, both halves.\n\nDawnguard buttons her torn coat. \"Nothing he builds is alive,\" she says quietly.",
+  "choices": [
+   "Climb the hollow shaft, all three together",
+   "Build a false living light from the arc caster",
+   "Secretly ask Dawnguard to hold Tess back"
+  ],
+  "peril": "rustig",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 6,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Build Gadget",
+   "Find the Flaw",
+   "Overload"
+  ],
+  "summary": "The Vale Spire drained Halden Bay's heroes. Josggadgetboy burned down his own workshop escaping, confessed it to Tess, then freed Dawnguard's team, who walked out when she admitted funding the crown. The release lever under the crown returns every stolen light, but needs a living light, and may burn out whoever starts it. He forbade Tess to touch it; she agreed to let him try his own way first, on condition that she stands beside him, and will do it herself if he has nothing by midnight. Goal and ending: climb the hollow shaft next, reach the crown, confront Vale and settle the lever; the finale decides whether Tess survives and whether the city and the powers are saved.",
+  "gameOver": false,
+  "image": {
+   "show": false,
+   "kind": "scene",
+   "prompt": "Under a dark iron rail bridge at noon, a woman in her early thirties, athletic build, freckled face, dark brown hair in a loose braid, tired hazel eyes, navy paramedic jacket, dark work trousers, sturdy boots, rubs grease from the cheek of a young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, worn olive work jacket with many pockets, grey hoodie, dark jeans. Black van behind them, soft daylight, close medium shot.",
+   "fallback": "The space beneath a dark iron rail bridge at noon, a parked black van, puddles on worn cobblestones, riveted pillars, pale daylight falling through the girders, a tall glass tower far away in the haze."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Tess",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Weak from healing, perhaps enough light for one lever. Lets her brother try first.",
+    "companion": "ja",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Thinks you're wrong about the lever, but knows you're scared of losing her.",
+    "bond": "",
+    "remember": "He forbade her the lever; she reminded him who signed his school reports."
+   }
+  ],
+  "canon": {
+   "places": [],
+   "facts": [
+    "Tess promised not to touch the lever until her brother has tried his own way, if she stands beside him.",
+    "If Josggadgetboy has nothing by midnight, Tess will pull the lever herself."
+   ],
+   "forgetFacts": [],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": []
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 2929,
+  "cacheRead": 6265,
+  "cacheWrite": 19908,
+  "costUsd": 0.2191,
+  "apiMs": 25940,
+  "numTurns": 2
+ }
+}
