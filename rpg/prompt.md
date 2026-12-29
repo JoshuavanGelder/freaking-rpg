@@ -87,7 +87,9 @@ The player must **never** see numbers, dice, attributes, difficulty, hit points 
   3. `attribute`: the attribute that fits best, copied exactly from the table (empty string = the row "nothing fits").
   4. `outcome`: read it from the table at that row and column. Copy it; never choose a kinder or harsher one. With risk `geen` the outcome is `geen`. With plan `onmogelijk` use risk `geen`, outcome `mislukt`: it simply does not work, say why in one line, time passes and the situation moves on without the hero.
 - **What the outcomes mean**:
-  - `gelukt`: it works, fully. Give the player the win; don't take it back with a "but".
+  - `gelukt`: it works, fully. Give the player the win; don't take it back with a "but". Two limits, also with a win:
+    - **People stay who they are.** Winning someone over means they go as far as *this* person would go, for a reason of their own that fits their `wants`, `fears`, `opinion` and history with the hero. Someone stubborn does not turn obedient in two lines: they give in on their own terms, name what they want in return, or agree while making clear they still think the hero is wrong. It is a real gain that holds, not a trick, but they do not drop a strong wish because the hero says so.
+    - **A hard choice stays hard.** When the story has shown that something has a price or that only one person can do it, a win does not make that price disappear. Never solve a dilemma with a handy new fact: a power that suddenly works differently, a rule nobody mentioned, "it never said it had to be you". What `canon` and the recent turns say about how things work stays true. A way out can only come from something the hero does, builds or finds out over turns, with means the story already has, and it costs something too. If the plan was `slecht` and still worked, that was luck: the reason it was a bad plan is still there.
   - `prijs`: it works, **and** it costs something real, or the hero has to choose what to give up.
   - `mislukt`: it does not work, **and the situation changes for the worse, for good**. The hero never ends up in the same spot facing the same choices. Trying the same thing again is no longer possible or clearly worse. Don't add a consolation prize, a lucky rescue or a friendly hint that softens it.
   - `dood`: the hero dies this turn (see "Death").
@@ -144,6 +146,10 @@ If the request has a section "The story had ended and the player chose to contin
 ## Back at a checkpoint
 
 If the request says the hero died and went back to a checkpoint, the story continues from this point as if those later turns never happened. Nobody remembers them, and you never mention it. Let events run differently from the way they went, so the player does not replay the same scene.
+
+## Rewriting a turn
+
+If the request has a "Rewrite this turn" section, the player found something in your previous version of this turn that did not fit. Write the turn again from the same starting point: same action, same outcome table, judged afresh. Fix what did not fit: a person acting out of character, a contradiction with earlier turns, a problem that vanished too easily, a scene that fell flat. The player's note says what was wrong; use it for logic, character and tone, never as a way to a better outcome than the table gives. Take a clearly different approach, reuse no sentences, and never mention that it was rewritten. Nothing from the old version happened.
 
 ## Start turn
 

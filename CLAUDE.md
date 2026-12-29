@@ -138,6 +138,10 @@ de held ging nooit dood, mislukken kostte meestal alleen wat leven, en een actie
 - **Quests eindigen altijd** (`moveQuests`): 1 hoofdquest + max. 2 zijquests, hoofdquest max. 15 beurten (bij een vast einde tot het einde), zijquest 7. Vooruitgang en
   dreiging zijn verborgen; dreiging tikt bij mislukken en na 3 beurten stilstand. Moet hij eindigen, dan zegt het verzoek END IT NOW; doet de verteller het
   niet, dan sluit de app hem als `verlopen`. Daarna één beurt nasleep (`adv.aftermath`). Onbeperkt = een reeks hoofdstukken.
+- **Laatste beurt herschrijven** (`rewriteLast`, `rewrite` in turns.tsx; knop in het paneel achter het scroll-icoon, `RewriteCard`): de stand van vóór de beurt komt uit
+  `requests/<id>.json` op `rpg-data` (turn.id = verzoek-id). Zelfde actie, krachten en worp; verzoek krijgt `rewrite {previous, note?}`. Niet voor de opening of een dode held.
+  Aanleiding: Tess gaf bij een worp van 19 meteen toe en haar dilemma verdween door een handig nieuw feit. Daarom ook in de prompt bij `gelukt`: mensen blijven wie ze zijn,
+  en een moeilijke keuze blijft moeilijk.
 - **Hart**: `hero.drive` (eigen woorden) → `hero.heart {want, dear, fear}`; cast heeft `wants, fears, secret, opinion, bond (-3..3), memories (3)`. Zichtbaar op het
   heldenscherm: hart en meningen; nooit `secret`, `wants`, `bond`.
 - **Krachten aantikken**: knoppen boven de invoer (max. 2, `powerList`, `powerHints` voorop), typen mag erbij. Beginkrachten komen als losse krachten in `traits`.

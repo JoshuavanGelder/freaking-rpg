@@ -217,7 +217,11 @@ export type Pending = {
   posted: boolean; // staat het verzoek al in de rpg-data-branch?
   dispatched: boolean; // is er een losse run gestart?
   powers?: string[];
+  rewrite?: Rewrite;
 };
+
+/** De speler liet de laatste beurt herschrijven: de afgekeurde tekst en wat er niet klopte. */
+export type Rewrite = { previous: string; note?: string };
 
 export type TurnErrorKind = 'limiet' | 'token' | 'fout' | 'setup';
 export type TurnError = { kind: TurnErrorKind; message: string; resetAt?: string | null; url?: string };
@@ -352,6 +356,7 @@ export type TurnRequest = {
   powers?: Trait[]; // aangetikt voor deze actie
   listPowers?: boolean;
   rewound?: { how: string };
+  rewrite?: Rewrite;
   /** Alleen bij oude avonturen zonder cast: eerdere beeldprompts, zodat de verteller de looks kan vastleggen. */
   earlierPictures?: string[];
   action: string | null;

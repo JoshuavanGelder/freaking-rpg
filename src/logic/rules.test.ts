@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { applyAnswer, buildRequest, makePending, newAdventure, parseAnswer, resumeStory, turnCount } from './game.ts';
+import { applyAnswer, buildRequest, makePending, canRewrite, newAdventure, parseAnswer, resumeStory, rewriteLast, turnCount } from './game.ts';
 import {
   CHAPTER_TURNS, DIFFICULTIES, RULES, buildFate, lethalNow, moveQuests, mustEnd, openQuest, outcomeOf, powerList, questSlots, restoreCheckpoint, setDifficulty, settleQuests, threadsOf, togglePower, unfairDeath, usableCheckpoints,
 } from './rules.ts';
@@ -188,4 +188,36 @@ test('schema: dezelfde waarden als de app kent, oordeel staat vóór de tekst', 
   assert.ok(keys.indexOf('judgement') < keys.indexOf('narration'));
   assert.deepEqual(p.changes.required, Object.keys(p.changes.properties));
   assert.deepEqual(p.cast.items.required, Object.keys(p.cast.items.properties));
+});
+
+test('laatste beurt herschrijven: stand van ervoor terug, zelfde actie, krachten en worp', () => {
+  const a = play(start('normaal'), { cast: [{ name: 'Bram', wants: 'rust' }] });
+  const p = makePending('turn', 'Overtuig Bram', 3, () => 0.9, ['Windstoot']);
+  const sent = JSON.parse(JSON.stringify(buildRequest(a, p, 'opus')));
+  const b = applyAnswer(a, p, answer({ ...judge('mislukt', 'riskant', 'kwijt'), narration: 'Bram knikt braaf.', cast: [{ name: 'Bram', bond: 'gebroken' }, { name: 'Nieuw', look: 'x' }] }, { hp: -4, endQuests: [{ title: 'Red Mira', result: 'mislukt' }] }), 4);
+  assert.equal(canRewrite(b), true);
+  const c = rewriteLast(b, sent, ' te braaf ')!;
+  assert.deepEqual([c.state, c.summary, c.cast, c.costs, c.aftermath], [a.state, a.summary, a.cast, a.costs, undefined]);
+  assert.equal(turnCount(c), 1);
+  assert.deepEqual([c.pending?.action, c.pending?.roll, c.pending?.powers, c.pending?.rewrite], ['Overtuig Bram', p.roll, ['Windstoot'], { previous: 'Bram knikt braaf.', note: 'te braaf' }]);
+  assert.notEqual(c.pending?.requestId, p.requestId);
+  const again = buildRequest(c, c.pending!, 'opus');
+  assert.deepEqual([again.fate, again.threads, again.pacing], [sent.fate, sent.threads, sent.pacing]);
+  assert.equal(again.rewrite?.note, 'te braaf');
+  // Een verkeerd of ontbrekend verzoek verandert niets, en de opening of een dode held kan niet.
+  assert.equal(rewriteLast(b, null), null);
+  assert.equal(rewriteLast(b, { ...sent, id: 'anders' }), null);
+  assert.equal(canRewrite(start('normaal')), false);
+  assert.equal(canRewrite({ ...b, ended: true, died: true }), false);
+});
+
+test('herschrijven: een checkpoint van die beurt vervalt en komt later terug', () => {
+  const a = start('normaal');
+  const p = makePending('turn', 'x', 3);
+  const sent = JSON.parse(JSON.stringify(buildRequest(a, p, 'opus')));
+  const b = applyAnswer(a, p, answer({}, { endQuests: [{ title: 'Red Mira', result: 'gelukt' }] }), 4);
+  assert.deepEqual(b.checkpoints?.map((c) => c.at), [1]);
+  const c = rewriteLast(b, sent)!;
+  assert.deepEqual([c.checkpoints, c.checkpointOwed], [[], true]);
+  assert.deepEqual(applyAnswer(c, c.pending!, answer(), 5).checkpoints?.map((x) => x.at), [1]);
 });

@@ -113,6 +113,17 @@ export async function getResponse(repo: RepoRef, id: string): Promise<TurnRespon
   }
 }
 
+/** Het verzoek van een eerdere beurt: daarin staat de hele stand van vóór die beurt. null = niet (meer) te vinden. */
+export async function getRequest(repo: RepoRef, id: string): Promise<unknown> {
+  try {
+    const raw = await gh<string>(repo, `/contents/requests/${id}.json?ref=${DATA_BRANCH}`, {}, 'application/vnd.github.raw+json');
+    return raw ? JSON.parse(raw) : null;
+  } catch (e: any) {
+    if (e?.status === 404) return null;
+    throw e;
+  }
+}
+
 export type RunInfo = { status: string; conclusion: string | null; url: string };
 
 /** Zoekt de workflow-run bij dit verzoek (de run heet "RPG <id>"). */

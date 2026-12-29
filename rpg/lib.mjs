@@ -276,6 +276,12 @@ export function renderRequest(r) {
     lines.push(`- The hero died later on${clean(r.rewound.how, 200) ? ` (their last action: "${clean(r.rewound.how, 200)}")` : ''} and the player went back to this point. Those turns never happened: do not mention them, and let things run differently.`);
     lines.push('');
   }
+  if (v2 && r.rewrite && clean(r.rewrite.previous)) {
+    lines.push('## Rewrite this turn');
+    lines.push(`- The player rejected your previous version of this turn. What was wrong according to them: ${clean(r.rewrite.note, 500) ? `"${clean(r.rewrite.note, 500)}"` : '(not said: check it for people out of character, contradictions and convenient solutions)'}`);
+    lines.push(`- The rejected version (it never happened, do not reuse it): "${clean(r.rewrite.previous, 2500)}"`);
+    lines.push('');
+  }
   if (r.kind !== 'start') {
     const cast = (r.cast ?? []).filter((c) => clean(c?.name, 60));
     lines.push('## Cast (recurring characters: fixed look, status, home. Reuse looks word for word in pictures, keep the narration consistent)');
@@ -425,7 +431,7 @@ export function keyMoment(r) {
   return (
     (r.threads ?? []).some((q) => q.phase === 'climax' || q.phase === 'nu') ||
     r.state?.peril === 'levensgevaar' ||
-    !!r.aftermath || !!r.resumed || !!r.rewound ||
+    !!r.aftermath || !!r.resumed || !!r.rewound || !!r.rewrite ||
     (p.total > 0 && p.turn >= p.total - 1)
   );
 }

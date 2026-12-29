@@ -7,7 +7,7 @@ import * as gh from './services/github';
 import { fetchClaudeStatus } from './services/status';
 import { responseHealth, type ClaudeHealth } from './logic/status';
 import { addUsage } from './logic/usage';
-import { applyAnswer, buildRequest, cleanResumeNote, makePending, newAdventure, parseAnswer, resumeAction, resumeStory, storyLang, type ResumeOptions } from './logic/game';
+import { applyAnswer, buildRequest, cleanResumeNote, makePending, newAdventure, parseAnswer, resumeAction, resumeStory, rewriteLast, storyLang, type ResumeOptions } from './logic/game';
 import { difficultyOf, unfairDeath } from './logic/rules';
 import { tt } from './i18n';
 import type { Adventure, Hero, Pending, TurnError, TurnErrorKind, TurnResponse, World } from './logic/types';
@@ -22,6 +22,8 @@ type TurnCtx = {
   act: (id: string, action: string, powers?: string[]) => void;
   resume: (id: string, opts?: ResumeOptions) => void;
   retry: (id: string) => void;
+  /** Laatste beurt laten herschrijven. Geeft een melding terug als het niet kan, anders null. */
+  rewrite: (id: string, note: string) => Promise<string | null>;
   dismiss: (id: string) => void;
 };
 
@@ -260,8 +262,27 @@ export function TurnProvider({ children }: { children: React.ReactNode }) {
         const a = getAdv(id);
         if (!a?.pending) return;
         const old = a.pending;
-        patchAdventure(id, (x) => ({ ...x, pending: makePending(old.kind, old.action, undefined, undefined, old.powers), error: null }));
+        // Een herschreven beurt houdt ook bij opnieuw proberen zijn worp en wat er niet klopte.
+        const again = makePending(old.kind, old.action, undefined, undefined, old.powers);
+        patchAdventure(id, (x) => ({ ...x, pending: old.rewrite ? { ...again, roll: old.roll, rewrite: old.rewrite } : again, error: null }));
         setTimeout(() => run(id), 0);
+      },
+      rewrite: async (id, note) => {
+        const a = getAdv(id);
+        const last = a?.turns[a.turns.length - 1];
+        if (!a || !last) return tt('rewrite.failed');
+        try {
+          const sent = await gh.getRequest(repoRef(), last.id);
+          const now = getAdv(id);
+          const next = now ? rewriteLast(now, sent, note) : null;
+          if (!next) return tt('rewrite.failed');
+          patchAdventure(id, () => next);
+        } catch (e: any) {
+          return e?.message ? tt('turn.wentWrongWith', { msg: e.message }) : tt('rewrite.failed');
+        }
+        setTimeout(() => run(id), 0);
+        checkWarm(true);
+        return null;
       },
       dismiss: (id) => {
         // Mislukte beurt weggooien: je kunt opnieuw kiezen wat je doet.

@@ -278,6 +278,7 @@ export function buildRequest(adv: Adventure, pending: Pending, model: string, la
     ...(adv.aftermath && adv.aftermath.at === turnCount(adv) ? { aftermath: adv.aftermath } : {}),
     ...(avoid ? { avoidCost: avoid } : {}),
     ...(picked.length ? { powers: picked } : {}),
+    ...(pending.rewrite ? { rewrite: pending.rewrite } : {}),
     ...(adv.state.powersListed ? {} : { listPowers: true }),
     ...(adv.rewound && adv.rewound.at === turnCount(adv) ? { rewound: { how: adv.rewound.how } } : {}),
     createdAt: new Date(pending.startedAt).toISOString(),
@@ -302,6 +303,52 @@ export function buildRequest(adv: Adventure, pending: Pending, model: string, la
     pacing: { turn, total, from: adv.endPlan?.from ?? 0 },
     ...(pending.kind === 'turn' && adv.resumed && adv.resumed.at === turnCount(adv) ? { resumed: { died: adv.resumed.died, ...(adv.resumed.note ? { note: adv.resumed.note } : {}) } } : {}),
     ...(sound ? { sound: { ambience: currentAmbience(adv.turns), mood: currentMood(adv.turns) } } : {}),
+  };
+}
+
+/** Kan de laatste beurt herschreven worden? Niet de opening, en niet als de held stierf (dan is er het checkpoint). */
+export function canRewrite(adv: Adventure): boolean {
+  const last = adv.turns[adv.turns.length - 1];
+  return !!last?.action && !adv.pending && !adv.error && !adv.ended;
+}
+
+/**
+ * Laatste beurt laten herschrijven. De stand van vóór die beurt staat niet op de telefoon, maar wel in het verzoek dat de app
+ * toen verstuurde (`sent`). Zelfde actie, zelfde krachten en dezelfde worp: het verhaal verandert, het geluk niet.
+ * Geeft null als het verzoek niet bij de laatste beurt hoort.
+ */
+export function rewriteLast(adv: Adventure, sent: unknown, note = '', now = Date.now(), rand: () => number = Math.random): Adventure | null {
+  const r = sent as Partial<TurnRequest> | null;
+  const last = adv.turns[adv.turns.length - 1];
+  if (!canRewrite(adv) || !r || r.id !== last.id || r.kind !== 'turn' || !r.state?.attributes || !r.hero || typeof r.roll !== 'number') return null;
+  const at = turnCount(adv); // nummer van de beurt die verdwijnt
+  // Wie niet in de scène zat ging zonder binnenkant mee in het verzoek: die komt uit wat de app nu weet.
+  const cast = r.cast?.map((c) => {
+    const known = c.wants || c.fears || c.secret || c.memories ? undefined : adv.cast?.find((x) => same(x.name, c.name));
+    if (!known) return c;
+    const { wants, fears, secret, memories } = known;
+    return { ...c, ...(wants ? { wants } : {}), ...(fears ? { fears } : {}), ...(secret ? { secret } : {}), ...(memories ? { memories } : {}) };
+  });
+  const kept = adv.checkpoints?.filter((c) => c.at < at);
+  const failed = last.judgement && (last.judgement.outcome === 'mislukt' || last.judgement.plan === 'onmogelijk');
+  const { aftermath: _a, checkpointOwed, ...rest } = adv;
+  const text = note.trim().slice(0, 400);
+  return {
+    ...rest,
+    hero: { ...adv.hero, ...r.hero },
+    state: r.state,
+    summary: r.summary ?? adv.summary,
+    cast,
+    canon: r.canon,
+    ...(r.aftermath ? { aftermath: r.aftermath } : {}),
+    turns: adv.turns.slice(0, -1),
+    ...(kept ? { checkpoints: kept } : {}),
+    // Verdween er een checkpoint mee, dan komt er een nieuw zodra het weer kan.
+    ...(checkpointOwed || (kept && kept.length < adv.checkpoints!.length) ? { checkpointOwed: true } : {}),
+    ...(adv.costs ? { costs: failed ? adv.costs.slice(0, -1) : adv.costs } : {}),
+    pending: { ...makePending('turn', last.action, now, rand, last.powers), roll: r.roll, rewrite: { previous: last.narration, ...(text ? { note: text } : {}) } },
+    error: null,
+    updatedAt: now,
   };
 }
 

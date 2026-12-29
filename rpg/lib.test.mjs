@@ -327,3 +327,10 @@ test('denkstand: belangrijke beurten high, gewone medium, oude app-versie low', 
   assert.equal(effortFor('opus', { ...calm, rules: undefined }), 'low');
   assert.equal(effortFor('haiku', calm), null);
 });
+
+test('herschrijven: de afgekeurde tekst en de opmerking staan in het verzoek, op high', () => {
+  const r = v2({ rewrite: { previous: 'Tess knikt.', note: 'te braaf' } });
+  assert.match(renderRequest(r), /Rewrite this turn[^]*"te braaf"[^]*Tess knikt\./);
+  assert.match(renderRequest(v2({ rewrite: { previous: 'x' } })), /not said: check it/);
+  assert.equal(effortFor('opus', v2({ state: { peril: 'rustig' }, threads: [], rewrite: { previous: 'x' } })), 'high');
+});

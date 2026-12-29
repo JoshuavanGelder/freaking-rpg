@@ -15,7 +15,7 @@ import { useNav } from '../nav';
 import { C, F } from '../theme';
 import { Icon } from '../icons';
 import { Bar, Button, Chip, Field, IconButton, Row, T, TopBar } from '../ui';
-import { MAX_TURNS_MORE, MIN_RESUME_TURNS, difficultyHint, difficultyLabel, formatGold, paragraphs, setTurnsLeft, storyLang, turnsLeft, worldLabel } from '../logic/game';
+import { MAX_TURNS_MORE, MIN_RESUME_TURNS, canRewrite, difficultyHint, difficultyLabel, formatGold, paragraphs, setTurnsLeft, storyLang, turnsLeft, worldLabel } from '../logic/game';
 import { DIFFICULTIES, RULES, difficultyOf, powerList, restoreCheckpoint, setDifficulty, togglePower, usableCheckpoints } from '../logic/rules';
 import type { Adventure, Difficulty, Turn } from '../logic/types';
 
@@ -26,6 +26,7 @@ export function StoryScreen({ id }: { id: string }) {
   const kb = useKeyboardReveal(); // het eindkaartje heeft een tekstveld in de ScrollView
   const scroll = kb.ref;
   const [endOpen, setEndOpen] = useState(false);
+  const [rewriting, setRewriting] = useState<string | null>(null); // id van de beurt die je wilt laten herschrijven
   const endedRef = useRef(false);
   const { showScene } = usePictures();
   const { state } = useApp();
@@ -53,7 +54,8 @@ export function StoryScreen({ id }: { id: string }) {
     );
   }
 
-  endedRef.current = adv.ended;
+  const rewriteOpen = canRewrite(adv) && rewriting === adv.turns[adv.turns.length - 1]?.id;
+  endedRef.current = adv.ended || rewriteOpen;
   const s = adv.state;
   const waiting = !!adv.pending && !adv.error;
   const last = adv.turns[adv.turns.length - 1];
@@ -95,7 +97,14 @@ export function StoryScreen({ id }: { id: string }) {
             </T>
           </Row>
         ) : null}
-        {endOpen && adv.turns.length && !adv.ended ? <EndPlan adv={adv} onClose={() => setEndOpen(false)} /> : null}
+        {endOpen && adv.turns.length && !adv.ended ? <EndPlan
+            adv={adv}
+            onClose={() => setEndOpen(false)}
+            onRewrite={() => {
+              setEndOpen(false);
+              setRewriting(last!.id);
+            }}
+          /> : null}
       </View>
 
       <RevealCtx.Provider value={kb.reveal}>
@@ -114,12 +123,13 @@ export function StoryScreen({ id }: { id: string }) {
           {adv.pending ? <PendingAction text={adv.pending.action} powers={adv.pending.powers} /> : null}
           {waiting ? <Waiting adv={adv} /> : null}
           {adv.error ? <ErrorCard adv={adv} /> : null}
+          {rewriteOpen ? <RewriteCard adv={adv} onClose={() => setRewriting(null)} /> : null}
           {adv.ended ? adv.died ? <DeathCard adv={adv} /> : <EndCard adv={adv} /> : null}
         </ScrollView>
       </RevealCtx.Provider>
 
       {/* Met het paneel open is er te weinig ruimte: dan zou het invoerveld uit beeld vallen. */}
-      {!adv.ended && !adv.error && !endOpen ? <ActionBar adv={adv} disabled={waiting} bottom={insets.bottom} /> : null}
+      {!adv.ended && !adv.error && !endOpen && !rewriteOpen ? <ActionBar adv={adv} disabled={waiting} bottom={insets.bottom} /> : null}
     </View>
   );
 }
@@ -323,7 +333,7 @@ function TurnsPicker({ value, onChange, presets, min }: { value: number | null; 
  * Paneel om het einde van het verhaal te kiezen. Bewust niet in de standaardweergave: het aantal beurten
  * dat nog over is leidt af van het verhaal. Het paneel opent met het icoon rechtsboven.
  */
-function EndPlan({ adv, onClose }: { adv: Adventure; onClose: () => void }) {
+function EndPlan({ adv, onClose, onRewrite }: { adv: Adventure; onClose: () => void; onRewrite: () => void }) {
   const { patchAdventure } = useApp();
   const tr = useT();
   const { t } = tr;
@@ -380,6 +390,48 @@ function EndPlan({ adv, onClose }: { adv: Adventure; onClose: () => void }) {
           }}
         />
       ) : null}
+      {canRewrite(adv) ? <Button label={t('rewrite.open')} icon="refresh" variant="outline" onPress={onRewrite} style={{ marginTop: 6 }} /> : null}
+    </View>
+  );
+}
+
+/** Laatste beurt laten herschrijven, met eventueel wat er niet klopte. Staat in de ScrollView, zodat het veld boven het toetsenbord schuift. */
+function RewriteCard({ adv, onClose }: { adv: Adventure; onClose: () => void }) {
+  const { rewrite } = useTurns();
+  const { t } = useT();
+  const { dropPictures } = usePictures();
+  const key = `herschrijven-${adv.id}`;
+  const [note, setNote] = useDraft<string>(key, '');
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const go = async () => {
+    if (busy) return;
+    setBusy(true);
+    setProblem(null);
+    const old = adv.turns.slice(-1);
+    const err = await rewrite(adv.id, note);
+    setBusy(false);
+    if (err) return setProblem(err);
+    dropPictures(old);
+    clearDraft(key);
+    onClose();
+  };
+  return (
+    <View style={{ padding: 18, borderRadius: 16, borderWidth: 1.5, borderColor: C.border, gap: 14 }}>
+      <T size={17} weight="bold">
+        {t('rewrite.title')}
+      </T>
+      <T size={14} color={C.muted} style={{ lineHeight: 20 }}>
+        {t('rewrite.text')}
+      </T>
+      <Field label={t('rewrite.label')} extra={t('endCard.optional')} value={note} onChangeText={setNote} placeholder={t('rewrite.placeholder')} multiline />
+      {problem ? (
+        <T size={14} color={C.hp} style={{ lineHeight: 20 }}>
+          {problem}
+        </T>
+      ) : null}
+      <Button label={busy ? t('rewrite.busy') : t('rewrite.go')} icon="refresh" onPress={go} style={{ alignSelf: 'stretch' }} />
+      <Button label={t('common.cancel')} variant="ghost" onPress={onClose} style={{ alignSelf: 'stretch' }} />
     </View>
   );
 }
