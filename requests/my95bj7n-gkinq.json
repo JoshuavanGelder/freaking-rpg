@@ -1,0 +1,355 @@
+{
+ "id": "my95bj7n-gkinq",
+ "rules": 2,
+ "difficulty": "normaal",
+ "fate": {
+  "rows": [
+   {
+    "attribute": "Invention",
+    "veilig": "gelukt",
+    "riskant": "prijs",
+    "wanhopig": "mislukt",
+    "kansloos": "mislukt"
+   },
+   {
+    "attribute": "Improvisation",
+    "veilig": "gelukt",
+    "riskant": "prijs",
+    "wanhopig": "mislukt",
+    "kansloos": "mislukt"
+   },
+   {
+    "attribute": "Perception",
+    "veilig": "gelukt",
+    "riskant": "prijs",
+    "wanhopig": "mislukt",
+    "kansloos": "mislukt"
+   },
+   {
+    "attribute": "Nerve",
+    "veilig": "gelukt",
+    "riskant": "prijs",
+    "wanhopig": "mislukt",
+    "kansloos": "mislukt"
+   },
+   {
+    "attribute": "Agility",
+    "veilig": "gelukt",
+    "riskant": "mislukt",
+    "wanhopig": "mislukt",
+    "kansloos": "mislukt"
+   },
+   {
+    "attribute": "Strength",
+    "veilig": "prijs",
+    "riskant": "mislukt",
+    "wanhopig": "mislukt",
+    "kansloos": "mislukt"
+   },
+   {
+    "attribute": "",
+    "veilig": "prijs",
+    "riskant": "mislukt",
+    "wanhopig": "mislukt",
+    "kansloos": "mislukt"
+   }
+  ],
+  "lethal": {
+   "veilig": false,
+   "riskant": false,
+   "wanhopig": false,
+   "kansloos": false
+  }
+ },
+ "threads": [
+  {
+   "title": "Break the Spire before midnight",
+   "detail": "Free Dawnguard's team and stop Vale with Tess before tomorrow midnight.",
+   "main": true,
+   "threat": "Vale drains every power in the city for himself, Tess's included, and the captives die.",
+   "phase": "climax",
+   "pressure": "laag",
+   "turnsLeft": 4
+  }
+ ],
+ "slots": {
+  "main": false,
+  "side": 1
+ },
+ "avoidCost": "positie",
+ "createdAt": "2026-12-29T20:15:41.315Z",
+ "kind": "turn",
+ "model": "opus",
+ "lang": "en",
+ "world": {
+  "setting": "Superheroes",
+  "settingText": "",
+  "tones": [
+   "Epic"
+  ],
+  "toneText": "",
+  "wishes": "",
+  "textLength": "normaal",
+  "arc": "middel",
+  "difficulty": "normaal",
+  "lang": "en"
+ },
+ "hero": {
+  "name": "Josggadgetboy",
+  "className": "Gadget genius",
+  "powers": "Is normal human except for gadgets he makes along the way",
+  "looks": "",
+  "heroLook": "Young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots",
+  "heart": {
+   "want": "To prove an ordinary human can stand among heroes",
+   "dear": "His sister Tess, who raised him",
+   "fear": "Arriving too late with a gadget that fails"
+  }
+ },
+ "state": {
+  "hp": 22,
+  "maxHp": 22,
+  "gold": 10,
+  "xp": 198,
+  "level": 2,
+  "location": "Rail bridge",
+  "attributes": [
+   {
+    "name": "Invention",
+    "value": 5
+   },
+   {
+    "name": "Improvisation",
+    "value": 4
+   },
+   {
+    "name": "Perception",
+    "value": 3
+   },
+   {
+    "name": "Nerve",
+    "value": 3
+   },
+   {
+    "name": "Agility",
+    "value": 2
+   },
+   {
+    "name": "Strength",
+    "value": 1
+   }
+  ],
+  "inventory": [
+   "Vale's black van",
+   "Arc caster",
+   "Rescue hoist",
+   "Radio jammer"
+  ],
+  "quests": [
+   {
+    "title": "Free Tess from the Vale Spire",
+    "detail": "Get Tess out before the Spire fires tomorrow at midnight.",
+    "done": true,
+    "threat": "At midnight the Spire fires, killing Tess and every captive wired into it.",
+    "main": true,
+    "born": 0,
+    "deadline": 25,
+    "progress": 5,
+    "size": 5,
+    "danger": 1,
+    "movedAt": 11,
+    "result": "gelukt"
+   },
+   {
+    "title": "Break the Spire before midnight",
+    "detail": "Free Dawnguard's team and stop Vale with Tess before tomorrow midnight.",
+    "done": false,
+    "threat": "Vale drains every power in the city for himself, Tess's included, and the captives die.",
+    "main": true,
+    "born": 15,
+    "deadline": 25,
+    "progress": 3,
+    "size": 3,
+    "danger": 0,
+    "movedAt": 20
+   }
+  ],
+  "traits": [
+   {
+    "name": "Build Gadget",
+    "kind": "kracht",
+    "detail": "Turns scrap and spare parts into a working device."
+   },
+   {
+    "name": "Quick Fix",
+    "kind": "kracht",
+    "detail": "Repairs or rewires broken machines in a hurry."
+   },
+   {
+    "name": "Find the Flaw",
+    "kind": "kracht",
+    "detail": "Studies a machine and spots its weak point."
+   },
+   {
+    "name": "Hack Device",
+    "kind": "kracht",
+    "detail": "Breaks into locks, drones and electronics with the right parts."
+   },
+   {
+    "name": "Overload",
+    "kind": "kracht",
+    "detail": "Pushes a device past its limits for one huge burst, usually wrecking it."
+   },
+   {
+    "name": "Only Human",
+    "kind": "zwakte",
+    "detail": "Has no superpowers: bullets, falls and fists hurt like anyone else."
+   },
+   {
+    "name": "Nothing Without Gear",
+    "kind": "zwakte",
+    "detail": "Without gadgets or parts, there is little to fight with."
+   }
+  ],
+  "peril": "rustig",
+  "powersListed": true
+ },
+ "summary": "The Vale Spire drained Halden Bay's heroes. Josggadgetboy burned down his own workshop escaping, fled the cells with Tess, confessed the fire, then lured the guards away and hoisted Dawnguard's whole team out. Tess healed them and was left pale, which she brushed off. Asked about the crown in front of her team, Dawnguard admitted she paid for half of it; her team walked out on her. She revealed a release lever under the crown that runs it backwards and returns every stolen light, but only a living light can start it, and Tess's is the only one left. Goal and ending: climb the hollow shaft, reach the crown before midnight, confront Vale and pull the release; the finale decides whether Tess, the city and the powers are saved.",
+ "cast": [
+  {
+   "name": "Magnus Vale",
+   "look": "man in his sixties, slim and upright, narrow clean-shaven face, neatly combed white hair, pale blue eyes, charcoal overcoat, black gloves",
+   "home": "top of the Vale Spire",
+   "role": "industrialist who owns the Vale Spire",
+   "wants": "A world where nobody is born above anyone else",
+   "fears": "Being powerless again, as when his family died",
+   "secret": "He means to keep all the stolen power for himself.",
+   "opinion": "Has never heard of you."
+  },
+  {
+   "name": "Tess",
+   "look": "woman in her early thirties, athletic build, freckled face, dark brown hair in a loose braid, tired hazel eyes, navy paramedic jacket, dark work trousers, sturdy boots",
+   "home": "none any more; staying under the rail bridge",
+   "role": "your older sister, a paramedic",
+   "note": "Healed Dawnguard's whole team; left pale and leaning on the van, claimed she skipped breakfast.",
+   "wants": "To finish Vale beside her brother, not behind him",
+   "fears": "That her brother dies trying to save her",
+   "secret": "Healing serious wounds drains her dangerously; she hasn't told her brother.",
+   "opinion": "Proud you brought everyone back; still sore about being left behind.",
+   "memories": [
+    "He confessed to the fire in the van, and she showed him her light.",
+    "He told her to stay behind, and she slammed the van door.",
+    "He brought back every captive, and she squeezed his neck like on school mornings."
+   ],
+   "bond": -1
+  },
+  {
+   "name": "Dawnguard",
+   "look": "woman in her fifties, tall and broad-shouldered, strong weathered face, short silver hair, grey eyes, long white coat torn at the sleeve, dark trousers, heavy boots",
+   "role": "the city's greatest hero, now powerless",
+   "note": "Still powerless. Confessed she paid for half the crown; her team walked out on her.",
+   "wants": "To undo the crown she paid for before midnight",
+   "fears": "Being useless while others die for her",
+   "secret": "Vale warned her the release could burn out whoever starts it.",
+   "opinion": "You saved her people, then made her lose them by asking in front of them.",
+   "memories": [
+    "You climbed away while she held up a trembling teammate.",
+    "You hauled her out of the cells with a hoist made of windscreen wipers.",
+    "You asked about the crown aloud, and her whole team heard the answer."
+   ],
+   "bond": 1,
+   "companion": true
+  }
+ ],
+ "canon": {
+  "places": [
+   {
+    "name": "Halden Bay",
+    "detail": "Large harbour city, long protected by its superheroes."
+   },
+   {
+    "name": "Josggadgetboy's workshop",
+    "detail": "Brick repair shop in a harbour alley, now a burning ruin; Tess's flat has collapsed into it, blocking the front."
+   },
+   {
+    "name": "Hollow shaft",
+    "detail": "Ribbed metal shaft full of dead cables, climbing from the cells past a grille at the north dock into the Spire."
+   },
+   {
+    "name": "North dock",
+    "detail": "Floodlit loading entrance of the Vale Spire; gate smashed off its hinges, broken evidence cage, wrecked lift shaft with six ropes."
+   },
+   {
+    "name": "Pier nine",
+    "detail": "Remote pier about ten minutes from the north dock, where Vale's guards are chasing a false alarm."
+   },
+   {
+    "name": "Vale Spire",
+    "detail": "Ring of opened glass cells under the north dock, now empty; the split central column reveals a hollow shaft climbing into the Spire; the lift is wrecked."
+   },
+   {
+    "name": "Rail bridge",
+    "detail": "Dark iron bridge ten streets from the Spire; Tess, Dawnguard and Vale's black van shelter under it, her team has left."
+   }
+  ],
+  "facts": [
+   "The Vale Spire drains the power of anyone who has it.",
+   "Tess's name is on a list held by the men who seized her.",
+   "Josggadgetboy's own arc caster shot set fire to the workshop and Tess's flat.",
+   "Josggadgetboy tricked Vale's men into handing Dawnguard over to him.",
+   "Josggadgetboy wrecked the only lift to the cells; it will never run again.",
+   "Vale's guards have orders to shoot Josggadgetboy and keep the captives alive.",
+   "Josggadgetboy overloaded the cells' central column; every cell is open and the four guards there are knocked out.",
+   "Josggadgetboy took the arc caster back from the cage while the six men roped down.",
+   "Josggadgetboy and Tess escaped the Spire in Vale's black van; the dock guard saw them.",
+   "Tess knows her brother's own shot started the fire that destroyed her flat.",
+   "Tess can heal by touch; she told her brother, and it is why Vale listed her.",
+   "Josggadgetboy built a hoist for the weakened captives and a jammer for the guards' radios.",
+   "Josggadgetboy lured the guards, including the six from the cells, to pier nine with a fake radio call.",
+   "The heroes' stolen powers are still held in the Spire.",
+   "Vale once swore to Dawnguard that the crown would protect the city.",
+   "Dawnguard paid for half the Spire's crown, believing it was a shield; her team, Tess and Josggadgetboy now know.",
+   "A release lever under the crown runs it backwards and returns every stolen power.",
+   "Only a living light can start the crown's release; Tess has the only one known to be left.",
+   "Dawnguard's freed team, healed but powerless, walked out on her and will not help."
+  ],
+  "time": "noon, second day; crown fires at midnight"
+ },
+ "recent": [
+  {
+   "action": "Admit your own shot started the fire",
+   "narration": "\"Me,\" you say. \"I fired that thing indoors. The wall caught, then your floor. I ran.\"\n\nTess picks up the arc caster and rubs the soot from its muzzle. A train thunders overhead. She waits until it has passed.\n\n\"I raised you in that flat,\" she says. Her voice cracks. \"I'm going to be angry for a long time. But you said it to my face.\"\n\nThen she takes your scorched hand and doesn't let go. Warm gold light wells between her fingers. The last burns close.\n\n\"My turn. I've hidden this since you were six. That's why I was on Vale's list.\" She drops the arc caster in your lap. \"Those people are in the cells and I'm not. Tomorrow at midnight he takes everything. So, genius. How do we get back in?\""
+  },
+  {
+   "action": "You stay behind. I'll have to make gadgets to get the rest out.",
+   "narration": "\"You stay behind,\" you say. \"He wants you in that crown. I won't deliver you.\"\n\nTess lets go of your hand. \"I kept you alive for fifteen years, and now I'm luggage?\" She gets out and slams the door.\n\nSo you work. The wiper motors, the seat belts and a tow cable become a hoist that can lift people too weak to climb. The van's radio becomes a jammer that will deafen Vale's guards.\n\nWhen you look up, the rain has stopped and the sky is turning grey. Tess stands by a pillar, arms folded.\n\n\"I'll stay,\" she says. \"Until dusk. If you're not back with them by then, I'm walking in through the front door.\" She doesn't wish you luck."
+  },
+  {
+   "action": "Lure the guards out with the jammer",
+   "narration": "You hide the van behind a stack of containers and jam every channel but one. On that one, you growl like a man out of breath.\n\n\"Black van at pier nine! The sister's with him! Everyone, now!\"\n\nThen you kill that channel too. Nobody can ask questions.\n\nFor a moment, only gulls. Then boots. Guards pour through the broken gate, shaking their dead radios. Six men haul themselves up the ropes and sprint after them. The dock guard runs hardest of all. He has a van to answer for.\n\nThe north dock lies empty in the morning light. Six ropes sway over the edge.\n\nYou drag the hoist to the shaft. Far below, a hoarse voice rises from the dark.\n\n\"Whoever that is,\" Dawnguard calls, \"we have wounded.\"\n\nPier nine is ten minutes away."
+  },
+  {
+   "action": "Lower the hoist and lift the wounded",
+   "narration": "The wiper motors whine, the tow cable snaps tight, and the first of them rises out of the dark: a grey-faced man strapped into Tess's seat belt, clutching his ribs.\n\nYou swing him in, unbuckle him and send the belts back down. Again. Again. The motors smoke. They hold. Those who can stand carry the others to the van.\n\nDawnguard comes last, because of course she does. She steps onto the concrete, counts her people through the van's open doors, and counts again. Nobody is missing.\n\n\"You left,\" she says. Then she grips your shoulder, hard. \"And you came back with a machine made of windscreen wipers.\"\n\nShe looks up at the Spire, and her hand drops.\n\n\"He still has our light. At midnight, that crown takes everyone else's.\""
+  },
+  {
+   "action": "Drive the wounded to Tess",
+   "narration": "You take the fish-market alleys, engine low. One street over, boots pound back towards the dock. They pass.\n\nTess is still at her pillar. She watches the van doors open and the people climb out, one after another, and her arms slowly unfold.\n\n\"All of them?\"\n\n\"All of them.\"\n\nShe squeezes your neck as she passes, the way she did on school mornings. Then she rolls up her sleeves. Gold light fills the arch. Ribs knit. The grey-faced man takes one deep breath and weeps.\n\nWhen the last wound closes, Tess is leaning on the van, white to the lips. \"Skipped breakfast,\" she says, too quickly.\n\nDawnguard has watched every second. \"Vale swore to me that crown would protect this city,\" she says. Then she looks away."
+  },
+  {
+   "action": "Ask what Dawnguard knows about the crown",
+   "narration": "\"What is that crown?\" you ask. \"All of it.\"\n\nDawnguard glances at her team. They have gone quiet.\n\n\"A shield, he told me,\" she says. \"I paid for half of it.\"\n\nThe grey-faced man gets to his feet. \"We were in those cells because of you.\" He walks out into the daylight. One by one, the others follow. She doesn't call them back.\n\n\"You could have asked me alone,\" she tells you.\n\nThen, flatly: \"I made him build in a release. A lever, under the crown. It runs the whole thing backwards, and every light goes home. But only a living light can start it. Ours are gone.\"\n\nShe is careful not to look at Tess.\n\nBehind you, Tess pushes herself off the van."
+  }
+ ],
+ "action": "Ask Tess why she's so pale",
+ "roll": 6,
+ "pacing": {
+  "turn": 21,
+  "total": 25,
+  "from": 0
+ },
+ "sound": {
+  "ambience": "city_day",
+  "mood": "tense"
+ }
+}
