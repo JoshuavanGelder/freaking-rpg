@@ -1,0 +1,118 @@
+{
+ "id": "my94u8fv-33su4",
+ "finishedAt": "2026-12-29T20:02:36.596Z",
+ "durationMs": 19314,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "slim",
+   "risk": "veilig",
+   "attribute": "Invention",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "The wiper motors whine, the tow cable snaps tight, and the first of them rises out of the dark: a grey-faced man strapped into Tess's seat belt, clutching his ribs.\n\nYou swing him in, unbuckle him and send the belts back down. Again. Again. The motors smoke. They hold. Those who can stand carry the others to the van.\n\nDawnguard comes last, because of course she does. She steps onto the concrete, counts her people through the van's open doors, and counts again. Nobody is missing.\n\n\"You left,\" she says. Then she grips your shoulder, hard. \"And you came back with a machine made of windscreen wipers.\"\n\nShe looks up at the Spire, and her hand drops.\n\n\"He still has our light. At midnight, that crown takes everyone else's.\"",
+  "choices": [
+   "Demand the truth about the crown",
+   "Drive the wounded to Tess",
+   "Climb the hollow shaft to Vale now"
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 18,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Break the Spire before midnight",
+     "step": "vooruit"
+    }
+   ],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Find the Flaw",
+   "Build Gadget",
+   "Hack Device"
+  ],
+  "summary": "The Vale Spire drained Halden Bay's heroes. Josggadgetboy burned down his own workshop escaping, opened the cells, then fled with Tess, leaving Dawnguard's team behind. He confessed the fire; Tess revealed her healing power, but was hurt when he ordered her to stay. He lured the guards to pier nine and hoisted Dawnguard and her whole team out of the cells into the van. The guards will be back within minutes. Goal and ending: get the wounded to safety (Tess can heal), learn the crown's secret from Dawnguard, then confront Vale at the top before midnight tonight; the finale decides whether Tess, the city and the heroes' stolen powers can be saved.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "action",
+   "prompt": "Young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots, working a smoking improvised cable hoist at the edge of a deep shaft, helping up a woman in her fifties, tall and broad-shouldered, strong weathered face, short silver hair, grey eyes, long white coat torn at the sleeve, dark trousers, heavy boots. Industrial harbour dock, pale morning light, low angle.",
+   "fallback": "An empty industrial loading dock in pale morning light, an improvised cable hoist standing beside a wide lift shaft, ropes hanging over the edge, stacked shipping containers and a tall dark tower behind."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Dawnguard",
+    "look": "",
+    "status": "levend",
+    "home": "",
+    "role": "",
+    "note": "Freed from the cells with her whole team; still powerless, now at the north dock.",
+    "companion": "ja",
+    "wants": "To regain her people's light and stop Vale before midnight",
+    "fears": "",
+    "secret": "",
+    "opinion": "You left her team, then came back for every one of them. That counts.",
+    "bond": "beter",
+    "remember": "You hauled her out of the cells with a hoist made of windscreen wipers."
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "Vale Spire",
+     "detail": "Ring of opened glass cells under the north dock, now empty; the split central column reveals a hollow shaft climbing into the Spire; the lift is wrecked."
+    }
+   ],
+   "facts": [
+    "Josggadgetboy hoisted Dawnguard and her entire team out of the cells; the wounded are in Vale's black van.",
+    "The heroes' stolen powers are still held in the Spire."
+   ],
+   "forgetFacts": [
+    "Dawnguard and her team are unguarded in the cells, with wounded among them.",
+    "Josggadgetboy left Dawnguard and her weakened team behind in the cells."
+   ],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": [
+    "climb"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "medium",
+ "usage": {
+  "input": 2,
+  "output": 2306,
+  "cacheRead": 19019,
+  "cacheWrite": 6118,
+  "costUsd": 0.0989,
+  "apiMs": 18848,
+  "numTurns": 2
+ }
+}
