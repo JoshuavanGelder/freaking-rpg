@@ -1,0 +1,121 @@
+{
+ "id": "my950k81-xm4oh",
+ "finishedAt": "2026-12-29T20:07:40.225Z",
+ "durationMs": 27456,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "veilig",
+   "attribute": "Nerve",
+   "outcome": "prijs",
+   "cost": "vertrouwen"
+  },
+  "narration": "\"What is that crown?\" you ask. \"All of it.\"\n\nDawnguard glances at her team. They have gone quiet.\n\n\"A shield, he told me,\" she says. \"I paid for half of it.\"\n\nThe grey-faced man gets to his feet. \"We were in those cells because of you.\" He walks out into the daylight. One by one, the others follow. She doesn't call them back.\n\n\"You could have asked me alone,\" she tells you.\n\nThen, flatly: \"I made him build in a release. A lever, under the crown. It runs the whole thing backwards, and every light goes home. But only a living light can start it. Ours are gone.\"\n\nShe is careful not to look at Tess.\n\nBehind you, Tess pushes herself off the van.",
+  "choices": [
+   "Let Tess start the release",
+   "Ask Tess why she's so pale",
+   "Build a false light from the arc caster"
+  ],
+  "peril": "rustig",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 6,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Break the Spire before midnight",
+     "step": "vooruit"
+    }
+   ],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Build Gadget",
+   "Find the Flaw",
+   "Overload"
+  ],
+  "summary": "The Vale Spire drained Halden Bay's heroes. Josggadgetboy burned down his own workshop escaping, fled the cells with Tess, confessed the fire, then lured the guards away and hoisted Dawnguard's whole team out. Tess healed them and was left pale, which she brushed off. Asked about the crown in front of her team, Dawnguard admitted she paid for half of it; her team walked out on her. She revealed a release lever under the crown that runs it backwards and returns every stolen light, but only a living light can start it, and Tess's is the only one left. Goal and ending: climb the hollow shaft, reach the crown before midnight, confront Vale and pull the release; the finale decides whether Tess, the city and the powers are saved.",
+  "gameOver": false,
+  "image": {
+   "show": false,
+   "kind": "scene",
+   "prompt": "Under a dark iron rail bridge in late morning light, a woman in her fifties, tall and broad-shouldered, strong weathered face, short silver hair, grey eyes, long white coat torn at the sleeve, dark trousers, heavy boots, stands with lowered head. Facing her, a young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots. Distant figures walk away into the daylight. Low angle, wide shot.",
+   "fallback": "Empty space beneath a dark iron rail bridge in late morning, a black van parked with open doors, puddles on the cobbles, pale daylight at the end of the arch, a tall glass tower far in the distance."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Dawnguard",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Still powerless. Confessed she paid for half the crown; her team walked out on her.",
+    "companion": "",
+    "wants": "To undo the crown she paid for before midnight",
+    "fears": "",
+    "secret": "Vale warned her the release could burn out whoever starts it.",
+    "opinion": "You saved her people, then made her lose them by asking in front of them.",
+    "bond": "slechter",
+    "remember": "You asked about the crown aloud, and her whole team heard the answer."
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "Rail bridge",
+     "detail": "Dark iron bridge ten streets from the Spire; Tess, Dawnguard and Vale's black van shelter under it, her team has left."
+    }
+   ],
+   "facts": [
+    "Dawnguard paid for half the Spire's crown, believing it was a shield; her team, Tess and Josggadgetboy now know.",
+    "A release lever under the crown runs it backwards and returns every stolen power.",
+    "Only a living light can start the crown's release; Tess has the only one known to be left.",
+    "Dawnguard's freed team, healed but powerless, walked out on her and will not help."
+   ],
+   "forgetFacts": [
+    "Dawnguard knew exactly where the Spire's cells are, and avoided saying how.",
+    "Dawnguard knows something about the Spire's crown and refused to tell Josggadgetboy.",
+    "Dawnguard's team is free and healed under the rail bridge, but still powerless."
+   ],
+   "time": "noon, second day; crown fires at midnight"
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "tense",
+   "sfx": [
+    "discovery_sting"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 3306,
+  "cacheRead": 19019,
+  "cacheWrite": 6085,
+  "costUsd": 0.1186,
+  "apiMs": 26938,
+  "numTurns": 2
+ }
+}
