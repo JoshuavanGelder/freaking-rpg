@@ -1,0 +1,109 @@
+{
+ "id": "my95e0wk-drg0a",
+ "finishedAt": "2026-12-29T20:18:03.201Z",
+ "durationMs": 23834,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "slecht",
+   "risk": "riskant",
+   "attribute": "Nerve",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "\"No,\" you say. \"You don't touch that lever. Not today, not ever.\"\n\nTess's chin comes up. You know that chin. It has won every argument since you were six.\n\n\"You don't get to forbid me things.\"\n\n\"I'm doing it anyway. I can build another workshop. I can't build another you.\"\n\nA train thunders overhead. She waits until it has passed, and then her chin comes down.\n\n\"All right,\" she says. \"My word on it. I won't touch it.\"\n\nTess has never broken her word to you.\n\nShe turns her palm up. A thin thread of gold flickers there. \"But when I heal, this leaves me. It goes into someone else.\"\n\nDawnguard's head lifts. \"The lever needs a living light,\" she says slowly. \"Vale never said it needed her hand.\"",
+  "choices": [
+   "Build a lantern to carry Tess's light",
+   "Ask Dawnguard to carry the light",
+   "Storm the crown now, without any light"
+  ],
+  "peril": "rustig",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 8,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Break the Spire before midnight",
+     "step": "vooruit"
+    }
+   ],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Build Gadget",
+   "Quick Fix",
+   "Find the Flaw",
+   "Overload"
+  ],
+  "summary": "The Vale Spire drained Halden Bay's heroes. Josggadgetboy burned down his own workshop escaping, then freed Dawnguard's team, who walked out when she admitted paying for half the crown. A release lever under the crown returns every stolen light, but needs a living light and could burn out whoever starts it. He forbade Tess to touch it and she gave her word; her light, however, can pass into someone or perhaps something else, so another hand could pull the lever. Goal and ending: carry that light up the hollow shaft, confront Vale at the crown before midnight and pull the release; the finale decides who pays the price, and whether the city and the powers are saved.",
+  "gameOver": false,
+  "image": {
+   "show": false,
+   "kind": "scene",
+   "prompt": "Under a dark iron rail bridge at noon, a woman in her early thirties, athletic build, freckled face, dark brown hair in a loose braid, tired hazel eyes, navy paramedic jacket, dark work trousers, sturdy boots, holds out her palm with a thin thread of golden light. Facing her, a young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, grease smudge on his cheek, worn olive work jacket, grey hoodie, dark jeans. Close, warm glow, medium shot.",
+   "fallback": "The space beneath a dark iron rail bridge at noon, a black van parked beside a stone pillar, puddles on the cobbles, a soft golden glow reflected in the water, pale daylight beyond the arch."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Tess",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Weak from healing; light left for one lever. Gave her word not to touch it.",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Hates being forbidden things, but heard how frightened you are of losing her.",
+    "bond": "",
+    "remember": "He said he could build another workshop, but not another her."
+   }
+  ],
+  "canon": {
+   "places": [],
+   "facts": [
+    "Tess gave her brother her word that she will not touch the release lever.",
+    "Tess's light leaves her when she heals and passes into someone else; another hand might pull the lever."
+   ],
+   "forgetFacts": [],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": []
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 2745,
+  "cacheRead": 19019,
+  "cacheWrite": 6293,
+  "costUsd": 0.1091,
+  "apiMs": 23381,
+  "numTurns": 2
+ }
+}
