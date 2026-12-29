@@ -1,0 +1,134 @@
+{
+ "id": "my94wzal-vnnf5",
+ "finishedAt": "2026-12-29T20:04:52.305Z",
+ "durationMs": 26968,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "slim",
+   "risk": "veilig",
+   "attribute": "Nerve",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "You take the fish-market alleys, engine low. One street over, boots pound back towards the dock. They pass.\n\nTess is still at her pillar. She watches the van doors open and the people climb out, one after another, and her arms slowly unfold.\n\n\"All of them?\"\n\n\"All of them.\"\n\nShe squeezes your neck as she passes, the way she did on school mornings. Then she rolls up her sleeves. Gold light fills the arch. Ribs knit. The grey-faced man takes one deep breath and weeps.\n\nWhen the last wound closes, Tess is leaning on the van, white to the lips. \"Skipped breakfast,\" she says, too quickly.\n\nDawnguard has watched every second. \"Vale swore to me that crown would protect this city,\" she says. Then she looks away.",
+  "choices": [
+   "Demand the truth about the crown from Dawnguard",
+   "Ask Tess what healing really costs her",
+   "Build a crown-breaker from the van's parts"
+  ],
+  "peril": "rustig",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 12,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Break the Spire before midnight",
+     "step": "vooruit"
+    }
+   ],
+   "endQuests": [],
+   "location": "Rail bridge",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Build Gadget",
+   "Find the Flaw",
+   "Overload"
+  ],
+  "summary": "The Vale Spire drained Halden Bay's heroes. Josggadgetboy burned down his own workshop escaping, fled the cells with Tess, confessed the fire, and hurt her by ordering her to stay. He then lured the guards away, hoisted Dawnguard's whole team out and drove them to the rail bridge, where Tess healed them all. It left her pale, and she brushed it off. Dawnguard let slip that Vale once promised her the crown would protect the city. Goal and ending: learn the crown's secret from Dawnguard, find a way to break it, then confront Vale at the top before midnight tonight; the finale decides whether Tess, the city and the heroes' stolen powers can be saved.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "scene",
+   "prompt": "Under a dark iron rail bridge in grey morning light, a woman in her early thirties, athletic build, freckled face, dark brown hair in a loose braid, tired hazel eyes, navy paramedic jacket, dark work trousers, sturdy boots, kneels beside a weary man, warm gold light glowing from her hands. Behind her a young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots, stands by a black van, watching. Wide low angle.",
+   "fallback": "A parked black van with open rear doors beneath a dark iron rail bridge in a harbour city, wet cobblestones, puddles reflecting soft golden light, grey morning sky, calm and hopeful mood."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Tess",
+    "look": "",
+    "status": "",
+    "home": "none any more; staying under the rail bridge",
+    "role": "",
+    "note": "Healed Dawnguard's whole team; left pale and leaning on the van, claimed she skipped breakfast.",
+    "companion": "",
+    "wants": "To finish Vale beside her brother, not behind him",
+    "fears": "",
+    "secret": "",
+    "opinion": "Proud you brought everyone back; still sore about being left behind.",
+    "bond": "beter",
+    "remember": "He brought back every captive, and she squeezed his neck like on school mornings."
+   },
+   {
+    "name": "Dawnguard",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Still powerless; under the rail bridge with her healed team. Let slip Vale made her a promise.",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "",
+    "bond": "",
+    "remember": ""
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "Rail bridge",
+     "detail": "Dark iron bridge ten streets from the Spire; Tess, Dawnguard's healed team and Vale's black van shelter under it."
+    }
+   ],
+   "facts": [
+    "Dawnguard's team is free and healed under the rail bridge, but still powerless.",
+    "Vale once swore to Dawnguard that the crown would protect the city."
+   ],
+   "forgetFacts": [
+    "Tess stays under the rail bridge until dusk; then she walks into the Spire herself.",
+    "Vale's black van is hidden behind containers near the north dock.",
+    "Josggadgetboy hoisted Dawnguard and her entire team out of the cells; the wounded are in Vale's black van."
+   ],
+   "time": "late morning, second day; the Spire takes everything at midnight"
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "calm",
+   "sfx": [
+    "magic_ping"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 3202,
+  "cacheRead": 19019,
+  "cacheWrite": 6117,
+  "costUsd": 0.1168,
+  "apiMs": 26518,
+  "numTurns": 2
+ }
+}
