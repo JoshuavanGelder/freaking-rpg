@@ -1,0 +1,103 @@
+{
+ "id": "my94qkuo-kd0ne",
+ "finishedAt": "2026-12-29T19:59:48.517Z",
+ "durationMs": 23198,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "slim",
+   "risk": "riskant",
+   "attribute": "Invention",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "You hide the van behind a stack of containers and jam every channel but one. On that one, you growl like a man out of breath.\n\n\"Black van at pier nine! The sister's with him! Everyone, now!\"\n\nThen you kill that channel too. Nobody can ask questions.\n\nFor a moment, only gulls. Then boots. Guards pour through the broken gate, shaking their dead radios. Six men haul themselves up the ropes and sprint after them. The dock guard runs hardest of all. He has a van to answer for.\n\nThe north dock lies empty in the morning light. Six ropes sway over the edge.\n\nYou drag the hoist to the shaft. Far below, a hoarse voice rises from the dark.\n\n\"Whoever that is,\" Dawnguard calls, \"we have wounded.\"\n\nPier nine is ten minutes away.",
+  "choices": [
+   "Lower the hoist and lift the wounded",
+   "Demand the crown's secret from Dawnguard first",
+   "Climb straight up to Vale while it's empty"
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 15,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Break the Spire before midnight",
+     "step": "vooruit"
+    }
+   ],
+   "endQuests": [],
+   "location": "North dock",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Quick Fix",
+   "Build Gadget",
+   "Hack Device",
+   "Overload"
+  ],
+  "summary": "The Vale Spire drained Halden Bay's heroes. Josggadgetboy burned down his own workshop escaping, opened the cells, then fled with Tess, leaving Dawnguard's team to be recaptured. He confessed the fire; Tess revealed her healing power, but was hurt when he ordered her to stay behind. With his jammer he faked a sighting at pier nine and emptied the north dock and the cells of guards. He now stands at the shaft with the hoist, with about ten minutes before they return. Dawnguard reports wounded below. Goal and ending: lift the captives out, learn the crown's secret from Dawnguard, and confront Vale at the top before midnight tonight; the finale decides whether the captives, Tess and the heroes' powers can be saved.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "scene",
+   "prompt": "Young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots, dragging a homemade winch hoist of straps and cable toward a dark open lift shaft with six hanging ropes, deserted harbour loading dock, smashed gate, pale morning light, wet concrete, low wide angle",
+   "fallback": "Deserted harbour loading dock in pale morning light, a broken gate, wet concrete, stacked shipping containers, an open lift shaft with six ropes hanging over the edge, gulls absent, quiet tense mood."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [],
+  "canon": {
+   "places": [
+    {
+     "name": "Pier nine",
+     "detail": "Remote pier about ten minutes from the north dock, where Vale's guards are chasing a false alarm."
+    }
+   ],
+   "facts": [
+    "Josggadgetboy lured the guards, including the six from the cells, to pier nine with a fake radio call.",
+    "Dawnguard and her team are unguarded in the cells, with wounded among them.",
+    "Vale's black van is hidden behind containers near the north dock."
+   ],
+   "forgetFacts": [
+    "Six of Vale's men are down in the cells and have recaptured Dawnguard and her team."
+   ],
+   "time": "morning, second day; the Spire takes everything at midnight tonight"
+  },
+  "sound": {
+   "ambience": "city_day",
+   "mood": "",
+   "sfx": [
+    "footsteps"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "medium",
+ "usage": {
+  "input": 2,
+  "output": 2615,
+  "cacheRead": 0,
+  "cacheWrite": 25009,
+  "costUsd": 0.2524,
+  "apiMs": 22641,
+  "numTurns": 2
+ }
+}
