@@ -152,13 +152,15 @@
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "Things the hero now carries on the body, short names in the story language. Never a vehicle, mount, building or person: those go in canon. Usually empty."
         },
         "removeItems": {
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "description": "Items from the inventory that are used up, broken, given away, taken or left behind, or that cannot be carried at all. Copied exactly. Usually empty."
         },
         "addQuests": {
           "type": "array",

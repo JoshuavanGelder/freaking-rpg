@@ -79,6 +79,8 @@ de techniek (GitHub-branch + workflow + warme runner + APK via Releases) komt da
 - `applyAnswer`: de app past toe; spullen kwijtraken gaat via `matchName` ("zwaard" haalt "Roestig zwaard" weg); eigenschappen bij de start, later alleen nieuwe erbij (max. 8, bestaande nooit anders);
   level = 1 + xp/100 (+2 max leven per level);
   0 leven of `gameOver` = einde. Zichtbare notities: spullen, quests, locatie, level, krachten (geen cijfers van worpen).
+- **Tas** = alleen wat de held bij zich kan dragen. Voertuigen, dieren, gebouwen en personen horen in `canon`; staat er zoiets in de tas, dan haalt de verteller het weg
+  (prompt: Items en Bag check). Aanleiding: "Vale's black van" zat twintig beurten lang in de tas.
 - **Heling** (`changes.heal`, `healAmount` in game.ts): de verteller kiest een maat, de app rekent het leven uit
   (klein 25%, groot 60%, volledig 100% van max-leven). `changes.hp` is alleen nog schade. Veilig rusten of een echte
   genezer = volledig. Aanleiding: de verteller koos zelf kleine getallen, waardoor je zelden volledig herstelde.
