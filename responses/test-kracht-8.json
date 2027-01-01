@@ -1,0 +1,161 @@
+{
+ "id": "test-kracht-8",
+ "finishedAt": "2027-01-01T20:09:47.780Z",
+ "durationMs": 33744,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "riskant",
+   "attribute": "Nerve",
+   "outcome": "prijs",
+   "cost": "gescheiden"
+  },
+  "narration": "You march Dawnguard into the lift. As the doors close, you hear the guard say, \"What do you mean, no replacement?\"\n\nDown. A long corridor of glass cells, a slumped figure in each, violet cables clamped to their wrists. Dawnguard stops at the first three. Her team. She touches the glass and says their names.\n\nLast cell on the left. A loose braid, a navy jacket. Tess lifts her head. She looks at your face, then at your empty hands.\n\n\"You came without a plan,\" she says, and her voice cracks. \"You idiot.\"\n\nBehind you, the lift goes dark and rises without you. The only way out. A speaker crackles overhead.\n\n\"Cells are sealed. Harker's coming down with six men. He wants the paramedic himself.\"",
+  "choices": [
+   "Hack the lock on Tess's cell",
+   "Overload the violet cables feeding the cells",
+   "Ask Dawnguard how she knows this place"
+  ],
+  "choicePowers": [
+   [
+    "Hack Device"
+   ],
+   [
+    "Overload"
+   ],
+   []
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 6,
+   "addItems": [],
+   "removeItems": [
+    "Vale's black van"
+   ],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Free Tess from the Vale Spire",
+     "step": "vooruit"
+    }
+   ],
+   "endQuests": [],
+   "location": "Cells beneath the Vale Spire",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Hack Device",
+   "Find the Flaw",
+   "Overload",
+   "Build Gadget"
+  ],
+  "summary": "The Vale Spire began draining powers across Halden Bay and the heroes fell. Tess was seized for it. Josggadgetboy burned down his own workshop escaping, stole Vale's van and tricked the captors into handing him Dawnguard. At the north dock he lost the arc caster, then took the lift down and found Tess and Dawnguard's team wired into the Spire. His cover is blown, the lift has gone up without him, and Harker is coming down with six men. How Dawnguard knows the cells is still unanswered. Plan: free Tess, survive Harker, learn how the Spire works, then face Vale at the top before tomorrow midnight; the finale decides whether the captives and the heroes' powers can both be saved.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "scene",
+   "prompt": "A long underground corridor of glass cells lit by pulsing violet cables. In the foreground a young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots, stands empty-handed at a glass wall. Behind the glass sits a woman in her early thirties, athletic build, freckled face, dark brown hair in a loose braid, tired hazel eyes, navy paramedic jacket, dark work trousers, sturdy boots, looking up at him. Cold violet light, side view.",
+   "fallback": "A long empty underground corridor lined with glass rooms, thick glowing violet cables running along the ceiling, polished concrete floor, a dark closed lift door at the far end, cold moody light."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Tess",
+    "look": "",
+    "status": "levend",
+    "home": "last glass cell on the left, beneath the Vale Spire",
+    "role": "",
+    "note": "Held in a cell, a violet cable clamped to her wrist; bit Harker.",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Moved that you came, furious that you came with empty hands.",
+    "bond": "",
+    "remember": "You stood at her cell with empty hands and she called you an idiot."
+   },
+   {
+    "name": "Dawnguard",
+    "look": "",
+    "status": "levend",
+    "home": "",
+    "role": "",
+    "note": "Powerless, ropes loosened; her prisoner act is over. Found her team in the cells.",
+    "companion": "ja",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "",
+    "bond": "",
+    "remember": ""
+   },
+   {
+    "name": "Harker",
+    "look": "man in his forties, heavyset and thick-necked, broad face with a broken nose, shaved head, black rain jacket, dark work trousers, black boots, right hand wrapped in a bandage",
+    "status": "levend",
+    "home": "",
+    "role": "leader of Vale's snatch crew",
+    "note": "Tess bit his hand to the bone; coming down to the cells with six men.",
+    "companion": "nee",
+    "wants": "To make Tess pay for his hand",
+    "fears": "Looking weak in front of his own men",
+    "secret": "",
+    "opinion": "Furious that someone used his name to get in.",
+    "bond": "",
+    "remember": ""
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "Cells beneath the Vale Spire",
+     "detail": "Long corridor of glass cells under the north dock; captives wired by violet cables; one lift is the only way out."
+    }
+   ],
+   "facts": [
+    "Vale's black van stands at the north dock, behind the closed gate.",
+    "Vale's men know the replacement driver is an impostor.",
+    "Dawnguard's team is held in the first three cells beneath the Vale Spire."
+   ],
+   "forgetFacts": [
+    "The dock guard believes Josggadgetboy is a replacement driver for Harker's crew.",
+    "Vale's men behind the workshop believe Van Four is still driven by their own crew."
+   ],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "dungeon",
+   "mood": "",
+   "sfx": [
+    "danger_sting"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 3518,
+  "cacheRead": 0,
+  "cacheWrite": 25859,
+  "costUsd": 0.2772,
+  "apiMs": 33251,
+  "numTurns": 2
+ }
+}
