@@ -110,6 +110,9 @@ de techniek (GitHub-branch + workflow + warme runner + APK via Releases) komt da
   `total + END_GRACE`: dan "NO EXTRA TURNS LEFT"); afsluiten blijft de standaard. Kiest Joshua tijdens het spelen een nieuw einde
   (`pacing.from`), dan stemt de verteller het hele restant daarop af. In `summary` houdt hij één zin over hoofddoel, afloop en wat er nog
   voor nodig is. Aanleiding: nog midden in een missie met 1 beurt over; Joshua voegde zelf 3 beurten toe.
+  **Slot in twee stappen** (`endingPart` in `rpg/lib.mjs`, regels 2): is het einde er en loopt de hoofdquest nog, dan is de beurt eerst alleen het beslissende moment
+  (`gameOver` false, keuzes over hoe je afsluit); de beurt erna is de slotscène, met een ruimer plafond (120/220/320 woorden). Kan dus 1 of 2 beurten langer duren, nooit
+  voorbij `total + END_GRACE`. Aanleiding: in het verhaal van Josggadgetboy zaten climax én epiloog samen in 119 woorden; dat voelde abrupt.
   **Toch doorgaan** (`resumeStory(adv, {note, turns})`, `resume(id, opts)` in turns.tsx): op de eindkaart; zet `ended` terug, een
   gevallen held (0 leven) komt terug met half leven, en de app start meteen een beurt. Optioneel (alles mag leeg): een tekst
   "Hoe wil je verder?" (`note`, ≤ 400 tekens, wordt de actie in het verhaal én `resumed.note` in het verzoek: de verteller ziet het

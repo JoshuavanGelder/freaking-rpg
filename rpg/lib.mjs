@@ -49,6 +49,24 @@ const NARRATION = {
   uitgebreid: 'at most 200 words (the ceiling for big moments), room for atmosphere and detail when the moment deserves it',
 };
 
+/** De slotscène mag langer zijn dan een gewone beurt: daar moet alles landen. */
+const CLOSING = { kort: 120, normaal: 220, uitgebreid: 320 };
+
+/**
+ * Welk deel van het slot is deze beurt (alleen nieuwe regels, met een vast einde)?
+ * - 'beslissing': het einde is er, maar de hoofdquest loopt nog. Eerst het beslissende moment, het slot komt de beurt erna.
+ * - 'slot': de hoofdquest is beslist (of er is geen tijd meer): de slotscène.
+ */
+export function endingPart(r) {
+  const total = Number(r.pacing?.total);
+  if (r.rules !== 2 || r.kind === 'start' || !(total > 0)) return null;
+  const left = total - r.pacing.turn;
+  const open = (r.threads ?? []).some((q) => q.main);
+  if (left <= -END_GRACE) return 'slot';
+  if (left <= 0) return open ? 'beslissing' : 'slot';
+  return left <= 2 && !open && r.aftermath ? 'slot' : null;
+}
+
 /** Hoeveel beurten het einde mag schuiven als het beslissende moment er echt nog middenin zit (nooit verder). */
 export const END_GRACE = 2;
 
@@ -77,6 +95,19 @@ export function pacingLines(r) {
   lines.push(`- this is turn ${turn} of about ${total}.`);
   if (from > 0) lines.push(`- the player decided at turn ${from} that the story should end at turn ${total}. Shape a final arc from where the story stands now: use what is already in play (open quests, enemies, allies) rather than starting over.`);
   const last = total + END_GRACE;
+  const part = endingPart(r);
+  if (part === 'beslissing') {
+    lines.push('- THE DECISIVE MOMENT IS NOW, THE ENDING IS THE NEXT TURN. Play out the deciding scene of the main quest in this turn and answer its question (put it in `endQuests`, with the honest result). Give this moment the whole turn: stop right after it is decided, with the first breath afterwards. No time skip, no epilogue, no "at sunrise": that is for the next turn.');
+    lines.push('- gameOver stays false (unless the hero dies). The 3 choices are about how the hero wants to close this: who to go to, what to say, what to do with what is left. No new threat and no new quest.');
+    return lines;
+  }
+  if (part === 'slot') {
+    const words = CLOSING[r.world?.textLength] ?? CLOSING.normaal;
+    const open = (r.threads ?? []).some((q) => q.main);
+    lines.push(`- THE ENDING: this turn is the closing scene and sets gameOver to true. It may be longer than a normal turn: up to ${words} words. ${open ? 'NO EXTRA TURNS LEFT: first bring the main quest to its conclusion, then give at least half of the text to what comes after.' : 'The main quest has been decided; do not replay it.'}`);
+    lines.push('- Take the time to land: follow what the player just did, let the people who mattered each have one moment with the hero, show what it cost and what has changed, touch what the hero wanted and feared, and close on one quiet image. Close the quests that are still open. No cliffhanger, no list of outcomes, no choices.');
+    return lines;
+  }
   if (left <= -END_GRACE) {
     lines.push(`- THE END IS DUE, NO EXTRA TURNS LEFT: this turn must be the ending. Bring whatever is still open to its conclusion right now, compressing it if needed (a time skip, "by the time ..."), close the open quests, write a satisfying final scene in the tone and set gameOver to true. No cliffhanger, no choices needed.`);
   } else if (left <= 0) {

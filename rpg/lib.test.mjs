@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { END_GRACE, classify, effortFor, extractJson, langOf, msg, parseCliOutput, pendingIds, pickUsage, renderRequest, soundLines, validId } from './lib.mjs';
+import { END_GRACE, classify, effortFor, endingPart, extractJson, langOf, msg, parseCliOutput, pendingIds, pickUsage, renderRequest, soundLines, validId } from './lib.mjs';
 
 const world = { setting: 'Superhelden', tones: ['Humoristisch', 'Rauw'], wishes: 'geen spinnen' };
 const hero = { name: 'Bliksem Bas', className: 'Speedster', powers: 'supersnel, maar altijd honger', heroLook: 'lanky teen in a red hoodie' };
@@ -333,4 +333,24 @@ test('herschrijven: de afgekeurde tekst en de opmerking staan in het verzoek, op
   assert.match(renderRequest(r), /Rewrite this turn[^]*"te braaf"[^]*Tess knikt\./);
   assert.match(renderRequest(v2({ rewrite: { previous: 'x' } })), /not said: check it/);
   assert.equal(effortFor('opus', v2({ state: { peril: 'rustig' }, threads: [], rewrite: { previous: 'x' } })), 'high');
+});
+
+test('einde in twee stappen: eerst het beslissende moment, dan een langere slotscène', () => {
+  const calm = { state: { hp: 9, maxHp: 20, peril: 'gevaar' } };
+  const main = [{ title: 'Spire', main: true, phase: 'climax' }];
+  const at = (turn, threads, over = {}) => v2({ ...calm, threads, pacing: { turn, total: 25, from: 0 }, ...over });
+  assert.equal(endingPart(at(23, main)), null);
+  assert.equal(endingPart(at(24, main)), null);
+  assert.equal(endingPart(at(25, main)), 'beslissing');
+  assert.equal(endingPart(at(26, [], { aftermath: { title: 'Spire', result: 'gelukt' } })), 'slot');
+  assert.equal(endingPart(at(24, [], { aftermath: { title: 'Spire', result: 'gelukt' } })), 'slot');
+  assert.equal(endingPart(at(27, main)), 'slot'); // nooit verder dan de speling
+  assert.equal(endingPart(at(12, [], { aftermath: { title: 'Spire', result: 'gelukt' } })), null);
+  assert.equal(endingPart(at(25, main, { rules: undefined })), null);
+  assert.equal(endingPart(v2({ threads: main })), null); // onbeperkt
+  assert.match(renderRequest(at(25, main)), /THE ENDING IS THE NEXT TURN/);
+  assert.doesNotMatch(renderRequest(at(25, main)), /THE END IS DUE/);
+  assert.match(renderRequest(at(26, [])), /up to 220 words/);
+  assert.match(renderRequest(at(26, [], { world: { ...world, textLength: 'kort' } })), /up to 120 words/);
+  assert.match(renderRequest(at(27, main)), /NO EXTRA TURNS LEFT/);
 });
