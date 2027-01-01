@@ -40,6 +40,8 @@ de techniek (GitHub-branch + workflow + warme runner + APK via Releases) komt da
 - De app zet `lang` in elk verzoek (`buildRequest`, uit `storyLang(adv)`); `rpg/lib.mjs` (`languageLines`) zet een sectie **Language** bovenaan het bericht en
   `rpg/prompt.md` + `rpg/schema.json` zeggen "story language" in plaats van "Dutch". Meldingen van de workflow (`msg`, `classify(..., lang)`) volgen de
   taal van het verzoek. Beeldprompts blijven altijd Engels.
+- **Eenvoudig Engels** (`SIMPLE_ENGLISH` in `rpg/lib.mjs`, wens van Joshua, jan 2027): hij speelt graag in het Engels, maar het is niet zijn moedertaal. Alledaagse
+  woorden (±B1), korte hele zinnen, duidelijk wie wat doet, het belangrijkste niet alleen tussen de regels. Alleen voor Engelse verhalen.
 - Een nieuwe taal toevoegen: `Lang` + `LANGS` + `localeOf` in `i18n.ts`, een derde woordenlijst met dezelfde sleutels, en `MSG` in `rpg/lib.mjs`.
 
 ## Claude via zijn abonnement (géén API-key)

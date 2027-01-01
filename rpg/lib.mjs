@@ -206,14 +206,26 @@ function castLine(c) {
   return `- ${clean(c.name, 60)}: ${look ? `${look} | ` : ''}${parts.join(' | ')}`;
 }
 
+/** Engels is niet Joshua's moedertaal: hij speelt graag in het Engels, maar de tekst moet meteen binnenkomen. */
+const SIMPLE_ENGLISH = [
+  '- **simple English**: English is not the player\'s first language. He should get every sentence at first read, without a dictionary and without reading it twice. This goes for everything he reads, also the choices. It goes before style, and it also holds when earlier turns are written in harder English:',
+  '  - everyday words (about B1 level): "holds on to", not "grips"; "walks slowly", not "trudges"; "metal door", not "grille". If a special word is really needed for an object, make clear in the same sentence what it is or does.',
+  '  - short, complete sentences with one idea each, in the order things happen. No loose fragments, no clever shortcuts, no idioms or wordplay, few metaphors.',
+  '  - always clear who does or says something: use the name when "he", "she" or "it" could be two people or things.',
+  '  - say the important thing plainly. When someone reacts, make clear what they feel or want and why; do not leave the key point only between the lines.',
+  '  - do not fill up the text with explanation: fewer things per turn, told clearly. Simple is not childish: keep the tension, the humour and the feeling, and let people talk like real people.',
+];
+
 /** De taal waarin de speler dit avontuur leest. Bij een wissel midden in een verhaal blijft het oude gewoon staan. */
 export function languageLines(r) {
-  const name = langOf(r) === 'en' ? 'English' : 'Dutch';
+  const en = langOf(r) === 'en';
+  const name = en ? 'English' : 'Dutch';
   return [
     '## Language',
     `- story language: ${name}`,
     `- write everything the player reads in ${name}: narration, the 3 choices, title, item, quest and trait names and texts, location, summary, cast roles, homes and notes, canon places, facts and time, and the names of new attributes. Picture prompts (image, heroLook, portrait, cast looks) stay English.`,
     `- earlier text may be in the other language (summary, quests, names, canon): keep it as it is, copy names exactly as written when you refer to them (completeQuests, removeTraits, forgetFacts, cast names), but write everything new in ${name}. You may restate the summary in ${name}.`,
+    ...(en && r.rules === 2 ? SIMPLE_ENGLISH : []),
   ];
 }
 

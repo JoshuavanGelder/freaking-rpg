@@ -354,3 +354,9 @@ test('einde in twee stappen: eerst het beslissende moment, dan een langere slots
   assert.match(renderRequest(at(26, [], { world: { ...world, textLength: 'kort' } })), /up to 120 words/);
   assert.match(renderRequest(at(27, main)), /NO EXTRA TURNS LEFT/);
 });
+
+test('Engels verhaal krijgt eenvoudig Engels, Nederlands en oude app-versies niet', () => {
+  assert.match(renderRequest(v2({ lang: 'en' })), /simple English/);
+  assert.doesNotMatch(renderRequest(v2({ lang: 'nl' })), /simple English/);
+  assert.doesNotMatch(renderRequest(v2({ lang: 'en', rules: undefined })), /simple English/);
+});
