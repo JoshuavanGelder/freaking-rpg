@@ -1,0 +1,129 @@
+{
+ "id": "test-kracht-16",
+ "finishedAt": "2027-01-01T20:09:40.893Z",
+ "durationMs": 23136,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "veilig",
+   "attribute": "Invention",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "\"You stay behind,\" you say. \"I'll build what I need to get them out.\"\n\n\"With what?\"\n\nYou're already tearing the door panel off Vale's van.\n\nShe holds the torch. The seat motors and belts become a winch small enough to carry, strong enough to haul a grown hero up that shaft. The dashboard radio becomes a jammer. You test it once, and every voice on Vale's channel drowns in static.\n\nBy the time the rain thins, both work. Tess tugs the harness hard, twice, looking for the flaw. There isn't one.\n\n\"Fine. I'll wait in the van, engine running,\" she says. \"Patients come up, I treat them. But if you go silent for ten minutes, I'm coming in. That's not a question.\"\n\nShe hands you your screwdriver, handle first.",
+  "choices": [
+   "Hack Vale's channel and listen for patrols",
+   "Ask Tess what her healing costs her",
+   "Drive back now, before dawn breaks"
+  ],
+  "choicePowers": [
+   [
+    "Hack Device"
+   ],
+   [],
+   []
+  ],
+  "peril": "rustig",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 12,
+   "addItems": [
+    "Portable winch",
+    "Radio jammer"
+   ],
+   "removeItems": [
+    "Vale's black van"
+   ],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Break the Spire before midnight",
+     "step": "vooruit"
+    }
+   ],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Hack Device",
+   "Build Gadget",
+   "Find the Flaw"
+  ],
+  "summary": "The Vale Spire drained Halden Bay's heroes. Josggadgetboy burned down his own workshop, opened the cells, then fled with Tess, leaving Dawnguard's team to be recaptured. He confessed the fire; Tess revealed her healing power. Under the rail bridge he stripped Vale's van and built a portable winch to haul the captives up the hollow shaft, and a jammer that smothers the guards' radios. Tess will wait in the van outside the Spire and treat whoever comes up. Goal and ending: return to the Spire, free the captives, learn the crown's secret from Dawnguard, then confront Vale at the top before midnight on the second day; the finale decides whether the captives, Tess and the heroes' powers are saved.",
+  "gameOver": false,
+  "image": {
+   "show": false,
+   "kind": "scene",
+   "prompt": "Young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots, holding a compact homemade winch with a harness beside a stripped black van. Facing him, woman in her early thirties, athletic build, freckled face, dark brown hair in a loose braid, tired hazel eyes, navy paramedic jacket, dark work trousers, sturdy boots, handing him a screwdriver. Under a dark iron rail bridge, torchlight, thinning rain, medium shot.",
+   "fallback": "A black van with open doors parked under a dark iron rail bridge at night, dismantled panels, wires and tools spread on wet cobblestones, warm torchlight, light rain falling beyond the arch, distant violet glow."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Tess",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Waits in the van outside the Spire; comes in if he's silent for ten minutes.",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Still angry about the fire, but trusts your hands and that you're going back.",
+    "bond": "",
+    "remember": "She held the torch all night while you took Vale's van apart."
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "Rail bridge",
+     "detail": "Dark iron bridge ten streets from the Spire, where Vale's black van stands, its panels and dashboard stripped for parts."
+    }
+   ],
+   "facts": [
+    "The Spire will take everything at midnight on the second day.",
+    "Vale's black van is parked under the rail bridge, stripped for parts but still drivable.",
+    "Tess agreed to wait in the van, but enters the Spire after ten minutes of silence."
+   ],
+   "forgetFacts": [
+    "The Spire will take everything tomorrow at midnight.",
+    "Tess expects her brother to go back with her for the captives."
+   ],
+   "time": "just before dawn, second day"
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": []
+  }
+ },
+ "model": "opus",
+ "effort": "medium",
+ "usage": {
+  "input": 2,
+  "output": 2694,
+  "cacheRead": 20398,
+  "cacheWrite": 5920,
+  "costUsd": 0.1053,
+  "apiMs": 22335,
+  "numTurns": 2
+ }
+}
