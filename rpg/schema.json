@@ -81,6 +81,16 @@
         "type": "string"
       }
     },
+    "choicePowers": {
+      "type": "array",
+      "description": "For each choice, in the same order: the powers from the state (or new ones from this turn) used in it, copied exactly, at most 2. Empty list for a choice without a power. No choices = empty.",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
     "peril": {
       "type": "string",
       "enum": [
@@ -631,6 +641,7 @@
     "judgement",
     "narration",
     "choices",
+    "choicePowers",
     "peril",
     "attributes",
     "changes",

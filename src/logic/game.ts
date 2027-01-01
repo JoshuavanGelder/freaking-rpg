@@ -3,7 +3,7 @@
 import { DEFAULT_LANG, langOf, t, textLengthKey, arcKey, type Key, type Lang } from '../i18n.ts';
 import { parseSound, planSound, wordCount, currentAmbience, currentMood } from './sound.ts';
 import {
-  DEFAULT_DIFFICULTY, LASTING, RISKS, RULES, addCheckpoint, avoidCost, buildFate, checkpointDue, difficultyOf, moveQuests, openQuest, perilOf, questSlots, scaleDamage, settleQuests, threadsOf,
+  MAX_POWERS_PICKED, DEFAULT_DIFFICULTY, LASTING, RISKS, RULES, addCheckpoint, avoidCost, buildFate, checkpointDue, difficultyOf, moveQuests, openQuest, perilOf, questSlots, scaleDamage, settleQuests, threadsOf,
 } from './rules.ts';
 import { COSTS } from './types.ts';
 import type { Adventure, Aftermath, Answer, Arc, Attribute, CanonUpdate, Canon, BondChange, CastMember, CastUpdate, Cost, Difficulty, EndPlan, GameState, Heal, Heart, Judgement, PersonStatus, QuestResult, Place, Regen, TextLength, Trait, Hero, Pending, Picture, PictureKind, Turn, TurnRequest, World } from './types.ts';
@@ -467,6 +467,16 @@ function parseJudgement(v: any): Judgement {
   };
 }
 const RESULTS = ['gelukt', 'half', 'mislukt', 'verlopen'] as const;
+
+/** Keuzes met hun krachten. Samen ingelezen, zodat een lege keuze de krachten niet laat verschuiven. */
+function parseChoices(choices: unknown, powers: unknown): { choices: string[]; choicePowers: string[][] } {
+  const p = Array.isArray(powers) ? powers : [];
+  const pairs = (Array.isArray(choices) ? choices : [])
+    .map((c, i) => ({ c: str(c, 80), p: strList(Array.isArray(p[i]) ? p[i] : [], MAX_POWERS_PICKED, 40) }))
+    .filter((x) => x.c)
+    .slice(0, 3);
+  return { choices: pairs.map((x) => x.c), choicePowers: pairs.map((x) => x.p) };
+}
 const strList = (v: unknown, max: number, len: number): string[] =>
   Array.isArray(v) ? v.map((x) => str(x, len)).filter(Boolean).slice(0, max) : [];
 
@@ -483,7 +493,7 @@ export function parseAnswer(raw: unknown): Answer | null {
   return {
     title: str(a.title, 60),
     narration,
-    choices: strList(a.choices, 3, 80),
+    ...parseChoices(a.choices, a.choicePowers),
     judgement: parseJudgement(a.judgement),
     peril: perilOf(a.peril),
     heart: { want: str(heart.want, 120), dear: str(heart.dear, 120), fear: str(heart.fear, 120) },
@@ -792,6 +802,10 @@ export function applyAnswer(adv: Adventure, pending: Pending, answer: Answer, no
     action: pending.action,
     narration: answer.narration,
     choices: ended ? [] : answer.choices,
+    // Alleen krachten die de held echt heeft, met precies de naam van de knop.
+    ...(!ended && answer.choicePowers.some((p) => p.length)
+      ? { choicePowers: answer.choicePowers.map((p) => p.map((n) => traits.find((x) => x.kind === 'kracht' && same(x.name, n))?.name).filter((n): n is string => !!n)) }
+      : {}),
     notes,
     at: now,
     sound,

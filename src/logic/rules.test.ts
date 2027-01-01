@@ -221,3 +221,12 @@ test('herschrijven: een checkpoint van die beurt vervalt en komt later terug', (
   assert.deepEqual([c.checkpoints, c.checkpointOwed], [[], true]);
   assert.deepEqual(applyAnswer(c, c.pending!, answer(), 5).checkpoints?.map((x) => x.at), [1]);
 });
+
+test('keuzes tonen welke kracht ze gebruiken, alleen krachten die de held heeft', () => {
+  const a = play(start('normaal'), { choices: ['Blaas', '', 'Praat', 'Sluip weg'], choicePowers: [['windstoot'], ['Schaduwstap'], [], ['Schaduwstap', 'Vliegen']] });
+  const t = a.turns.at(-1)!;
+  assert.deepEqual(t.choices, ['Blaas', 'Praat', 'Sluip weg']);
+  assert.deepEqual(t.choicePowers, [['Windstoot'], [], ['Schaduwstap']]);
+  assert.equal(play(a).turns.at(-1)!.choicePowers, undefined); // oude antwoorden zonder dit veld
+  assert.equal(play(a, { choicePowers: 'kapot' }).turns.at(-1)!.choicePowers, undefined);
+});

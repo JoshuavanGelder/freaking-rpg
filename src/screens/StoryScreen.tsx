@@ -543,8 +543,7 @@ function ActionBar({ adv, disabled, bottom }: { adv: Adventure; disabled: boolea
   const few = powers.slice(0, FEW_POWERS);
   const shown = allPowers ? powers : [...few, ...powers.slice(FEW_POWERS).filter((p) => picked.includes(p.name))];
   const ready = !disabled && (!!text.trim() || picked.length > 0);
-  const send = (typed: string, withPowers = true) => {
-    const use = withPowers ? picked : [];
+  const send = (typed: string, use: string[] = picked) => {
     if (disabled || (!typed.trim() && !use.length)) return;
     const story = storyLang(adv);
     const action = typed.trim() || tIn(story, 'action.usePower', { names: use.join(` ${tIn(story, 'action.and')} `) });
@@ -581,11 +580,13 @@ function ActionBar({ adv, disabled, bottom }: { adv: Adventure; disabled: boolea
           <Icon name={open ? 'chevronUp' : 'chevronDown'} size={18} color={C.muted} strokeWidth={2.25} />
         </Pressable>
       ) : null}
-      {(open ? choices : []).map((c) => (
+      {(open ? choices : []).map((c, i) => {
+        const uses = last?.choicePowers?.[i] ?? [];
+        return (
         <Pressable
           key={c}
           accessibilityRole="button"
-          onPress={() => send(c, false)}
+          onPress={() => send(c, uses)}
           style={({ pressed }) => ({
             minHeight: 48,
             paddingHorizontal: 14,
@@ -597,11 +598,17 @@ function ActionBar({ adv, disabled, bottom }: { adv: Adventure; disabled: boolea
             justifyContent: 'center',
           })}
         >
+          {uses.length ? (
+            <T size={12} weight="bold" color={C.accent}>
+              {t(uses.length > 1 ? 'action.usesMany' : 'action.uses', { names: uses.join(' + ') })}
+            </T>
+          ) : null}
           <T size={15} weight="semibold" style={{ lineHeight: 20 }}>
             {c}
           </T>
         </Pressable>
-      ))}
+        );
+      })}
       {!disabled && adv.state.peril === 'levensgevaar' ? (
         <Row style={{ gap: 8, justifyContent: 'center' }}>
           <Icon name="alert" size={16} color={C.hp} />

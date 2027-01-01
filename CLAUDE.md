@@ -149,7 +149,8 @@ de held ging nooit dood, mislukken kostte meestal alleen wat leven, en een actie
   en een moeilijke keuze blijft moeilijk.
 - **Hart**: `hero.drive` (eigen woorden) → `hero.heart {want, dear, fear}`; cast heeft `wants, fears, secret, opinion, bond (-3..3), memories (3)`. Zichtbaar op het
   heldenscherm: hart en meningen; nooit `secret`, `wants`, `bond`.
-- **Krachten aantikken**: knoppen boven de invoer (max. 2, `powerList`, `powerHints` voorop), typen mag erbij. Beginkrachten komen als losse krachten in `traits`.
+- **Krachten aantikken**: knoppen boven de invoer (max. 2, `powerList`, `powerHints` voorop), typen mag erbij. Beginkrachten komen als losse krachten in `traits`. Elke voorgestelde keuze toont
+  welke kracht hij gebruikt (`choicePowers`, regel "Kracht: ...") en die gaat bij het aantikken mee als gekozen kracht (wens van Joshua, jan 2027).
 - **Oude app-versies**: verzoeken zonder `rules: 2` gebruiken `rpg/v1/` (prompt + schema). Weghalen mag zodra niemand een oude APK gebruikt.
 
 ## Beelden (`src/pictures.tsx`, `src/services/images.ts`, `src/services/files.ts`)

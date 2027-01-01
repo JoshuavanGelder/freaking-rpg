@@ -197,6 +197,8 @@ export type Turn = {
   action: string | null; // null bij de openingsscène
   narration: string;
   choices: string[];
+  /** Krachten die bij elke keuze horen (zelfde volgorde als choices, leeg = geen kracht). */
+  choicePowers?: string[][];
   notes: string[]; // zichtbare wijzigingen, bv. "+ Vervloekt kaaswiel"
   at: number;
   scene?: Scene; // voor "Toon scène"
@@ -280,6 +282,7 @@ export type Answer = {
   title: string;
   narration: string;
   choices: string[];
+  choicePowers: string[][];
   judgement: Judgement;
   peril: '' | Peril;
   heart: Heart;
