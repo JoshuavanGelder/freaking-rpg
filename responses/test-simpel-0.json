@@ -1,0 +1,222 @@
+{
+ "id": "test-simpel-0",
+ "finishedAt": "2027-01-01T20:28:23.607Z",
+ "durationMs": 34945,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "The Crown of Nova City",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "geen",
+   "attribute": "",
+   "outcome": "geen",
+   "cost": "geen"
+  },
+  "narration": "You are repairing a toaster in your workshop when a woman falls through the glass roof.\n\nIt is Solara, the strongest hero in Nova City. Yesterday she lifted a train. Now she cannot even stand up.\n\n\"Victor Kane built a machine,\" she says. \"He calls it the Crown. It steals powers. It took mine.\" She looks away from you. \"And he has your sister.\"\n\nMila is sixteen. She can make light with her hands. You thought nobody else knew.\n\n\"Tomorrow at midnight, he will use the Crown on the whole city,\" Solara says. \"It needs Mila's light to work. That will kill her.\"\n\nSomething hums outside. A red light moves across your window. One of Kane's drones has followed Solara here.",
+  "choices": [
+   "Build a drone trap from old parts",
+   "Hack the drone and search its memory",
+   "Ask Solara how Kane found Mila"
+  ],
+  "choicePowers": [
+   [
+    "Quick Build"
+   ],
+   [
+    "Machine Hack"
+   ],
+   []
+  ],
+  "peril": "gevaar",
+  "attributes": [
+   {
+    "name": "Inventing",
+    "value": 5
+   },
+   {
+    "name": "Technical Insight",
+    "value": 4
+   },
+   {
+    "name": "Quick Thinking",
+    "value": 3
+   },
+   {
+    "name": "Agility",
+    "value": 2
+   },
+   {
+    "name": "Charm",
+    "value": 2
+   },
+   {
+    "name": "Strength",
+    "value": 1
+   }
+  ],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 0,
+   "addItems": [
+    "Tool belt"
+   ],
+   "removeItems": [],
+   "addQuests": [
+    {
+     "title": "Save Mila from the Crown",
+     "detail": "Free your sister Mila before Kane starts the Crown tomorrow at midnight.",
+     "main": true,
+     "threat": "At midnight the Crown burns up Mila's light, kills her and takes every power in the city."
+    }
+   ],
+   "questSteps": [],
+   "endQuests": [],
+   "location": "Your workshop",
+   "addTraits": [
+    {
+     "name": "Quick Build",
+     "kind": "kracht",
+     "detail": "You build a simple gadget from the parts around you."
+    },
+    {
+     "name": "Machine Hack",
+     "kind": "kracht",
+     "detail": "You break into a machine and try to take control of it."
+    },
+    {
+     "name": "Find Weak Spot",
+     "kind": "kracht",
+     "detail": "You study a machine or building and see where it can break."
+    },
+    {
+     "name": "Overload",
+     "kind": "kracht",
+     "detail": "You push too much energy through a device, so it bursts or shuts down."
+    },
+    {
+     "name": "Only Human",
+     "kind": "zwakte",
+     "detail": "You have no superpowers. A hard hit hurts you like anyone else."
+    },
+    {
+     "name": "Needs Parts",
+     "kind": "zwakte",
+     "detail": "Without tools and parts, you cannot make any gadgets."
+    }
+   ],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Quick Build",
+   "Machine Hack",
+   "Find Weak Spot",
+   "Overload"
+  ],
+  "summary": "Solara, who lost her powers to Victor Kane's machine, the Crown, fell through the roof of Josggadgetboy's workshop. Kane has taken his sister Mila, because the Crown needs her light. A Kane drone has followed Solara to the workshop. Open question: how did Kane learn about Mila? Plan: survive the drone, find where Kane keeps Mila and the Crown, build the right gadgets and win help, turning point when the truth about Solara comes out, then a showdown at the Crown around midnight, and a closing scene about what was saved and lost.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "scene",
+   "prompt": "Night in a cluttered inventor's workshop with a broken glass roof and rain falling in. A young man in his early twenties, slim build, messy dark brown hair, bright curious eyes, olive green work jacket over a grey t-shirt, jeans, worn boots, leather tool belt, kneels beside an exhausted woman in her late thirties, tall and athletic, brown skin, short curly black hair, torn white coat over golden-yellow shirt, dark trousers. Red drone light shines through the window. Dramatic low angle.",
+   "fallback": "A cluttered inventor's workshop at night, workbench full of tools, wires and an open toaster, a broken glass roof with rain falling in, warm lamp light and a red glow through the window."
+  },
+  "heroLook": "A young man in his early twenties, slim build, messy dark brown hair, bright curious eyes, olive green work jacket over a grey t-shirt, jeans, worn boots, leather tool belt",
+  "portrait": "Head and shoulders portrait of a young man in his early twenties, slim build, messy dark brown hair, bright curious eyes, a small smear of oil on his cheek, olive green work jacket over a grey t-shirt, determined look, warm lamp light, workshop shelves full of gadgets and wires behind him",
+  "heart": {
+   "want": "To bring Mila home and prove that a normal human can matter",
+   "dear": "His little sister Mila",
+   "fear": "That his gadgets fail when Mila needs him most"
+  },
+  "cast": [
+   {
+    "name": "Solara",
+    "look": "woman in her late thirties, tall and athletic, brown skin, short curly black hair, tired amber eyes, torn white coat over golden-yellow shirt, dark trousers",
+    "status": "levend",
+    "home": "Apartment at the top of Harbor Tower",
+    "role": "Famous hero who lost her powers",
+    "note": "Fell through the workshop roof, too weak to stand.",
+    "companion": "",
+    "wants": "To get her powers back and stop Kane",
+    "fears": "Being useless, and people learning what she did",
+    "secret": "She gave Kane Mila's name to save her own life.",
+    "opinion": "Thinks you are clever, but doubts a normal human can stop Kane.",
+    "bond": "",
+    "remember": ""
+   },
+   {
+    "name": "Mila",
+    "look": "girl aged sixteen, small and slim, long dark brown hair in a loose braid, bright brown eyes, freckles, yellow raincoat over a striped sweater, jeans, white sneakers",
+    "status": "levend",
+    "home": "Apartment above the workshop, with her brother",
+    "role": "Your little sister",
+    "note": "Prisoner of Victor Kane. Can make light with her hands.",
+    "companion": "",
+    "wants": "To use her light openly and stop hiding",
+    "fears": "That her brother gets hurt because of her",
+    "secret": "",
+    "opinion": "Trusts you more than anyone, but finds you too protective.",
+    "bond": "",
+    "remember": ""
+   },
+   {
+    "name": "Victor Kane",
+    "look": "man in his mid fifties, tall and thin, pale skin, neat silver hair, sharp grey eyes, trimmed beard, long black coat over dark grey sweater, black gloves",
+    "status": "levend",
+    "home": "",
+    "role": "Enemy who built the Crown",
+    "note": "Will use the Crown tomorrow at midnight.",
+    "companion": "",
+    "wants": "A world where nobody has powers",
+    "fears": "That his wife died for nothing",
+    "secret": "His wife died in a fight between heroes, and Solara was there.",
+    "opinion": "Does not see you as a danger, because you have no powers.",
+    "bond": "",
+    "remember": ""
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "Your workshop",
+     "detail": "A small workshop with a glass roof, now broken, below the apartment where you and Mila live."
+    },
+    {
+     "name": "Nova City",
+     "detail": "A big city by the sea where some people have superpowers."
+    }
+   ],
+   "facts": [
+    "Victor Kane's machine, the Crown, steals powers. It took Solara's powers.",
+    "The Crown needs Mila's light to work on the whole city, and that would kill her.",
+    "Kane will start the Crown tomorrow at midnight.",
+    "Josggadgetboy thought nobody else knew about Mila's power."
+   ],
+   "forgetFacts": [],
+   "time": "late evening, first day"
+  },
+  "sound": {
+   "ambience": "city_rain",
+   "mood": "tense",
+   "sfx": [
+    "glass_break",
+    "danger_sting"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "medium",
+ "usage": {
+  "input": 2,
+  "output": 4027,
+  "cacheRead": 20398,
+  "cacheWrite": 1669,
+  "costUsd": 0.098,
+  "apiMs": 34463,
+  "numTurns": 2
+ }
+}
