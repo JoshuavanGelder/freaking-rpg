@@ -1,0 +1,118 @@
+{
+ "id": "test-tas-v1",
+ "finishedAt": "2027-01-01T19:33:49.190Z",
+ "durationMs": 23373,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "riskant",
+   "attribute": "Agility",
+   "outcome": "prijs",
+   "cost": "gescheiden"
+  },
+  "narration": "You run. Over the twisted shutters, past the groaning men, through rain that hisses on your smoking sleeves. You hit the driver's seat with the arc caster in your lap.\n\nBehind you, the ceiling comes down. Tess's whole flat drops into the doorway in a wall of sparks, and the way back is gone.\n\nThrough the flames you see the back door give. Dawnguard is on her feet, both hands on the workbench, standing between four men and your escape. She lasts three seconds. They drag her out into the rear lane, alive, her white coat trailing through the ash.\n\nThe dashboard radio crackles.\n\n\"Unit Six, Spire gate. We're holding it open for you. Do you have Dawnguard?\"\n\nIn the mirror, one of the fallen men reaches for his rifle.",
+  "choices": [
+   "Answer the radio as Unit Six",
+   "Ram the rear lane to free Dawnguard",
+   "Floor it and lose them downtown"
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 6,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Free Tess from the Vale Spire",
+     "step": "vooruit"
+    }
+   ],
+   "endQuests": [],
+   "location": "Vale's van, harbour alley",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Hack Device",
+   "Quick Fix",
+   "Overload"
+  ],
+  "summary": "The Vale Spire began draining powers across Halden Bay and the heroes fell. Tess was seized and is being taken there. Josggadgetboy built an arc caster, blasted his way out of his burning workshop and reached Vale's van, but left Dawnguard behind; she stood up to cover his escape and was captured. The Spire gate is on the van's radio, expecting Unit Six to deliver her. Plan: get clear, use the van and its access, gather parts and an ally, learn how the Spire works, break in, then face Vale at the top before tomorrow midnight; the finale decides whether Tess and the heroes' powers can both be saved.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "action",
+   "prompt": "Young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots, gripping the wheel of a black van at night, looking back over his shoulder at a brick repair shop ablaze, a homemade gadget sparking blue in his lap, rain on the windows, orange firelight, seen from the passenger side",
+   "fallback": "A black van with open doors and glowing headlights in a rainy harbour alley at night, a brick repair shop glowing orange with fire behind it, reflections on wet cobblestones, a distant tower lit violet"
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Dawnguard",
+    "look": "",
+    "status": "levend",
+    "home": "",
+    "role": "",
+    "note": "Captured by Vale's men behind the burning workshop while covering your escape.",
+    "companion": "nee",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Told you to run, and you did; hopes you'll make it count.",
+    "bond": "",
+    "remember": "She stood up one last time so you could reach the van."
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "Josggadgetboy's workshop",
+     "detail": "Brick repair shop in a harbour alley, now collapsed and burning, with Tess's flat fallen into it."
+    }
+   ],
+   "facts": [
+    "Josggadgetboy has Vale's black van, call sign Unit Six, standing in the harbour alley.",
+    "The Spire gate is being held open for Unit Six to deliver Dawnguard.",
+    "Four of Vale's men hold Dawnguard in the lane behind the workshop."
+   ],
+   "forgetFacts": [
+    "Vale's armed men are hunting Dawnguard; those at the back are breaking into the burning workshop."
+   ],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": [
+    "explosion"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 2535,
+  "cacheRead": 23972,
+  "cacheWrite": 335,
+  "costUsd": 0.0582,
+  "apiMs": 22876,
+  "numTurns": 2
+ }
+}
