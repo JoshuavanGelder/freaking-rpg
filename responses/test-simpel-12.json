@@ -1,0 +1,136 @@
+{
+ "id": "test-simpel-12",
+ "finishedAt": "2027-01-01T20:28:34.764Z",
+ "durationMs": 32470,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "riskant",
+   "attribute": "Agility",
+   "outcome": "prijs",
+   "cost": "gescheiden"
+  },
+  "narration": "\"Wait here,\" you whisper to Tess. You push the grille open and crawl behind some crates to the cage.\n\nThe guard has the key, but the hinges are on the outside. You push the pins out with a loose bolt. The door comes off quietly, and the arc caster is back in your hands.\n\nAcross the dock, the six men step to the edge of the lift shaft. \"Vale wants the heroes alive,\" their leader says. \"Except Dawnguard. She knows too much.\"\n\nFour of them slide down their ropes. Two stay to guard the top.\n\nYou look back at the grille. Tess is gone. Her boots are climbing down, fast.\n\nShe heard him too. She is going back to her patients.",
+  "choices": [
+   "Climb down the hollow shaft after Tess",
+   "Overload the arc caster to burn the ropes",
+   "Let Tess go and climb to Vale"
+  ],
+  "choicePowers": [
+   [],
+   [
+    "Overload"
+   ],
+   []
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 8,
+   "addItems": [
+    "Arc caster"
+   ],
+   "removeItems": [
+    "Vale's black van"
+   ],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Free Tess from the Vale Spire",
+     "step": "dreiging"
+    }
+   ],
+   "endQuests": [],
+   "location": "North dock",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Overload",
+   "Find the Flaw",
+   "Hack Device",
+   "Build Gadget"
+  ],
+  "summary": "The Vale Spire drained Halden Bay's heroes. Josggadgetboy burned down his own workshop while escaping, reached the cells, wrecked the lift and opened every cell. He climbed out with Tess and left Dawnguard and the weak heroes behind. At the north dock he took back the arc caster unseen. Meanwhile four of Vale's men went down on ropes to recapture the heroes and kill Dawnguard; two guard the top. Tess heard this and climbed back down alone to protect her patients. Tess's touch strangely soothes burns; she doesn't know her flat burned. Plan: get Tess safe, learn the crown's secret from Dawnguard, face Vale at the top before tomorrow midnight; the finale decides whether Tess and the heroes' powers can both be saved.",
+  "gameOver": false,
+  "image": {
+   "show": false,
+   "kind": "scene",
+   "prompt": "Young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots, crouching behind crates on a floodlit loading dock, holding a humming homemade electric device, looking back in shock at an open empty metal grille in the wall, two guards standing beside a dark lift shaft with ropes in the background, violet glow, low camera angle",
+   "fallback": "A floodlit industrial loading dock at night, wooden crates, an open steel storage cage, a metal grille hanging open in the wall, ropes leading into a dark lift shaft, soft violet glow, empty and quiet."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Tess",
+    "look": "",
+    "status": "levend",
+    "home": "climbing down the hollow shaft, back to the cells",
+    "role": "",
+    "note": "Went back alone to protect her patients; doesn't know her flat has burned down.",
+    "companion": "nee",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "",
+    "bond": "",
+    "remember": ""
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "North dock",
+     "detail": "Gated, floodlit loading entrance of the Vale Spire; broken-open evidence cage by the gate, wrecked lift shaft with ropes at the back."
+    },
+    {
+     "name": "Hollow shaft",
+     "detail": "Ribbed metal shaft full of dead cables, climbing from the cells past an open grille at the north dock into the Spire."
+    }
+   ],
+   "facts": [
+    "Vale's black van is parked inside the gate at the north dock.",
+    "Four of Vale's men are roping down to the cells; two guard the top of the lift shaft.",
+    "Vale's men have orders to kill Dawnguard, because she knows too much.",
+    "The men at the north dock have not noticed Josggadgetboy yet."
+   ],
+   "forgetFacts": [
+    "The arc caster is locked in the steel cage at the north dock; the dock guard has the key.",
+    "Six of Vale's men are about to rope down the lift shaft to the cells."
+   ],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": [
+    "climb"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 3944,
+  "cacheRead": 20398,
+  "cacheWrite": 6180,
+  "costUsd": 0.1324,
+  "apiMs": 31814,
+  "numTurns": 2
+ }
+}
