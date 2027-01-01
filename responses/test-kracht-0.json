@@ -1,0 +1,209 @@
+{
+ "id": "test-kracht-0",
+ "finishedAt": "2027-01-01T20:09:41.878Z",
+ "durationMs": 28774,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "The Crown Over Halden Bay",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "geen",
+   "attribute": "",
+   "outcome": "geen",
+   "cost": "geen"
+  },
+  "narration": "Your sister comes through the workshop skylight without flying.\n\nWren, who once carried a ferry over the harbor wall, hits your workbench in a rain of glass. A steel disc is clamped to her collarbone, pulsing blue. With every pulse, she gets paler.\n\n\"Five of us down,\" she gasps. \"Castellan. He's feeding us to that.\"\n\nThrough the broken roof you see it: a ring of light kindling atop Meridian Tower. The Crown.\n\nYou turn the lamp on the disc, and your stomach drops. That folded coil, that crooked solder joint. You designed this, years ago, to heal people.\n\n\"Third midnight, it's full,\" Wren whispers. \"Then we stop, Josggadgetboy. All of us.\"\n\nIn the alley below, boots crunch to a halt.",
+  "choices": [
+   "Pry the disc off Wren now",
+   "Study the disc's pulse for a flaw",
+   "Rig the workshop door against the boots"
+  ],
+  "choicePowers": [
+   [],
+   [
+    "Read the Machine"
+   ],
+   [
+    "Scrap Trap"
+   ]
+  ],
+  "peril": "gevaar",
+  "attributes": [
+   {
+    "name": "Invention",
+    "value": 5
+   },
+   {
+    "name": "Tech Insight",
+    "value": 4
+   },
+   {
+    "name": "Nimble Hands",
+    "value": 3
+   },
+   {
+    "name": "Nerve",
+    "value": 3
+   },
+   {
+    "name": "Persuasion",
+    "value": 2
+   },
+   {
+    "name": "Brawn",
+    "value": 1
+   }
+  ],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 0,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [
+    {
+     "title": "Save Wren before the third midnight",
+     "detail": "Shut down the Crown and free Wren and the drained heroes.",
+     "main": true,
+     "threat": "At the third midnight the Crown is full and every drained hero's heart stops."
+    }
+   ],
+   "questSteps": [],
+   "endQuests": [],
+   "location": "Josggadgetboy's workshop",
+   "addTraits": [
+    {
+     "name": "Quick Build",
+     "kind": "kracht",
+     "detail": "You turn scrap and spare parts into a working gadget in minutes."
+    },
+    {
+     "name": "Read the Machine",
+     "kind": "kracht",
+     "detail": "You study a device and see how it works and where it fails."
+    },
+    {
+     "name": "Overload",
+     "kind": "kracht",
+     "detail": "You push a machine past its limits until it bursts or burns out."
+    },
+    {
+     "name": "Hijack Signal",
+     "kind": "kracht",
+     "detail": "You slip into locks, drones and radios and make them obey, briefly."
+    },
+    {
+     "name": "Scrap Trap",
+     "kind": "kracht",
+     "detail": "You rig a room with wire, springs and current to catch intruders."
+    },
+    {
+     "name": "Only Human",
+     "kind": "zwakte",
+     "detail": "No armor, no superstrength: a blow hurts you like anyone else."
+    },
+    {
+     "name": "Nothing Without Gear",
+     "kind": "zwakte",
+     "detail": "Without parts, tools or gadgets you have little to fight with."
+    }
+   ],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Read the Machine",
+   "Scrap Trap",
+   "Quick Build",
+   "Overload"
+  ],
+  "summary": "Wren crashed into the workshop with a draining disc on her collarbone. Castellan has taken down five heroes to feed the Crown atop Meridian Tower, using the hero's old healing design. Someone has just stopped in the alley below. Plan: understand the disc, find parts and an ally, learn how Castellan got the design, then climb Meridian Tower for a showdown at the third midnight that decides whether Wren and the others live, and at what price.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "scene",
+   "prompt": "Night in a cluttered rooftop workshop with a shattered skylight. A lean young man in his early twenties with messy dark brown hair, hazel eyes, a worn olive work jacket, grey t-shirt, dark jeans and scuffed boots leans with a lamp over a pale woman in her late twenties, athletic build, freckled face, short copper hair, torn navy flight jacket and black trousers, lying on a workbench, a steel disc glowing blue at her collarbone. Above, a distant tower crowned by a ring of light. Dramatic low angle.",
+   "fallback": "A cluttered rooftop workshop at night, tools and wires on a wooden workbench, broken skylight with glass on the floor, warm lamp light, a distant skyscraper crowned by a glowing blue ring of light."
+  },
+  "heroLook": "A lean young man in his early twenties with messy dark brown hair, hazel eyes and a narrow, alert face, wearing a worn olive work jacket with many pockets, grey t-shirt, dark jeans and scuffed boots",
+  "portrait": "Head and shoulders portrait of a lean young man in his early twenties with messy dark brown hair, hazel eyes and a narrow, alert face, wearing a worn olive work jacket over a grey t-shirt, determined expression, cluttered workshop with warm lamps and drifting sparks behind him",
+  "heart": {
+   "want": "To prove his inventions save people, without any powers of his own",
+   "dear": "His older sister Wren, who raised him",
+   "fear": "That something he built will kill someone he loves"
+  },
+  "cast": [
+   {
+    "name": "Wren",
+    "look": "woman in her late twenties, athletic build, freckled face, short copper hair, torn navy flight jacket and black trousers",
+    "status": "levend",
+    "home": "the flat below Josggadgetboy's workshop",
+    "role": "older sister, flying hero of Halden Bay",
+    "note": "Draining disc on her collarbone; has lost her flight and grows weaker.",
+    "companion": "",
+    "wants": "To get the other fallen heroes home alive",
+    "fears": "Her little brother dying in a fight meant for her",
+    "secret": "She gave his old healing design to Castellan, believing he would fund it",
+    "opinion": "Thinks you're brilliant, but wants you far away from this fight.",
+    "bond": "",
+    "remember": ""
+   },
+   {
+    "name": "Castellan",
+    "look": "man in his late fifties, tall and gaunt, close-cropped silver hair, sharp cheekbones, pale grey eyes, long charcoal coat over a black turtleneck",
+    "status": "levend",
+    "home": "Meridian Tower",
+    "role": "enemy, master of the Crown",
+    "note": "Drains heroes to feed the Crown; uses Josggadgetboy's old design.",
+    "companion": "",
+    "wants": "A city that never again depends on heroes",
+    "fears": "Being helpless again while others choose who gets saved",
+    "secret": "His daughter died waiting for a hero who never came",
+    "opinion": "Admires your design and considers your talent wasted.",
+    "bond": "",
+    "remember": ""
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "Josggadgetboy's workshop",
+     "detail": "Cluttered rooftop workshop above an alley in Halden Bay, its skylight now shattered; Wren's flat is below."
+    },
+    {
+     "name": "Meridian Tower",
+     "detail": "The tallest tower in Halden Bay, Castellan's stronghold, with the glowing ring called the Crown on top."
+    }
+   ],
+   "facts": [
+    "The Crown is full at the third midnight; then every drained hero dies.",
+    "The draining discs are based on a healing device Josggadgetboy designed years ago.",
+    "Castellan has taken down five heroes, including Wren."
+   ],
+   "forgetFacts": [],
+   "time": "night, first day"
+  },
+  "sound": {
+   "ambience": "city_rain",
+   "mood": "tense",
+   "sfx": [
+    "glass_break",
+    "danger_sting"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "medium",
+ "usage": {
+  "input": 2,
+  "output": 3346,
+  "cacheRead": 0,
+  "cacheWrite": 21716,
+  "costUsd": 0.2407,
+  "apiMs": 27672,
+  "numTurns": 2
+ }
+}
