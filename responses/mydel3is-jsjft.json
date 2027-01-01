@@ -1,0 +1,157 @@
+{
+ "id": "mydel3is-jsjft",
+ "finishedAt": "2027-01-01T19:46:53.338Z",
+ "durationMs": 42859,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "slim",
+   "risk": "riskant",
+   "attribute": "Invention",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "You jam the arc caster across both lines and hold on. \"Go!\"\n\nDawnguard goes first, straight at the rifles. \"Magnus! You forgot to draw me the chair!\" Both barrels swing to her. Tess runs behind them and pulls.\n\nThe caster bucks, blisters your palms, and holds. Vale takes his share and slumps beneath the bursting crown. A thousand lights stream over Halden Bay. One strikes Dawnguard. The rifles crumple in her fists.\n\nTess is on her knees, breathing. She touches your burned hands. Nothing glows.\n\n\"Gone,\" she says. \"Just human, then.\"\n\n\"You'll get used to it.\"\n\nAt sunrise, Dawnguard sets a steel beam down in your ruined workshop. \"Next time, ask me alone,\" she says. \"Where does this go?\"",
+  "choices": [],
+  "peril": "rustig",
+  "attributes": [],
+  "changes": {
+   "hp": -2,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 30,
+   "addItems": [],
+   "removeItems": [
+    "Arc caster"
+   ],
+   "addQuests": [],
+   "questSteps": [],
+   "endQuests": [
+    {
+     "title": "Break the Spire before midnight",
+     "result": "gelukt"
+    }
+   ],
+   "location": "Josggadgetboy's workshop",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [],
+  "summary": "The Vale Spire drained Halden Bay's heroes. Josggadgetboy, an ordinary inventor, freed Dawnguard's team, lost their help when her part in the crown came out, and climbed the Spire with her and his sister. Minutes before midnight he bridged the crown's lines with his arc caster while Dawnguard drew the rifles and Tess pulled the lever. The chair took part of the surge, so Tess lived, but her healing light is spent for good. The crown burst, every stolen power went home and Vale was beaten. At sunrise Dawnguard came to help rebuild the burned workshop. Main goal achieved; the story has ended. Still open: her broken bond with her team.",
+  "gameOver": true,
+  "image": {
+   "show": true,
+   "kind": "action",
+   "prompt": "Young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots, bracing a crackling handheld device against an open junction box, golden sparks flying, a huge glowing metal crown bursting into streams of light behind him, high tower hall at midnight, low dramatic angle",
+   "fallback": "High tower hall at midnight, a huge ring-shaped metal crown hanging from the ceiling and glowing gold, streams of light flowing out through tall windows over a harbour city, cables across the floor, an open junction box with sparks"
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Dawnguard",
+    "look": "",
+    "status": "levend",
+    "home": "",
+    "role": "the city's greatest hero, her power restored",
+    "note": "Drew the rifles in the crown room; now helps rebuild the workshop.",
+    "companion": "nee",
+    "wants": "To earn back her team and repair what she paid for",
+    "fears": "",
+    "secret": "",
+    "opinion": "You held the line with bare hands. She still hasn't forgotten you asked aloud.",
+    "bond": "beter",
+    "remember": "You shouted go, and she walked straight at two rifles for Tess."
+   },
+   {
+    "name": "Tess",
+    "look": "",
+    "status": "levend",
+    "home": "",
+    "role": "",
+    "note": "Pulled the lever and lived; her healing light is gone for good.",
+    "companion": "",
+    "wants": "To build a new home and keep saving people as a paramedic",
+    "fears": "",
+    "secret": "",
+    "opinion": "You found another way and trusted her to cross that floor alone.",
+    "bond": "beter",
+    "remember": "She touched your burned hands, nothing glowed, and you said she'd get used to it."
+   },
+   {
+    "name": "Magnus Vale",
+    "look": "",
+    "status": "levend",
+    "home": "",
+    "role": "defeated industrialist who built the crown",
+    "note": "Took part of the surge in his own chair; left powerless when the crown burst.",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "An ordinary man with a homemade device ruined his life's work.",
+    "bond": "",
+    "remember": ""
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "Crown room",
+     "detail": "Hall at the top of the Spire, its great crown burst and its cabled chair dead."
+    },
+    {
+     "name": "Josggadgetboy's workshop",
+     "detail": "Burned-out brick repair shop in a harbour alley, now being rebuilt with Dawnguard's help."
+    }
+   ],
+   "facts": [
+    "The crown is destroyed and every stolen power has returned to its owner.",
+    "Tess spent her healing light on the lever; she is an ordinary human now.",
+    "The arc caster burned out bridging the crown's two lines."
+   ],
+   "forgetFacts": [
+    "The Vale Spire drains the power of anyone who has it.",
+    "Vale's guards have orders to shoot Josggadgetboy and keep the captives alive.",
+    "The heroes' stolen powers are still held in the Spire.",
+    "A release lever under the crown runs it backwards and returns every stolen power.",
+    "Only a living light can start the crown's release; Tess has the only one known to be left.",
+    "Healing serious wounds drains Tess dangerously; she has perhaps enough light left for one lever.",
+    "Vale warned Dawnguard the release could burn out whoever starts it; Tess and Josggadgetboy now know.",
+    "The lever's line has no fuse: the returning surge passes through whoever pulls it.",
+    "Joining the chair's line to the lever's makes whoever sits in the chair take a share of the surge.",
+    "Only the arc caster can bridge the two lines, and someone must hold it at the junction box.",
+    "The crown has started to light, so Tess's promise is over and she means to pull the lever."
+   ],
+   "time": "sunrise, third day"
+  },
+  "sound": {
+   "ambience": "city_day",
+   "mood": "triumph",
+   "sfx": [
+    "lightning",
+    "victory"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 5178,
+  "cacheRead": 19568,
+  "cacheWrite": 6314,
+  "costUsd": 0.158,
+  "apiMs": 42344,
+  "numTurns": 2
+ }
+}
