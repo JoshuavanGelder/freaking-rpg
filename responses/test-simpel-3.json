@@ -1,0 +1,129 @@
+{
+ "id": "test-simpel-3",
+ "finishedAt": "2027-01-01T20:28:20.908Z",
+ "durationMs": 33259,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "riskant",
+   "attribute": "Agility",
+   "outcome": "prijs",
+   "cost": "gescheiden"
+  },
+  "narration": "You run through the broken shutters, jump over a fallen man and climb behind the wheel of the van.\n\nThen you look back. The workshop ceiling crashes down and fire blocks the way in. Through the flames, you see Vale's men break the back door. Dawnguard swings a wrench at the first man. The second man pulls it out of her hand. She looks at you once. Then they drag her out the back.\n\nThe van's radio crackles. \"We have Dawnguard. We're driving her to the Spire now. Cargo gate, same as the paramedic.\"\n\nThe paramedic is Tess.\n\nBehind the workshop, an engine starts. On the wet ground beside you, one of the fallen men begins to move.",
+  "choices": [
+   "Ram their car and get Dawnguard back",
+   "Hack the radio and send false orders",
+   "Follow them to the Spire, lights off"
+  ],
+  "choicePowers": [
+   [],
+   [
+    "Hack Device"
+   ],
+   []
+  ],
+  "peril": "gevaar",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 5,
+   "addItems": [],
+   "removeItems": [],
+   "addQuests": [],
+   "questSteps": [
+    {
+     "title": "Free Tess from the Vale Spire",
+     "step": "vooruit"
+    }
+   ],
+   "endQuests": [],
+   "location": "Vale's van, workshop alley",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Hack Device",
+   "Quick Fix",
+   "Overload"
+  ],
+  "summary": "The Vale Spire began draining powers across Halden Bay and the heroes fell. Dawnguard crashed into the workshop; Tess was seized. Josggadgetboy blasted the shutters open with his arc caster, which set the workshop on fire. He ran to Vale's empty van and reached it, but the ceiling fell behind him and Vale's men took Dawnguard. The van's radio revealed that she and Tess are both being brought to the Spire's cargo gate. Her captors are just driving away. Plan: win back Dawnguard or find another ally, gather parts, learn how the Spire works, get in through the cargo gate, then face Vale at the top before tomorrow midnight; the finale decides whether Tess and the heroes' powers can both be saved.",
+  "gameOver": false,
+  "image": {
+   "show": true,
+   "kind": "scene",
+   "prompt": "Night, heavy rain in a narrow harbour alley. Seen from the passenger side inside a black van: a young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots, sits behind the wheel and looks back in shock at a brick repair shop full of flames. Orange firelight on his face, glowing dashboard radio, wet windows.",
+   "fallback": "A narrow harbour alley at night in heavy rain, a black van with open doors and glowing headlights, a brick repair shop burning in the background, orange light reflected in puddles, tall city skyline with a violet glow."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Dawnguard",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Captured in the burning workshop; being driven to the Spire's cargo gate.",
+    "companion": "nee",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "She told you to run, and you did. Being left behind still hurt.",
+    "bond": "",
+    "remember": "You looked at each other through the fire as they took her."
+   }
+  ],
+  "canon": {
+   "places": [
+    {
+     "name": "Josggadgetboy's workshop",
+     "detail": "Brick repair shop in a harbour alley, destroyed by fire along with Tess's flat; the ceiling has fallen in."
+    },
+    {
+     "name": "Cargo gate",
+     "detail": "Entrance of the Vale Spire where Vale's men bring their prisoners."
+    }
+   ],
+   "facts": [
+    "Josggadgetboy has one of Vale's black vans, with a working radio on the channel of Vale's men.",
+    "Vale's men captured Dawnguard and are driving her to the cargo gate, where Tess is also brought."
+   ],
+   "forgetFacts": [
+    "Vale's armed men are hunting Dawnguard; those at the back are breaking into the burning workshop."
+   ],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "",
+   "sfx": [
+    "footsteps",
+    "fall"
+   ]
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 3577,
+  "cacheRead": 20398,
+  "cacheWrite": 4755,
+  "costUsd": 0.1137,
+  "apiMs": 32430,
+  "numTurns": 2
+ }
+}
