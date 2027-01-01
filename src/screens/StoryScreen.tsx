@@ -643,6 +643,8 @@ function ActionBar({ adv, disabled, bottom }: { adv: Adventure; disabled: boolea
           editable={!disabled}
           placeholder={disabled ? t('action.placeholderWaiting') : picked.length ? t('action.withPower') : t('action.placeholder')}
           placeholderTextColor={C.dim}
+          // Ga je zelf typen, dan klappen de keuzes in: met lange keuzes zou het veld anders achter het toetsenbord vallen.
+          onFocus={() => setOpenFor(null)}
           onSubmitEditing={() => send(text)}
           returnKeyType="send"
           style={{
