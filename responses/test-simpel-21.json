@@ -1,0 +1,128 @@
+{
+ "id": "test-simpel-21",
+ "finishedAt": "2027-01-01T20:28:15.968Z",
+ "durationMs": 25722,
+ "status": "ok",
+ "message": "Done",
+ "resetAt": null,
+ "answer": {
+  "title": "",
+  "judgement": {
+   "plan": "gewoon",
+   "risk": "veilig",
+   "attribute": "Perception",
+   "outcome": "gelukt",
+   "cost": "geen"
+  },
+  "narration": "\"This isn't about breakfast,\" you say. \"You were fine until you healed them.\"\n\nTess looks down at her shaking hands.\n\n\"The light comes out of me,\" she says. \"A small burn is easy. Broken ribs are not. After a bus crash last year, my heart stopped for a moment. I didn't tell you, because you would try to keep me away from this.\"\n\nDawnguard closes her eyes.\n\n\"Then you must both hear the rest,\" she says. \"Vale warned me about the lever. It could burn out the person who starts it. Tess could die up there.\"\n\nFor a moment, nobody speaks. Then Tess zips up her jacket.\n\n\"I'm still going,\" she tells you. \"So don't protect me from it. Help me live through it.\"",
+  "choices": [
+   "Tell Tess she is not going",
+   "Build something to protect Tess at the lever",
+   "Climb the shaft now, all three together"
+  ],
+  "choicePowers": [
+   [],
+   [
+    "Build Gadget"
+   ],
+   []
+  ],
+  "peril": "rustig",
+  "attributes": [],
+  "changes": {
+   "hp": 0,
+   "heal": "",
+   "regen": "",
+   "gold": 0,
+   "xp": 6,
+   "addItems": [],
+   "removeItems": [
+    "Vale's black van"
+   ],
+   "addQuests": [],
+   "questSteps": [],
+   "endQuests": [],
+   "location": "",
+   "addTraits": [],
+   "removeTraits": []
+  },
+  "powerHints": [
+   "Build Gadget",
+   "Find the Flaw",
+   "Overload"
+  ],
+  "summary": "The Vale Spire drained Halden Bay's heroes. Josggadgetboy burned down his own workshop while escaping, fled the cells with Tess, confessed the fire, then lured the guards away and hoisted Dawnguard's whole team out. Her team left when she admitted paying for half the crown. A lever under the crown returns every stolen light, but only Tess's living light can start it. Tess now admits that healing drains her, and Dawnguard admits the lever could kill whoever starts it. Tess still wants to go, with her brother's help. Goal and ending: climb the hollow shaft before midnight, confront Vale under the crown and pull the release; the finale decides whether Tess, the city and the powers are saved, and at what price.",
+  "gameOver": false,
+  "image": {
+   "show": false,
+   "kind": "scene",
+   "prompt": "Under a dark iron rail bridge at noon, a woman in her early thirties, athletic build, freckled face, dark brown hair in a loose braid, tired hazel eyes, navy paramedic jacket, dark work trousers, sturdy boots, pale, zipping up her jacket beside a black van. Facing her, a young man in his early twenties, lean build, messy dark brown hair, bright hazel eyes, a smudge of grease on his cheek, worn olive work jacket with many pockets, grey hoodie, dark jeans, scuffed leather boots, looking worried. Soft daylight, medium shot.",
+   "fallback": "The space under a dark iron rail bridge in a harbour city at noon, a parked black van beside a stone pillar, puddles on the ground, soft daylight falling through the girders, quiet mood."
+  },
+  "heroLook": "",
+  "portrait": "",
+  "heart": {
+   "want": "",
+   "dear": "",
+   "fear": ""
+  },
+  "cast": [
+   {
+    "name": "Tess",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Healing drains her own strength; her heart once stopped. Still pale, but set on going.",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "Glad you saw the truth; wants your help, not your protection.",
+    "bond": "",
+    "remember": "He saw through her breakfast lie, and she told him about her heart."
+   },
+   {
+    "name": "Dawnguard",
+    "look": "",
+    "status": "",
+    "home": "",
+    "role": "",
+    "note": "Still powerless; her team left her. Has now told you the lever could kill Tess.",
+    "companion": "",
+    "wants": "",
+    "fears": "",
+    "secret": "",
+    "opinion": "",
+    "bond": "",
+    "remember": ""
+   }
+  ],
+  "canon": {
+   "places": [],
+   "facts": [
+    "Healing serious wounds drains Tess dangerously; her brother and Dawnguard now know.",
+    "The crown's release lever could burn out and kill whoever starts it; Tess, Dawnguard and Josggadgetboy know.",
+    "Vale's black van is parked under the rail bridge and Josggadgetboy can use it."
+   ],
+   "forgetFacts": [],
+   "time": ""
+  },
+  "sound": {
+   "ambience": "",
+   "mood": "sad",
+   "sfx": []
+  }
+ },
+ "model": "opus",
+ "effort": "high",
+ "usage": {
+  "input": 2,
+  "output": 3107,
+  "cacheRead": 20398,
+  "cacheWrite": 6464,
+  "costUsd": 0.1179,
+  "apiMs": 25047,
+  "numTurns": 2
+ }
+}
